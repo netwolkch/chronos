@@ -224,6 +224,8 @@ Eigene App in C# mit .NET 10 und WPF, Ordner `windows/`. Konzept: [windows-konze
 
 Das Datenbankschema liegt in `gemeinsam/schema.sql`. Der Mac hat es im Code, ein Test vergleicht beide.
 
+**Feste Versionen:** `packages.lock.json` hält alle NuGet-Pakete samt Prüfsumme fest, GitHub Actions baut nur damit. Nach einer Änderung an den Paketen `dotnet restore` ausführen und die Dateien mit committen. Inno Setup lädt der Workflow in einer festen Version mit Prüfsumme. Neue Versionen von Paketen und Actions schlägt Dependabot als Pull Request vor.
+
 Setup auf GitHub Actions bauen und testen, es landet in `build/Chronos-Setup-<Version>.exe`. Gebaut wird `main` auf GitHub, also vorher pushen:
 
 ```bash

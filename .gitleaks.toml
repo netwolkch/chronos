@@ -1,0 +1,12 @@
+# gitleaks git . --log-opts=--all
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Erfundene Schlüssel, mit denen das Schwärzen geprüft wird"
+paths = ['''^gemeinsam/schwaerzen\.json$''', '''^Tests/ChronosKernTests/KITests\.swift$''']
+
+[[allowlists]]
+description = "Beispiel im Kommentar und Rahmen für den Schlüssel aus dem Schlüsselbund"
+regexTarget = "match"
+regexes = ['''curl -u user:Wert''', '''security find-generic-password -s \$SIGNATUR_DIENST''']

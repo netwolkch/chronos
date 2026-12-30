@@ -12,6 +12,10 @@
     <NeutralLanguage>de-CH</NeutralLanguage>
     <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
     <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+    <!-- NuGet: packages.lock.json hält Versionen und Prüfsummen aller Pakete fest. Auf GitHub gilt nur, was dort steht -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(GITHUB_ACTIONS)' == 'true'">true</RestoreLockedMode>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 </Project>
