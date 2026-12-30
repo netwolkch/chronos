@@ -1,0 +1,24 @@
+<UserControl x:Class="Chronos.App.BildAnsicht" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Chronos.App" Focusable="False">
+  <Grid Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}">
+    <l:BildFlaeche x:Name="Flaeche">
+      <l:BildFlaeche.ContextMenu>
+        <ContextMenu Opened="MenueGeoeffnet">
+          <MenuItem x:Name="MenueText" InputGestureText="Ctrl+C" Click="TextGeklickt" />
+          <MenuItem x:Name="MenueAlles" Header="{l:T 'Ganzen Text markieren', 'Select all text'}" InputGestureText="Ctrl+A" Click="AllesGeklickt" />
+          <Separator />
+          <MenuItem x:Name="MenueBild" Header="{l:T 'Bild kopieren', 'Copy image'}" Click="BildGeklickt" />
+          <MenuItem x:Name="MenueSichern" Header="{l:T 'Bild sichern unter …', 'Save image as …'}" Click="SichernGeklickt" />
+        </ContextMenu>
+      </l:BildFlaeche.ContextMenu>
+    </l:BildFlaeche>
+    <StackPanel x:Name="Meldung" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" IsHitTestVisible="False">
+      <TextBlock x:Name="MeldungSymbol" Style="{StaticResource Symbol}" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"
+                 Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+      <TextBlock x:Name="MeldungText" Style="{StaticResource Hinweis}" FontSize="14" TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+    <Button x:Name="ZoomKnopf" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Visibility="Collapsed" Click="ZoomGeklickt"
+            ToolTip="{l:T 'Ganzes Bild zeigen (Ctrl+0)', 'Show whole image (Ctrl+0)'}" AutomationProperties.Name="{l:T 'Ganzes Bild zeigen', 'Show whole image'}" />
+    <ProgressBar x:Name="Balken" VerticalAlignment="Top" Height="3" Visibility="Collapsed" AutomationProperties.Name="{l:T 'Bild lädt', 'Loading image'}" />
+  </Grid>
+</UserControl>

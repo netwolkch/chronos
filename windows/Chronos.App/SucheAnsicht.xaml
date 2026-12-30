@@ -1,0 +1,171 @@
+<UserControl x:Class="Chronos.App.SucheAnsicht" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Chronos.App" Focusable="False">
+  <UserControl.Resources><ResourceDictionary Source="BildStile.xaml" /></UserControl.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="400" MinWidth="320" MaxWidth="600" />
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" MinWidth="360" />
+    </Grid.ColumnDefinitions>
+
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Margin="16,8,10,8">
+        <Border CornerRadius="19" Height="38" Padding="14,0,6,0" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}">
+          <Border.Style>
+            <Style TargetType="Border">
+              <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=Feld}" Value="True">
+                  <Setter Property="BorderBrush" Value="{DynamicResource Beere}" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Border.Style>
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource Symbol}" Text="&#xE721;" Margin="0,0,10,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Button x:Name="LeerenKnopf" DockPanel.Dock="Right" Style="{StaticResource SymbolKnopf}" Content="&#xE711;" FontSize="12" MinWidth="28" Height="28"
+                    Visibility="Collapsed" Click="LeerenGeklickt"
+                    ToolTip="{l:T 'Suchfeld leeren (Esc)', 'Clear search field (Esc)'}" AutomationProperties.Name="{l:T 'Suchfeld leeren', 'Clear search field'}" />
+            <Grid>
+              <TextBlock x:Name="Platzhalter" Text="{l:T 'Wort, &quot;Phrase&quot;, app:teams …', 'Word, &quot;phrase&quot;, app:teams …'}" FontSize="15"
+                         VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"
+                         Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+              <!-- Eigene Vorlage, weil der Rahmen aussen gezeichnet ist -->
+              <TextBox x:Name="Feld" FontSize="15" VerticalAlignment="Center" MaxLength="500" TextChanged="TextGeaendert" PreviewKeyDown="FeldTaste"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" CaretBrush="{DynamicResource TextFillColorPrimaryBrush}"
+                       AutomationProperties.Name="{l:T 'Suchen', 'Search'}">
+                <TextBox.Template>
+                  <ControlTemplate TargetType="TextBox">
+                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                  </ControlTemplate>
+                </TextBox.Template>
+              </TextBox>
+            </Grid>
+          </DockPanel>
+        </Border>
+
+        <WrapPanel Margin="0,10,0,0">
+          <RadioButton x:Name="ChipHeute" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T 'Heute', 'Today'}" Checked="ZeitraumGewaehlt" />
+          <RadioButton x:Name="ChipGestern" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T 'Gestern', 'Yesterday'}" Checked="ZeitraumGewaehlt" />
+          <RadioButton x:Name="ChipSieben" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T '7 Tage', '7 days'}" Checked="ZeitraumGewaehlt" />
+          <RadioButton x:Name="ChipDreissig" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T '30 Tage', '30 days'}" Checked="ZeitraumGewaehlt" />
+          <RadioButton x:Name="ChipAlles" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T 'Alles', 'All'}" Checked="ZeitraumGewaehlt" />
+          <RadioButton x:Name="ChipEigen" GroupName="Zeitraum" Style="{StaticResource Chip}" Content="{l:T 'Eigener', 'Custom'}" Checked="ZeitraumGewaehlt" />
+          <ToggleButton x:Name="AppKnopf" Style="{StaticResource Chip}" Click="AppsGeklickt">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="AppText" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+              <TextBlock Style="{StaticResource Symbol}" Text="&#xE70D;" FontSize="9" Margin="6,1,0,0" />
+            </StackPanel>
+          </ToggleButton>
+        </WrapPanel>
+
+        <StackPanel x:Name="Eigen" Orientation="Horizontal" Margin="0,2,0,6" Visibility="Collapsed">
+          <DatePicker x:Name="EigenVon" SelectedDateChanged="EigenGeaendert" AutomationProperties.Name="{l:T 'Von', 'From'}" />
+          <TextBlock Text="–" VerticalAlignment="Center" Margin="8,0" />
+          <DatePicker x:Name="EigenBis" SelectedDateChanged="EigenGeaendert" AutomationProperties.Name="{l:T 'Bis', 'To'}" />
+        </StackPanel>
+
+        <TextBlock x:Name="Anzahl" Style="{StaticResource Hinweis}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+        <ProgressBar x:Name="Balken" Height="3" Margin="0,4,0,0" Visibility="Hidden" AutomationProperties.Name="{l:T 'Suche läuft', 'Searching'}" />
+      </StackPanel>
+
+      <Grid>
+        <ListBox x:Name="Liste" BorderThickness="0" Background="Transparent" Padding="8,0,4,8" IsSynchronizedWithCurrentItem="False" Visibility="Collapsed"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"
+                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.ScrollUnit="Pixel"
+                 SelectionChanged="AuswahlGeaendert" KeyDown="ListeTaste" AutomationProperties.Name="{l:T 'Treffer', 'Results'}">
+          <ListBox.GroupStyle>
+            <GroupStyle>
+              <GroupStyle.HeaderTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="10,10,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </DataTemplate>
+              </GroupStyle.HeaderTemplate>
+            </GroupStyle>
+          </ListBox.GroupStyle>
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              <EventSetter Event="MouseDoubleClick" Handler="TrefferDoppelt" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <Grid Background="Transparent" Margin="0,1">
+                      <Border x:Name="Grund" CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Visibility="Collapsed" />
+                      <Border x:Name="Wahl" CornerRadius="8" Background="{DynamicResource Beere}" Opacity="0.2" Visibility="Collapsed" />
+                      <ContentPresenter Margin="9,8" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grund" Property="Visibility" Value="Visible" /></Trigger>
+                      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Wahl" Property="Visibility" Value="Visible" /></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <DockPanel>
+                <Grid DockPanel.Dock="Left" Width="90" Height="58" Margin="0,0,12,0" VerticalAlignment="Top">
+                  <l:BildMiniatur FrameId="{Binding Id, Mode=OneWay}" Width="84" Height="54" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="6"
+                                  BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                  <l:AppSymbol Programm="{Binding Programm, Mode=OneWay}" AppName="{Binding AppName, Mode=OneWay}" Width="20" Height="20"
+                               HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                </Grid>
+                <StackPanel>
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Uhrzeit, Mode=OneWay}" Style="{StaticResource Hinweis}" Margin="8,2,0,0" />
+                    <TextBlock Text="{Binding Titel, Mode=OneWay}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                  <TextBlock l:SucheAuszug.Text="{Binding Auszug, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                             LineHeight="16" MaxHeight="32" Margin="0,2" />
+                  <TextBlock Text="{Binding Unterzeile, Mode=OneWay}" Style="{StaticResource Hinweis}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel x:Name="Hilfe" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+          <TextBlock Style="{StaticResource Titel}" FontSize="17" HorizontalAlignment="Center" Margin="0,0,0,14" Text="{l:T 'Wonach suchst du?', 'What are you looking for?'}" />
+          <Grid HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="28" /><RowDefinition Height="28" /><RowDefinition Height="28" /><RowDefinition Height="28" /></Grid.RowDefinitions>
+            <Grid.Resources>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource Hinweis}">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+              </Style>
+              <Style x:Key="Beispiel" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Margin" Value="0,0,16,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+              </Style>
+            </Grid.Resources>
+            <TextBlock Style="{StaticResource Beispiel}" Text="{l:T '&quot;Drucker Müller&quot;', '&quot;printer Miller&quot;'}" />
+            <TextBlock Grid.Column="1" Text="{l:T 'exakte Phrase', 'exact phrase'}" />
+            <TextBlock Grid.Row="1" Style="{StaticResource Beispiel}" Text="SRV-*" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{l:T 'Wortanfang', 'start of a word'}" />
+            <TextBlock Grid.Row="2" Style="{StaticResource Beispiel}" Text="{l:T 'ticket -erledigt', 'ticket -done'}" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{l:T 'ohne ein Wort', 'without a word'}" />
+            <TextBlock Grid.Row="3" Style="{StaticResource Beispiel}" Text="app:teams" />
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{l:T 'nur in einer App', 'only in one app'}" />
+          </Grid>
+        </StackPanel>
+
+        <StackPanel x:Name="Leer" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24" Visibility="Collapsed">
+          <TextBlock x:Name="LeerTitel" Style="{StaticResource Titel}" FontSize="17" TextAlignment="Center" />
+          <TextBlock x:Name="LeerText" Style="{StaticResource Hinweis}" FontSize="13" TextAlignment="Center" Margin="0,8,0,0" />
+        </StackPanel>
+      </Grid>
+    </DockPanel>
+
+    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" VerticalAlignment="Stretch" ResizeBehavior="PreviousAndNext" Background="Transparent"
+                  AutomationProperties.Name="{l:T 'Breite der Trefferliste', 'Width of the result list'}" />
+    <l:BildVorschau x:Name="Vorschau" Grid.Column="2" />
+  </Grid>
+</UserControl>

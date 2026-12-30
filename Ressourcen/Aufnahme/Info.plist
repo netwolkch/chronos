@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>ch.netwolk.chronos.aufnahme</string>
+	<key>CFBundleName</key>
+	<string>Chronos Aufnahme</string>
+	<key>CFBundleDisplayName</key>
+	<string>Chronos Aufnahme</string>
+	<key>CFBundleExecutable</key>
+	<string>chronos</string>
+	<key>CFBundleIconFile</key>
+	<string>Chronos</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<!-- Beide Nummern setzt scripts/bauen.sh (Datei VERSION, Anzahl Commits) -->
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>LSBackgroundOnly</key>
+	<true/>
+</dict>
+</plist>

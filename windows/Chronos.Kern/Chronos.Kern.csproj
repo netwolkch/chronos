@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <EmbeddedResource Include="../../gemeinsam/schema.sql" LogicalName="schema.sql" />
+    <InternalsVisibleTo Include="Chronos.Kern.Tests" />
+  </ItemGroup>
+</Project>

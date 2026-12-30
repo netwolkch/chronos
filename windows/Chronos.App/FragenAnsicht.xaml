@@ -1,0 +1,59 @@
+<UserControl x:Class="Chronos.App.FragenAnsicht" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Chronos.App" Focusable="False">
+  <UserControl.Resources><ResourceDictionary Source="BildStile.xaml" /></UserControl.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="460" MinWidth="360" MaxWidth="720" />
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" MinWidth="320" />
+    </Grid.ColumnDefinitions>
+
+    <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="16,8,16,10">
+        <Button x:Name="NeuKnopf" DockPanel.Dock="Right" Visibility="Collapsed" Content="{l:T 'Neue Frage', 'New Question'}" Click="NeuGeklickt"
+                ToolTip="{l:T 'Neue Frage (Ctrl+N). Das Gespräch wird nicht gespeichert.', 'New question (Ctrl+N). The conversation is not saved.'}" />
+        <ComboBox x:Name="ZeitraumWahl" HorizontalAlignment="Left" MinWidth="170" AutomationProperties.Name="{l:T 'Zeitraum', 'Period'}"
+                  ToolTip="{l:T 'Die KI sieht nur Aufnahmen aus diesem Zeitraum', 'The AI only sees recordings from this period'}" />
+      </DockPanel>
+      <WrapPanel x:Name="EigenerZeitraum" DockPanel.Dock="Top" Margin="16,0,16,10" Visibility="Collapsed">
+        <DatePicker x:Name="EigenVon" Margin="0,0,8,0" AutomationProperties.Name="{l:T 'Von', 'From'}" />
+        <TextBlock Text="–" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <DatePicker x:Name="EigenBis" AutomationProperties.Name="{l:T 'Bis', 'To'}" />
+      </WrapPanel>
+
+      <Grid DockPanel.Dock="Bottom" Margin="16,10,16,14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="Eingabe" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="36" MaxHeight="150" VerticalScrollBarVisibility="Auto" FontSize="14"
+                 PreviewKeyDown="EingabeTaste" TextChanged="EingabeGeaendert" />
+        <TextBlock x:Name="Platzhalter" IsHitTestVisible="False" VerticalAlignment="Center" Margin="13,0,8,0" FontSize="14" TextTrimming="CharacterEllipsis"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Button x:Name="SendenKnopf" Grid.Column="1" Style="{StaticResource SymbolKnopf}" Margin="6,0,0,0" VerticalAlignment="Bottom" Content="&#xE724;"
+                IsEnabled="False" Click="SendenGeklickt" ToolTip="{l:T 'Senden (Enter)', 'Send (Enter)'}" AutomationProperties.Name="{l:T 'Senden', 'Send'}" />
+        <Button x:Name="StoppKnopf" Grid.Column="1" Style="{StaticResource SymbolKnopf}" Margin="6,0,0,0" VerticalAlignment="Bottom" Content="&#xE71A;"
+                Visibility="Collapsed" Click="StoppGeklickt" ToolTip="{l:T 'Abbrechen (Esc)', 'Stop (Esc)'}" AutomationProperties.Name="{l:T 'Abbrechen', 'Stop'}" />
+      </Grid>
+
+      <Grid>
+        <ScrollViewer x:Name="Leer" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="380" Margin="24">
+            <TextBlock Style="{StaticResource Symbol}" Text="&#xE8BD;" FontSize="34" HorizontalAlignment="Center" Margin="0,0,0,12"
+                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+            <TextBlock Style="{StaticResource Titel}" FontSize="17" Text="{l:T 'Was möchtest du wissen?', 'What would you like to know?'}" HorizontalAlignment="Center" Margin="0,0,0,12" />
+            <StackPanel x:Name="Beispiele" />
+            <TextBlock x:Name="LeerHinweis" Style="{StaticResource Hinweis}" TextAlignment="Center" Margin="0,14,0,0" />
+          </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="Rolle" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+          <StackPanel x:Name="Verlauf" Margin="16,6" />
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+
+    <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" ResizeBehavior="PreviousAndNext" IsTabStop="False"
+                  Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    <l:BildVorschau x:Name="Vorschau" Grid.Column="2" />
+  </Grid>
+</UserControl>

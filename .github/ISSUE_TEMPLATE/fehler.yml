@@ -1,0 +1,29 @@
+name: Fehler / Bug
+description: Etwas funktioniert nicht. Something does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues sind öffentlich: bitte keine Screenshots oder Protokolle mit persönlichen Daten, Kundendaten oder Passwörtern.
+        Issues are public: please do not include screenshots or logs with personal data, customer data or passwords.
+  - type: input
+    id: version
+    attributes:
+      label: Version und Betriebssystem / Version and operating system
+      placeholder: Chronos 0.4.0, macOS 26.3
+    validations:
+      required: true
+  - type: textarea
+    id: ablauf
+    attributes:
+      label: Was hast du gemacht, und was ist passiert? / What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Protokoll / Log
+      description: |
+        Mac: ~/Library/Logs/Chronos/aufnahme.log
+        Windows: %LOCALAPPDATA%\Chronos\aufnahme.log

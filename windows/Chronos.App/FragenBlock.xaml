@@ -1,0 +1,75 @@
+<UserControl x:Class="Chronos.App.FragenBlock" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Chronos.App" Focusable="False">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="BildStile.xaml" /></ResourceDictionary.MergedDictionaries>
+      <!-- Zeile eines Belegs. Gewählt: Tag = True -->
+      <Style x:Key="BelegKnopf" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Grund" Background="Transparent" CornerRadius="8" Padding="8,6">
+                <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Grund" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </Trigger>
+                <Trigger Property="Tag" Value="gewaehlt">
+                  <Setter TargetName="Grund" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <StackPanel Margin="0,0,0,24">
+    <TextBlock x:Name="NeuerAnfang" Style="{StaticResource Hinweis}" Margin="0,0,0,12" Visibility="Collapsed"
+               Text="{l:T 'Zeitraum, Dienst oder Sperre geändert. Die KI kennt die Fragen davor nicht mehr.', 'Period, service or block list changed. The AI no longer knows the questions above.'}" />
+    <Border HorizontalAlignment="Right" Margin="40,0,0,12" Padding="12,8" CornerRadius="12" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+      <TextBlock x:Name="Frage" TextWrapping="Wrap" FontSize="14" />
+    </Border>
+    <!-- Eigene Vorlage: kein Rahmen, und die Höhe folgt dem Text -->
+    <RichTextBox x:Name="Antwort" IsReadOnly="True" IsDocumentEnabled="True" Visibility="Collapsed" Background="Transparent" BorderThickness="0" Padding="0"
+                 FontSize="14" Focusable="True" PreviewMouseWheel="AntwortRad" AutomationProperties.Name="{l:T 'Antwort', 'Answer'}">
+      <RichTextBox.Template>
+        <ControlTemplate TargetType="RichTextBox"><ScrollViewer x:Name="PART_ContentHost" Focusable="False" /></ControlTemplate>
+      </RichTextBox.Template>
+    </RichTextBox>
+
+    <StackPanel x:Name="Laeuft">
+      <StackPanel x:Name="Schritte" />
+      <StackPanel Orientation="Horizontal">
+        <ProgressBar x:Name="Balken" Width="48" Height="3" VerticalAlignment="Center" Margin="0,0,10,0" AutomationProperties.Name="{l:T 'Die KI arbeitet', 'The AI is working'}" />
+        <TextBlock x:Name="LaeuftText" Style="{StaticResource Hinweis}" FontSize="13" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </StackPanel>
+
+    <DockPanel x:Name="MeldungZeile" Margin="0,4,0,8" Visibility="Collapsed">
+      <TextBlock x:Name="WarnSymbol" DockPanel.Dock="Left" Style="{StaticResource Symbol}" Text="&#xE7BA;" Margin="0,0,8,0" VerticalAlignment="Top"
+                 Foreground="{DynamicResource Warnfarbe}" />
+      <StackPanel>
+        <TextBlock x:Name="Meldung" Style="{StaticResource Hinweis}" FontSize="13" AutomationProperties.LiveSetting="Polite" />
+        <Button x:Name="WeiterKnopf" HorizontalAlignment="Left" Margin="0,8,0,0" Click="WeiterGeklickt" />
+      </StackPanel>
+    </DockPanel>
+
+    <StackPanel x:Name="BelegListe" Margin="-8,0,-8,4" />
+
+    <StackPanel x:Name="Fuss" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal" Margin="-10,0,0,0">
+        <ToggleButton x:Name="GesendetKnopf" Style="{StaticResource TextKnopf}" FontSize="12" Click="GesendetGeklickt" />
+        <Button x:Name="KopierKnopf" Style="{StaticResource TextKnopf}" FontSize="12" Content="{l:T 'Kopieren', 'Copy'}" Click="KopierenGeklickt"
+                ToolTip="{l:T 'Antwort mit Belegen kopieren', 'Copy the answer with its sources'}" />
+      </StackPanel>
+      <StackPanel x:Name="GesendetListe" Visibility="Collapsed" Margin="0,4,0,0">
+        <TextBlock Style="{StaticResource Hinweis}"
+                   Text="{l:T 'Dazu gingen deine Frage und die Anleitung für die KI hinaus. Nachfragen schicken frühere Fragen, Antworten und Auszüge des Gesprächs erneut mit.', 'Your question and the instructions for the AI were sent as well. Follow-up questions send earlier questions, answers and excerpts of the conversation again.'}" />
+      </StackPanel>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

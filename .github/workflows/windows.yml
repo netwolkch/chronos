@@ -1,0 +1,66 @@
+# Windows: bauen, testen, Selbsttest und Vorschaubilder auf einem echten Windows
+# Läuft nur von Hand (Actions > Windows > Run workflow), weil Windows-Minuten doppelt zählen.
+name: Windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Tests des Kerns
+        run: dotnet run --project windows/Chronos.Kern.Tests -c Release
+      - name: Programme bauen
+        run: |
+          foreach ($p in 'Chronos.Aufnahme', 'Chronos.App') {
+            dotnet publish "windows/$p" -c Release -r win-x64 --self-contained true -o aus/Chronos
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Vorschaubilder
+        run: |
+          $p = Start-Process aus/Chronos/Chronos.exe '--vorschau', "$PWD\vorschau" -PassThru
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'Vorschau haengt' }
+          Get-ChildItem vorschau
+          if ($p.ExitCode) { Get-Content vorschau/FEHLER.txt; exit 1 }
+      # Der Server hat keine Grafikkarte, evtl. keine Texterkennung und kein HEVC: Ergebnis anschauen, nicht abbrechen
+      - name: Selbsttest
+        if: always()
+        continue-on-error: true
+        run: aus/Chronos/ChronosAufnahme.exe selbsttest
+      # Echte Aufnahme mit einem Fenster, das nie im Bild sein darf
+      - name: Aufnahme und Ausnahmen
+        run: |
+          powershell -STA -ExecutionPolicy Bypass -File windows/test-ausnahmen.ps1 -Programmordner "$PWD\aus\Chronos"
+          if ($LASTEXITCODE) { exit 1 }
+      # Inno Setup ist auf dem Rechner von GitHub nicht immer vorinstalliert
+      - name: Setup bauen
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y; if ($LASTEXITCODE) { exit 1 } }
+          & $iscc /Qp "/DProgramme=$PWD\aus\Chronos" windows\setup.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-FileHash build/*.exe | Format-List
+      - name: Setup testen
+        run: |
+          powershell -ExecutionPolicy Bypass -File windows/test-setup.ps1 -Setup (Get-Item build/Chronos-Setup-*.exe).FullName
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: vorschau
+          path: vorschau
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: setup
+          path: build/Chronos-Setup-*.exe
+          retention-days: 7
+          compression-level: 0

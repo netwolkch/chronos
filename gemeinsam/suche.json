@@ -1,0 +1,556 @@
+[
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "drucker \"2. OG\" müller",
+    "fts" : "\"drucker\" AND \"2. OG\" AND \"müller\"",
+    "hervorheben" : [
+      "drucker",
+      "2. og",
+      "müller"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "drucker"
+      },
+      {
+        "praefix" : false,
+        "text" : "2. OG"
+      },
+      {
+        "praefix" : false,
+        "text" : "müller"
+      }
+    ]
+  },
+  {
+    "apps" : [
+      "teams",
+      "Microsoft Edge"
+    ],
+    "eingabe" : "SRV-* -test app:teams app:\"Microsoft Edge\" -\"alte phrase\"",
+    "fts" : "(\"SRV-\" *) NOT (\"test\" OR \"alte phrase\")",
+    "hervorheben" : [
+      "srv-"
+    ],
+    "negativ" : [
+      {
+        "praefix" : false,
+        "text" : "test"
+      },
+      {
+        "praefix" : false,
+        "text" : "alte phrase"
+      }
+    ],
+    "positiv" : [
+      {
+        "praefix" : true,
+        "text" : "SRV-"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "C:\\Windows\\System32 AND (x) \"zit\"\"at\"",
+    "fts" : "\"C:\\Windows\\System32\" AND \"AND\" AND \"(x)\" AND \"zit\" AND \"at\"",
+    "hervorheben" : [
+      "c:\\windows\\system32",
+      "and",
+      "(x)",
+      "zit",
+      "at"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "C:\\Windows\\System32"
+      },
+      {
+        "praefix" : false,
+        "text" : "AND"
+      },
+      {
+        "praefix" : false,
+        "text" : "(x)"
+      },
+      {
+        "praefix" : false,
+        "text" : "zit"
+      },
+      {
+        "praefix" : false,
+        "text" : "at"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "- * \"\" ()",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "„Grüezi mitenand“",
+    "fts" : "\"Grüezi mitenand\"",
+    "hervorheben" : [
+      "grüezi mitenand"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "Grüezi mitenand"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "-foo",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+      {
+        "praefix" : false,
+        "text" : "foo"
+      }
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "SRV-FAB* \"Drucker Müller\"",
+    "fts" : "\"SRV-FAB\" * AND \"Drucker Müller\"",
+    "hervorheben" : [
+      "srv-fab",
+      "drucker müller"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : true,
+        "text" : "SRV-FAB"
+      },
+      {
+        "praefix" : false,
+        "text" : "Drucker Müller"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "   ",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "app:",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+      "Word"
+    ],
+    "eingabe" : "APP:Word bericht",
+    "fts" : "\"bericht\"",
+    "hervorheben" : [
+      "bericht"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "bericht"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "a\"b c\"d",
+    "fts" : "\"a\" AND \"b c\" AND \"d\"",
+    "hervorheben" : [
+      "a",
+      "b c",
+      "d"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "a"
+      },
+      {
+        "praefix" : false,
+        "text" : "b c"
+      },
+      {
+        "praefix" : false,
+        "text" : "d"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "\"offen bis zum Ende",
+    "fts" : "\"offen bis zum Ende\"",
+    "hervorheben" : [
+      "offen bis zum ende"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "offen bis zum Ende"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "-app:teams x",
+    "fts" : "\"x\" NOT \"app:teams\"",
+    "hervorheben" : [
+      "x"
+    ],
+    "negativ" : [
+      {
+        "praefix" : false,
+        "text" : "app:teams"
+      }
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "x"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "**wort**",
+    "fts" : "\"wort\" *",
+    "hervorheben" : [
+      "wort"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : true,
+        "text" : "wort"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "«Guillemets» “englisch”",
+    "fts" : "\"Guillemets\" AND \"englisch\"",
+    "hervorheben" : [
+      "guillemets",
+      "englisch"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "Guillemets"
+      },
+      {
+        "praefix" : false,
+        "text" : "englisch"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "x -a -b -c",
+    "fts" : "(\"x\") NOT (\"a\" OR \"b\" OR \"c\")",
+    "hervorheben" : [
+      "x"
+    ],
+    "negativ" : [
+      {
+        "praefix" : false,
+        "text" : "a"
+      },
+      {
+        "praefix" : false,
+        "text" : "b"
+      },
+      {
+        "praefix" : false,
+        "text" : "c"
+      }
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "x"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "ÄÖÜ ß é",
+    "fts" : "\"ÄÖÜ\" AND \"ß\" AND \"é\"",
+    "hervorheben" : [
+      "äöü",
+      "ß",
+      "é"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "ÄÖÜ"
+      },
+      {
+        "praefix" : false,
+        "text" : "ß"
+      },
+      {
+        "praefix" : false,
+        "text" : "é"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "C#",
+    "fts" : "\"C#\"",
+    "hervorheben" : [
+      "c#"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "C#"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "100% 3.14",
+    "fts" : "\"100%\" AND \"3.14\"",
+    "hervorheben" : [
+      "100%",
+      "3.14"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "100%"
+      },
+      {
+        "praefix" : false,
+        "text" : "3.14"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "tab\tgetrennt\nzeile",
+    "fts" : "\"tab\" AND \"getrennt\" AND \"zeile\"",
+    "hervorheben" : [
+      "tab",
+      "getrennt",
+      "zeile"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "tab"
+      },
+      {
+        "praefix" : false,
+        "text" : "getrennt"
+      },
+      {
+        "praefix" : false,
+        "text" : "zeile"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "-\"a\"",
+    "hervorheben" : [
+
+    ],
+    "negativ" : [
+      {
+        "praefix" : false,
+        "text" : "a"
+      }
+    ],
+    "positiv" : [
+
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "wort*mitte",
+    "fts" : "\"wort*mitte\"",
+    "hervorheben" : [
+      "wort*mitte"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "wort*mitte"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "app:\"\" y",
+    "fts" : "\"y\"",
+    "hervorheben" : [
+      "y"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "y"
+      }
+    ]
+  },
+  {
+    "apps" : [
+
+    ],
+    "eingabe" : "🙂 smile",
+    "fts" : "\"smile\"",
+    "hervorheben" : [
+      "smile"
+    ],
+    "negativ" : [
+
+    ],
+    "positiv" : [
+      {
+        "praefix" : false,
+        "text" : "smile"
+      }
+    ]
+  }
+]

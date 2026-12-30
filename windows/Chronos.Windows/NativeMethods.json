@@ -1,0 +1,23 @@
+{
+  "$schema": "https://aka.ms/CsWin32.schema.json",
+  "allowMarshaling": false,
+  "useSafeHandles": false,
+  "comInterop": {
+    "preserveSigMethods": [
+      "IDXGIFactory1.EnumAdapters1",
+      "IDXGIAdapter.EnumOutputs",
+      "IDXGIOutputDuplication.AcquireNextFrame",
+      "IDXGIOutputDuplication.ReleaseFrame",
+      "IMFTransform.ProcessInput",
+      "IMFTransform.ProcessOutput",
+      "IMFMediaEventGenerator.GetEvent",
+      "ICodecAPI.SetValue",
+      "IMFAttributes.GetBlobSize",
+      "IMFAttributes.GetBlob",
+      "IMFAttributes.GetUINT32",
+      "IUnknown.QueryInterface",
+      "IMFTransform.GetStreamIDs",
+      "IMFShutdown.Shutdown"
+    ]
+  }
+}

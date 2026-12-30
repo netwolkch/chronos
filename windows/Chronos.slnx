@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Chronos.Kern/Chronos.Kern.csproj" />
+  <Project Path="Chronos.Kern.Tests/Chronos.Kern.Tests.csproj" />
+  <Project Path="Chronos.Windows/Chronos.Windows.csproj" />
+  <Project Path="Chronos.Aufnahme/Chronos.Aufnahme.csproj" />
+  <Project Path="Chronos.App/Chronos.App.csproj" />
+</Solution>

@@ -1,0 +1,1451 @@
+{
+  "geheim" : [
+    {
+      "ergebnis" : "set psksecret [Geheimnis geschwärzt]",
+      "name" : "forti psk",
+      "text" : "set psksecret Winter2026!abc",
+      "weg" : [
+        "Winter2026"
+      ]
+    },
+    {
+      "ergebnis" : "set password ENC [Geheimnis geschwärzt]",
+      "name" : "forti ENC",
+      "text" : "set password ENC AK1x8Zq0pLmN72hdKfTTw==",
+      "weg" : [
+        "AK1x8Z"
+      ]
+    },
+    {
+      "ergebnis" : "Pre-Shared Key: [Geheimnis geschwärzt]",
+      "name" : "PSK dt",
+      "text" : "Pre-Shared Key: Tunnel#Bern2026",
+      "weg" : [
+        "Tunnel#"
+      ]
+    },
+    {
+      "ergebnis" : "PSK: [Geheimnis geschwärzt]",
+      "name" : "PSK kurz",
+      "text" : "PSK: Tunnel#Bern2026",
+      "weg" : [
+        "Tunnel#"
+      ]
+    },
+    {
+      "ergebnis" : "Pre-shared key: [Geheimnis geschwärzt]",
+      "name" : "PSK nur Buchst.",
+      "text" : "Pre-shared key: blauerelefanttanzt",
+      "weg" : [
+        "blauer"
+      ]
+    },
+    {
+      "ergebnis" : "WLAN-Schlüssel: [Geheimnis geschwärzt]",
+      "name" : "WLAN",
+      "text" : "WLAN-Schlüssel: Gast-2026-Bern",
+      "weg" : [
+        "Gast-2026"
+      ]
+    },
+    {
+      "ergebnis" : "WLAN Gast Passwort [Geheimnis geschwärzt]",
+      "name" : "WLAN Passwort",
+      "text" : "WLAN Gast Passwort Willkommen2026",
+      "weg" : [
+        "Willkommen"
+      ]
+    },
+    {
+      "ergebnis" : "wpa_passphrase=[Geheimnis geschwärzt]",
+      "name" : "WPA",
+      "text" : "wpa_passphrase=Willkommen2026",
+      "weg" : [
+        "Willkommen"
+      ]
+    },
+    {
+      "ergebnis" : "snmp-server community [Geheimnis geschwärzt] RO",
+      "name" : "SNMP",
+      "text" : "snmp-server community Netz!Lesen24 RO",
+      "weg" : [
+        "Netz!"
+      ]
+    },
+    {
+      "ergebnis" : "SNMP Community: [Geheimnis geschwärzt]",
+      "name" : "SNMP dt",
+      "text" : "SNMP Community: Netz!Lesen24",
+      "weg" : [
+        "Netz!"
+      ]
+    },
+    {
+      "ergebnis" : "enable secret 5 [Geheimnis geschwärzt]",
+      "name" : "cisco secret5",
+      "text" : "enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0",
+      "weg" : [
+        "hx5rVt"
+      ]
+    },
+    {
+      "ergebnis" : "username admin privilege 15 secret 9 [Geheimnis geschwärzt]",
+      "name" : "cisco secret9",
+      "text" : "username admin privilege 15 secret 9 $9$2MJBozw/9R3UsU$2lFhcKvpghcyw8deP25GOf",
+      "weg" : [
+        "2lFhc"
+      ]
+    },
+    {
+      "ergebnis" : "username admin password 7 [Geheimnis geschwärzt]",
+      "name" : "cisco pw7",
+      "text" : "username admin password 7 0822455D0A16544541",
+      "weg" : [
+        "0822455"
+      ]
+    },
+    {
+      "ergebnis" : "radius-server host 10.0.0.5 key [Geheimnis geschwärzt]",
+      "name" : "radius",
+      "text" : "radius-server host 10.0.0.5 key R4dius!Key",
+      "weg" : [
+        "R4dius"
+      ]
+    },
+    {
+      "ergebnis" : "tacacs-server key 0 [Geheimnis geschwärzt]",
+      "name" : "tacacs",
+      "text" : "tacacs-server key 0 T4cacs!Key",
+      "weg" : [
+        "T4cacs"
+      ]
+    },
+    {
+      "ergebnis" : "Shared Secret: [Geheimnis geschwärzt]",
+      "name" : "shared secret",
+      "text" : "Shared Secret: R4dius!Key",
+      "weg" : [
+        "R4dius"
+      ]
+    },
+    {
+      "ergebnis" : "root:[Geheimnis geschwärzt]:19700:0:99999",
+      "name" : "shadow",
+      "text" : "root:$6$rounds=5000$saltsalt$Qx0kYh1f3bNzTT9vLk3p:19700:0:99999",
+      "weg" : [
+        "Qx0kYh"
+      ]
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "name" : "bcrypt",
+      "text" : "$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "weg" : [
+        "N9qo8u"
+      ]
+    },
+    {
+      "ergebnis" : "net use Z: \\\\srv\\daten /user:FIRMA\\admin [Geheimnis geschwärzt]",
+      "name" : "net use",
+      "text" : "net use Z: \\\\srv\\daten /user:FIRMA\\admin Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "ConvertTo-SecureString \"[Geheimnis geschwärzt]\" -AsPlainText -Force",
+      "name" : "securestring",
+      "text" : "ConvertTo-SecureString \"Sommer2026!\" -AsPlainText -Force",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "ConvertTo-SecureString -String '[Geheimnis geschwärzt]' -AsPlainText",
+      "name" : "securestring str",
+      "text" : "ConvertTo-SecureString -String 'Sommer2026!' -AsPlainText",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "New-LocalUser -Name svc -Password [Geheimnis geschwärzt]",
+      "name" : "ps param",
+      "text" : "New-LocalUser -Name svc -Password Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "mysql -u root -p[Geheimnis geschwärzt] kunden",
+      "name" : "mysql -p",
+      "text" : "mysql -u root -pSommer2026! kunden",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "sshpass -p '[Geheimnis geschwärzt]' ssh root@srv",
+      "name" : "sshpass",
+      "text" : "sshpass -p 'Sommer2026!' ssh root@srv",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "psexec \\\\srv -u admin -p [Geheimnis geschwärzt] cmd",
+      "name" : "psexec",
+      "text" : "psexec \\\\srv -u admin -p Sommer2026! cmd",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "DefaultEndpointsProtocol=https;AccountName=kunde;AccountKey=[Geheimnis geschwärzt]",
+      "name" : "azure storage",
+      "text" : "DefaultEndpointsProtocol=https;AccountName=kunde;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==",
+      "weg" : [
+        "Eby8vd",
+        "K1SZF",
+        "KBHB"
+      ]
+    },
+    {
+      "ergebnis" : "https://kunde.blob.core.windows.net/x?sv=2024-11-04&sig=[Geheimnis geschwärzt]&se=2026",
+      "name" : "azure SAS",
+      "text" : "https://kunde.blob.core.windows.net/x?sv=2024-11-04&sig=Zk3%2Fq8LmT0aBcD9eF%2Bhj%3D&se=2026",
+      "weg" : [
+        "Zk3",
+        "LmT0"
+      ]
+    },
+    {
+      "ergebnis" : "Client Secret  [Geheimnis geschwärzt]",
+      "name" : "azure client secret",
+      "text" : "Client Secret  Q2x8Q~aBcDeFgHiJkLmNoPqRsTuVwXyZ012345",
+      "weg" : [
+        "Q2x8Q",
+        "aBcDeF"
+      ]
+    },
+    {
+      "ergebnis" : "Wert  [Geheimnis geschwärzt]  12.12.2027",
+      "name" : "azure secret nackt",
+      "text" : "Wert  Q2x8Q~aBcDeFgHiJkLmNoPqRsTuVwXyZ012345678  12.12.2027",
+      "weg" : [
+        "Q2x8Q~",
+        "RsTuVw"
+      ]
+    },
+    {
+      "ergebnis" : "SharedAccessKeyName=Root;SharedAccessKey=[Geheimnis geschwärzt]",
+      "name" : "azure sharedkey",
+      "text" : "SharedAccessKeyName=Root;SharedAccessKey=abCD12/efGH34+ijKL56mnOP78qrST90uvWX12yz=",
+      "weg" : [
+        "abCD12",
+        "ijKL"
+      ]
+    },
+    {
+      "ergebnis" : "aws_secret_access_key = [Geheimnis geschwärzt]",
+      "name" : "aws secret",
+      "text" : "aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+      "weg" : [
+        "wJalr",
+        "bPxRf"
+      ]
+    },
+    {
+      "ergebnis" : "Authorization: Basic [Geheimnis geschwärzt]",
+      "name" : "base64 basic",
+      "text" : "Authorization: Basic YWRtaW46U29tbWVyMjAyNiE=",
+      "weg" : [
+        "YWRtaW"
+      ]
+    },
+    {
+      "ergebnis" : "Authorization: Bearer [Geheimnis geschwärzt]",
+      "name" : "bearer",
+      "text" : "Authorization: Bearer abcdef123456.ghijkl",
+      "weg" : [
+        "abcdef123"
+      ]
+    },
+    {
+      "ergebnis" : "Cookie: session=[Geheimnis geschwärzt]",
+      "name" : "cookie",
+      "text" : "Cookie: session=8f3Kd92mZpQ1xY7vB4nT",
+      "weg" : [
+        "8f3Kd9"
+      ]
+    },
+    {
+      "ergebnis" : "https://hooks.slack.com/services/[Geheimnis geschwärzt]",
+      "name" : "slack webhook",
+      "text" : "https://hooks.slack.com/services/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",
+      "weg" : [
+        "x9Yz8W"
+      ]
+    },
+    {
+      "ergebnis" : "PrivateKey = [Geheimnis geschwärzt]",
+      "name" : "wireguard",
+      "text" : "PrivateKey = yAnz5TF+lXXJte14tji3zlMNq+hd2rYUIgJBgB3fBmk=",
+      "weg" : [
+        "yAnz5",
+        "zlMNq",
+        "IgJBg"
+      ]
+    },
+    {
+      "ergebnis" : "Geheimer Schlüssel: [Geheimnis geschwärzt]",
+      "name" : "totp",
+      "text" : "Geheimer Schlüssel: JBSW Y3DP EHPK 3PXP JBSW Y3DP",
+      "weg" : [
+        "JBSW",
+        "3PXP"
+      ]
+    },
+    {
+      "ergebnis" : "otpauth://totp/Firma:admin?secret=[Geheimnis geschwärzt]&issuer=Firma",
+      "name" : "otpauth",
+      "text" : "otpauth://totp/Firma:admin?secret=JBSWY3DPEHPK3PXP&issuer=Firma",
+      "weg" : [
+        "JBSWY"
+      ]
+    },
+    {
+      "ergebnis" : "Wiederherstellungscodes\n[Geheimnis geschwärzt]",
+      "name" : "recovery",
+      "text" : "Wiederherstellungscodes\n4f7k-9q2m\nx8zt-3hd6\np0r5-w1nc",
+      "weg" : [
+        "4f7k",
+        "x8zt",
+        "p0r5"
+      ]
+    },
+    {
+      "ergebnis" : "Backup codes\n[Geheimnis geschwärzt]",
+      "name" : "backup codes",
+      "text" : "Backup codes\n1234 5678\n8765 4321",
+      "weg" : [
+        "1234 5678",
+        "8765 4321"
+      ]
+    },
+    {
+      "ergebnis" : "Product Key: [Geheimnis geschwärzt]",
+      "name" : "lizenz",
+      "text" : "Product Key: NPPR9-FWDCX-D2C8J-H872K-2YT43",
+      "weg" : [
+        "NPPR9",
+        "2YT43"
+      ]
+    },
+    {
+      "ergebnis" : "LAPS-Kennwort des lokalen Administrators\n[Geheimnis geschwärzt]",
+      "name" : "LAPS",
+      "text" : "LAPS-Kennwort des lokalen Administrators\n7gT#k2Lq9!xZ",
+      "weg" : [
+        "7gT#k"
+      ]
+    },
+    {
+      "ergebnis" : "Temporary password: [Geheimnis geschwärzt]",
+      "name" : "Kennwort EN",
+      "text" : "Temporary password: Wof41892",
+      "weg" : [
+        "Wof4"
+      ]
+    },
+    {
+      "ergebnis" : "Benutzername: a.muster@kunde.ch\nKennwort: [Geheimnis geschwärzt]",
+      "name" : "M365 temp",
+      "text" : "Benutzername: a.muster@kunde.ch\nKennwort: Wof41892",
+      "weg" : [
+        "Wof4"
+      ]
+    },
+    {
+      "ergebnis" : "Router (admin/[Geheimnis geschwärzt]",
+      "name" : "PW in Klammern",
+      "text" : "Router (admin/Sommer2026!)",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Login: admin, PW [Geheimnis geschwärzt]",
+      "name" : "Login Zeile",
+      "text" : "Login: admin, PW Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Zugangsdaten: admin / [Geheimnis geschwärzt]",
+      "name" : "Zugang",
+      "text" : "Zugangsdaten: admin / Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Initialpasswort [Geheimnis geschwärzt]",
+      "name" : "Initial-PW",
+      "text" : "Initialpasswort Sommer-2026",
+      "weg" : [
+        "Sommer-"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort → [Geheimnis geschwärzt]",
+      "name" : "Pfeil",
+      "text" : "Passwort → Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort - [Geheimnis geschwärzt]",
+      "name" : "Passwort Bindestrich",
+      "text" : "Passwort - Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort | [Geheimnis geschwärzt]",
+      "name" : "Passwort Pipe",
+      "text" : "Passwort | Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort: [Geheimnis geschwärzt]",
+      "name" : "PW mit Strichpunkt",
+      "text" : "Passwort: Som;mer2026!",
+      "weg" : [
+        "Som",
+        "mer2026"
+      ]
+    },
+    {
+      "ergebnis" : "User: admin Pass: [Geheimnis geschwärzt]",
+      "name" : "Pass:",
+      "text" : "User: admin Pass: Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "Mot de passe : [Geheimnis geschwärzt]",
+      "name" : "Mot de passe",
+      "text" : "Mot de passe : Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "db_pass: [Geheimnis geschwärzt]",
+      "name" : "yaml",
+      "text" : "db_pass: Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "DB_PASS=[Geheimnis geschwärzt]",
+      "name" : "env",
+      "text" : "DB_PASS=Sommer2026!",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "<password[Geheimnis geschwärzt]",
+      "name" : "xml",
+      "text" : "<password>Sommer2026!</password>",
+      "weg" : [
+        "Sommer"
+      ]
+    },
+    {
+      "ergebnis" : "PUK: [Geheimnis geschwärzt]",
+      "name" : "PIN SIM",
+      "text" : "PUK: 12345678",
+      "weg" : [
+        "12345678"
+      ]
+    },
+    {
+      "ergebnis" : "Türcode [Geheimnis geschwärzt]#",
+      "name" : "Türcode",
+      "text" : "Türcode 4829#",
+      "weg" : [
+        "4829"
+      ]
+    },
+    {
+      "ergebnis" : "CVC [Geheimnis geschwärzt]",
+      "name" : "CVV",
+      "text" : "CVC 123",
+      "weg" : [
+        "123"
+      ]
+    },
+    {
+      "ergebnis" : "Prüfnummer (CVV): [Geheimnis geschwärzt]",
+      "name" : "CVV2",
+      "text" : "Prüfnummer (CVV): 123",
+      "weg" : [
+        "123"
+      ]
+    },
+    {
+      "ergebnis" : "[Kartennummer geschwärzt]",
+      "name" : "Ablauf+Karte",
+      "text" : "4111 1111\n1111 1111",
+      "weg" : [
+        "4111",
+        "1111"
+      ]
+    },
+    {
+      "ergebnis" : "[AHV-Nummer geschwärzt]",
+      "name" : "AHV Leer",
+      "text" : "756 9217 0769 85",
+      "weg" : [
+        "9217"
+      ]
+    },
+    {
+      "ergebnis" : "AHV-Nr. [AHV-Nummer geschwärzt]",
+      "name" : "AHV Umbruch",
+      "text" : "AHV-Nr. 756.9217.\n0769.85",
+      "weg" : [
+        "9217",
+        "0769"
+      ]
+    },
+    {
+      "ergebnis" : "[AHV-Nummer geschwärzt]",
+      "name" : "AHV OCR O",
+      "text" : "756.9217.O769.85",
+      "weg" : [
+        "9217"
+      ]
+    },
+    {
+      "ergebnis" : "[AHV-Nummer geschwärzt]",
+      "name" : "AHV Komma",
+      "text" : "756.9217,0769.85",
+      "weg" : [
+        "9217"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "IBAN Punkte",
+      "text" : "CH93.0076.2011.6238.5295.7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "IBAN Strich",
+      "text" : "CH93-0076-2011-6238-5295-7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "IBAN klein",
+      "text" : "ch93 0076 2011 6238 5295 7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "IBAN[IBAN geschwärzt]",
+      "name" : "IBAN Label klebt",
+      "text" : "IBANCH9300762011623852957",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "IBAN zwei Leer",
+      "text" : "CH93  0076  2011  6238  5295  7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "IBAN: [IBAN geschwärzt]",
+      "name" : "IBAN Rest fehlt",
+      "text" : "IBAN: CH93 0076 2011 6238 5295",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "IBAN [IBAN geschwärzt]",
+      "name" : "IBAN Prefix fehlt",
+      "text" : "IBAN 93 0076 2011 6238 5295 7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "IBAN Maske",
+      "text" : "CH93 0076 2011 6238 S295 7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "WiFi Password  [Geheimnis geschwärzt]",
+      "name" : "unifi",
+      "text" : "WiFi Password  Lerchenweg77",
+      "weg" : [
+        "Lerchen"
+      ]
+    },
+    {
+      "ergebnis" : "WLAN-Netzwerkschlüssel  [Geheimnis geschwärzt]",
+      "name" : "fritz",
+      "text" : "WLAN-Netzwerkschlüssel  48213377559012345678",
+      "weg" : [
+        "4821"
+      ]
+    },
+    {
+      "ergebnis" : "WLAN-Netzwerkschlüssel (WPA2): [Geheimnis geschwärzt]",
+      "name" : "fritz2",
+      "text" : "WLAN-Netzwerkschlüssel (WPA2): 4821 3377 5590 1234 5678",
+      "weg" : [
+        "4821",
+        "5678"
+      ]
+    },
+    {
+      "ergebnis" : "username:s:firma\\admin\npassword [Geheimnis geschwärzt] geschwärzt]",
+      "name" : "rdp datei",
+      "text" : "username:s:firma\\admin\npassword 51:b:01000000D08C9DDF0115D1118C7A00C0",
+      "weg" : [
+        "D08C9"
+      ]
+    },
+    {
+      "ergebnis" : "ansible_become_pass=[Geheimnis geschwärzt]",
+      "name" : "ansible",
+      "text" : "ansible_become_pass=Birke!77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "MYSQL_ROOT_PASSWORD: [Geheimnis geschwärzt]",
+      "name" : "docker",
+      "text" : "MYSQL_ROOT_PASSWORD: Birke77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "SECRET_KEY = '[Geheimnis geschwärzt]'",
+      "name" : "django",
+      "text" : "SECRET_KEY = 'x7#kd9@qmz!4vbn2'",
+      "weg" : [
+        "x7#kd"
+      ]
+    },
+    {
+      "ergebnis" : "smtp_auth_passwd [Geheimnis geschwärzt]",
+      "name" : "smtp",
+      "text" : "smtp_auth_passwd Birke!77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "jdbc:mysql://db/kunden?user=app&password=[Geheimnis geschwärzt]",
+      "name" : "jdbc",
+      "text" : "jdbc:mysql://db/kunden?user=app&password=Birke77x&ssl=1",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "ftp://kunde:[Geheimnis geschwärzt]@ftp.kunde.ch",
+      "name" : "ftp",
+      "text" : "ftp://kunde:Birke77x@ftp.kunde.ch",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "/interface wireless security-profiles set wpa2-pre-shared-key=[Geheimnis geschwärzt]",
+      "name" : "mikrotik",
+      "text" : "/interface wireless security-profiles set wpa2-pre-shared-key=Birke77xx",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Preshared key  [Geheimnis geschwärzt]",
+      "name" : "sophos",
+      "text" : "Preshared key  Birke!77xx",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "username admin password [Geheimnis geschwärzt] user-type admin",
+      "name" : "zyxel",
+      "text" : "username admin password Birke77x user-type admin",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "ldapsearch -D cn=admin -w [Geheimnis geschwärzt] -b dc=x",
+      "name" : "ldap",
+      "text" : "ldapsearch -D cn=admin -w Birke!77x -b dc=x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Gruppenpasswort: [Geheimnis geschwärzt]",
+      "name" : "vpn",
+      "text" : "Gruppenpasswort: Birke77",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Hallo Peter, hier das PW für den Server: [Geheimnis geschwärzt] Gruss",
+      "name" : "mail",
+      "text" : "Hallo Peter, hier das PW für den Server: Birke!77x Gruss",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Das Kennwort wurde auf [Geheimnis geschwärzt] gesetzt",
+      "name" : "mail2",
+      "text" : "Das Kennwort wurde auf Birke77x gesetzt",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "pw ist [Geheimnis geschwärzt]",
+      "name" : "chat",
+      "text" : "pw ist Birke77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Login wäre admin und [Geheimnis geschwärzt]",
+      "name" : "chat2",
+      "text" : "Login wäre admin und Birke!77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Gerät  Benutzer  Passwort\nSW01  admin  [Geheimnis geschwärzt]\nSW02  admin  [Geheimnis geschwärzt]",
+      "name" : "tabelle",
+      "text" : "Gerät  Benutzer  Passwort\nSW01  admin  Birke!77x\nSW02  admin  Tanne!88y",
+      "weg" : [
+        "Birke",
+        "Tanne"
+      ]
+    },
+    {
+      "ergebnis" : "Title: Router\nUser Name: admin\nPassword: [Geheimnis geschwärzt]\nURL: 10.0.0.1",
+      "name" : "keepass",
+      "text" : "Title: Router\nUser Name: admin\nPassword: Birke!77x\nURL: 10.0.0.1",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "Username\nadmin\nPassword\n[Geheimnis geschwärzt]",
+      "name" : "bitwarden",
+      "text" : "Username\nadmin\nPassword\nBirke!77x",
+      "weg" : [
+        "Birke"
+      ]
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "name" : "anthropic",
+      "text" : "sk-ant-api03-Ab12Cd34Ef56Gh78-Ij90Kl12",
+      "weg" : [
+        "Ab12"
+      ]
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "name" : "gitlab",
+      "text" : "glpat-Xy12Zz34Ab56Cd78Ef90",
+      "weg" : [
+        "Xy12"
+      ]
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "name" : "sendgrid",
+      "text" : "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",
+      "weg" : [
+        "ab12CD",
+        "mn12OP"
+      ]
+    },
+    {
+      "ergebnis" : "Auth Token  [Geheimnis geschwärzt]",
+      "name" : "twilio",
+      "text" : "Auth Token  9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "weg" : [
+        "9f8e"
+      ]
+    },
+    {
+      "ergebnis" : "123456789:[Geheimnis geschwärzt]",
+      "name" : "telegram",
+      "text" : "123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw",
+      "weg" : [
+        "AAHdq"
+      ]
+    },
+    {
+      "ergebnis" : "App-Passwort\n[Geheimnis geschwärzt]",
+      "name" : "gmail app",
+      "text" : "App-Passwort\nabcd efgh ijkl mnop",
+      "weg" : [
+        "abcd",
+        "mnop"
+      ]
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "name" : "ssh key",
+      "text" : "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5v",
+      "weg" : [
+        "b3Blbn"
+      ]
+    },
+    {
+      "ergebnis" : "Wiederherstellungsschlüssel: [Geheimnis geschwärzt]",
+      "name" : "bitlocker",
+      "text" : "Wiederherstellungsschlüssel: 123456-234567-345678-456789-567890-678901-789012-890123",
+      "weg" : [
+        "234567"
+      ]
+    },
+    {
+      "ergebnis" : "Lizenz [Geheimnis geschwärzt]",
+      "name" : "office key",
+      "text" : "Lizenz VK7JG-NPHTM-C97JM-9MPGT-3V66T",
+      "weg" : [
+        "NPHTM"
+      ]
+    },
+    {
+      "ergebnis" : "mTAN: [Geheimnis geschwärzt]",
+      "name" : "mTAN",
+      "text" : "mTAN: 482913",
+      "weg" : [
+        "482913"
+      ]
+    },
+    {
+      "ergebnis" : "Ihr TWINT Code: [Geheimnis geschwärzt]",
+      "name" : "twint",
+      "text" : "Ihr TWINT Code: 48291",
+      "weg" : [
+        "48291"
+      ]
+    },
+    {
+      "ergebnis" : "G-[Geheimnis geschwärzt] ist Ihr Google-Bestätigungscode",
+      "name" : "google",
+      "text" : "G-482913 ist Ihr Google-Bestätigungscode",
+      "weg" : [
+        "482913"
+      ]
+    },
+    {
+      "ergebnis" : "Verwenden Sie [Geheimnis geschwärzt] als Sicherheitscode",
+      "name" : "ms code",
+      "text" : "Verwenden Sie 482913 als Sicherheitscode",
+      "weg" : [
+        "482913"
+      ]
+    },
+    {
+      "ergebnis" : "Your single-use code is: [Geheimnis geschwärzt]",
+      "name" : "ms code2",
+      "text" : "Your single-use code is: 482913",
+      "weg" : [
+        "482913"
+      ]
+    },
+    {
+      "ergebnis" : "Alarmanlage Code: [Geheimnis geschwärzt]",
+      "name" : "alarm",
+      "text" : "Alarmanlage Code: 4829",
+      "weg" : [
+        "4829"
+      ]
+    },
+    {
+      "ergebnis" : "Schlüsselbox [Geheimnis geschwärzt]",
+      "name" : "schlüsselbox",
+      "text" : "Schlüsselbox 4829",
+      "weg" : [
+        "4829"
+      ]
+    },
+    {
+      "ergebnis" : "Konto / Zahlbar an\n[IBAN geschwärzt]\nMuster AG",
+      "name" : "qr iban",
+      "text" : "Konto / Zahlbar an\nCH44 3199 9123 0008 8901 2\nMuster AG",
+      "weg" : [
+        "3199"
+      ]
+    },
+    {
+      "ergebnis" : "Muster AG [IBAN geschwärzt] 1'250.00",
+      "name" : "iban tabelle",
+      "text" : "Muster AG CH5604835012345678009 1'250.00",
+      "weg" : [
+        "0483"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "iban fr",
+      "text" : "FR76 3000 6000 0112 3456 7890 189",
+      "weg" : [
+        "3000"
+      ]
+    },
+    {
+      "ergebnis" : "[Kartennummer geschwärzt]",
+      "name" : "karte amex",
+      "text" : "3782 822463 10005",
+      "weg" : [
+        "822463"
+      ]
+    },
+    {
+      "ergebnis" : "Kreditkarte [Kartennummer geschwärzt] 12/28 123",
+      "name" : "karte exp",
+      "text" : "Kreditkarte 5555 5555 5555 4444 12/28 123",
+      "weg" : [
+        "5555"
+      ]
+    },
+    {
+      "ergebnis" : "Sozialversicherungsnr. [AHV-Nummer geschwärzt]",
+      "name" : "ahv label",
+      "text" : "Sozialversicherungsnr. 756 1234 5678 97",
+      "weg" : [
+        "1234"
+      ]
+    },
+    {
+      "ergebnis" : "Encryption password hint: [Geheimnis geschwärzt] password: [Geheimnis geschwärzt]",
+      "name" : "veeam",
+      "text" : "Encryption password hint: Hund, password: Ahorn_2026",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "VNC-Kennwort [Geheimnis geschwärzt]",
+      "name" : "vnc",
+      "text" : "VNC-Kennwort Ahorn77",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "Zugang Plesk\nBenutzer: kunde1\nPasswort: [Geheimnis geschwärzt]",
+      "name" : "plesk",
+      "text" : "Zugang Plesk\nBenutzer: kunde1\nPasswort: aH9-orn_4",
+      "weg" : [
+        "aH9"
+      ]
+    },
+    {
+      "ergebnis" : "$pw = '[Geheimnis geschwärzt]'",
+      "name" : "ps cred",
+      "text" : "$pw = 'Ahorn77x'",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "curl -H 'X-API-Key: [Geheimnis geschwärzt]' https://x.ch",
+      "name" : "curl header",
+      "text" : "curl -H 'X-API-Key: a1b2c3d4e5f6' https://x.ch",
+      "weg" : [
+        "a1b2c3"
+      ]
+    },
+    {
+      "ergebnis" : "token: [Geheimnis geschwärzt]",
+      "name" : "kubectl",
+      "text" : "token: a8f3.k2l9m4n5o6p7",
+      "weg" : [
+        "k2l9"
+      ]
+    },
+    {
+      "ergebnis" : "Voicemail PIN [Geheimnis geschwärzt]",
+      "name" : "tel code",
+      "text" : "Voicemail PIN 4829",
+      "weg" : [
+        "4829"
+      ]
+    },
+    {
+      "ergebnis" : "SIM PIN1 [Geheimnis geschwärzt] PUK1 [Geheimnis geschwärzt]",
+      "name" : "sim",
+      "text" : "SIM PIN1 4829 PUK1 12345678",
+      "weg" : [
+        "4829",
+        "12345678"
+      ]
+    },
+    {
+      "ergebnis" : "Mein PW: [Geheimnis geschwärzt]",
+      "name" : "swisspass",
+      "text" : "Mein PW: ahornblatt",
+      "weg" : [
+        "ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "Your password has been reset to [Geheimnis geschwärzt]",
+      "name" : "englisch",
+      "text" : "Your password has been reset to Ahorn77x",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort [Geheimnis geschwärzt]",
+      "name" : "klammer",
+      "text" : "Passwort (Ahorn77x)",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "Passwort [Geheimnis geschwärzt]",
+      "name" : "anführung",
+      "text" : "Passwort „Ahorn77x“",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "Admin PW = [Geheimnis geschwärzt] x",
+      "name" : "handschrift",
+      "text" : "Admin PW = Ahorn 77 x",
+      "weg" : [
+        "Ahorn"
+      ]
+    },
+    {
+      "ergebnis" : "bitte auf [IBAN geschwärzt] überweisen",
+      "name" : "iban mail",
+      "text" : "bitte auf CH9300762011623852957 überweisen",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "name" : "iban leer am Anfang",
+      "text" : "C H93 0076 2011 6238 5295 7",
+      "weg" : [
+        "6238"
+      ]
+    },
+    {
+      "ergebnis" : "Mastercard: [Kartennummer geschwärzt]",
+      "name" : "karte",
+      "text" : "Mastercard: 5105105105105100",
+      "weg" : [
+        "5105"
+      ]
+    },
+    {
+      "ergebnis" : "AHV-Nr: [AHV-Nummer geschwärzt]",
+      "name" : "ahv",
+      "text" : "AHV-Nr: 7569217076985",
+      "weg" : [
+        "9217"
+      ]
+    }
+  ],
+  "normal" : [
+    "Router (Modell/Version2)",
+    "Login: admin, Rolle Leser",
+    "git show 6487569f1c7be2d8",
+    "Key Account Manager 2026",
+    "Die PIN-Eingabe schlug fehl",
+    "Community: Netzwerk Bern",
+    "Token Ring",
+    "secret santa 2026",
+    "Passwort - vergessen?",
+    "Prüfnummer 2026-12",
+    "Ausgabe 1234 5678",
+    "Pass: Gotthard 2108 m",
+    "Alpenpass 2026",
+    "tar -pxf archiv2026.tar",
+    "mkdir -p projekt2026/src",
+    "ssh -p 2222 root@srv",
+    "docker run -p 8080:80 nginx",
+    "key 1 von 20",
+    "Cookie: Einstellungen 2026",
+    "KeyError: 'name2'",
+    "PrimaryKey(id=42)",
+    "public key fingerprint SHA256",
+    "session=neu",
+    "Backup vom 23.12.2026",
+    "AB123 Rechnung 2026",
+    "Schlüssel 12 zurückgegeben",
+    "Artikel 12345-67890",
+    "MAC 00-1A-2B-3C-4D-5E",
+    "S-1-5-21-3623811015-3361044348-30300820-1013",
+    "KB5034441",
+    "10.0.0.5/24",
+    "2026-12-23T07:11:12.345Z",
+    "DE 2026 Bericht 12",
+    "Windows 11 26H2 Build 28000.1234",
+    "Total CHF 12'345.67",
+    "Sources/ChronosKern/KI/KIWerkzeuge.swift:174",
+    "https://github.com/netwolkch/chronos/releases/tag/v0.3.5",
+    "admin/user2026",
+    "und/oder",
+    "AN12 34 56",
+    "Kennwort ändern",
+    "PSK aktiv",
+    "Snmp Community fehlt",
+    "basic auth deaktiviert",
+    "Secret Server 2026",
+    "pass -c",
+    "Boarding Pass LX1234",
+    "PLZ Code: 8000",
+    "Fehler Code: 10060",
+    "Exit code: 1603",
+    "C#12 und F#9",
+    "a.Muster2@kunde.ch",
+    "@Published2 var",
+    "Q&A2026",
+    "$HOME/Bin2",
+    "R&D-Team2",
+    "Passwort auf Seite 2026 ändern",
+    "HTTP Status Code: 4040",
+    "2026 als Startjahr",
+    "Artikelcode 48291",
+    "Passwort zu kurz (min. 12)",
+    "x+Y2",
+    "SELECT * FROM Kunde2",
+    "2024 2025 2026 2027",
+    "1500 2000 2500 3000",
+    "admin@SRV-FAB-01",
+    "Rabatt 20%Winter9",
+    "Referenz 21 00000 00003 13947 14300 09017",
+    "Telefon 044 512 34 56 / 079 123 45 67"
+  ],
+  "weitere" : [
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "-----BEGIN RSA PRIVATE KEY-----\nMIIEow\nabc"
+    },
+    {
+      "ergebnis" : "123456-234567",
+      "text" : "123456-234567"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "123456-234567-345678-456789-\n567890-678901-789012-890123"
+    },
+    {
+      "ergebnis" : "1766361600000",
+      "text" : "1766361600000"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt] ist Ihr Code",
+      "text" : "482913 ist Ihr Code"
+    },
+    {
+      "ergebnis" : "[Kartennummer geschwärzt]",
+      "text" : "5500-0000-0000-0004"
+    },
+    {
+      "ergebnis" : "550e8400-e29b-41d4-a716-446655440000",
+      "text" : "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "ergebnis" : "7569217076984",
+      "text" : "7569217076984"
+    },
+    {
+      "ergebnis" : "[AHV-Nummer geschwärzt]",
+      "text" : "7569217076985"
+    },
+    {
+      "ergebnis" : "AHV [AHV-Nummer geschwärzt] x",
+      "text" : "AHV 756.9217.0769.85 x"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "AKIAIOSFODNN7EXAMPLE"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "AKIAIOSFODNNEXAMPLE"
+    },
+    {
+      "ergebnis" : "Benutzer: admin / [Geheimnis geschwärzt]",
+      "text" : "Benutzer: admin / Sommer2026!"
+    },
+    {
+      "ergebnis" : "Benutzer\nPasswort\nadmin\n[Geheimnis geschwärzt]",
+      "text" : "Benutzer\nPasswort\nadmin\nSommer2026!"
+    },
+    {
+      "ergebnis" : "CH-8000 Zürich",
+      "text" : "CH-8000 Zürich"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt], Passwort: [Geheimnis geschwärzt]",
+      "text" : "CH93 0076 2011 6238 5295 7, Passwort: Sommer2026!"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "text" : "CH93 0076 2011 6238 5296 7"
+    },
+    {
+      "ergebnis" : "CH93 0076 2011\nBern, 3011",
+      "text" : "CH93 0076 2011\nBern, 3011"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "text" : "CH9300762011623852957"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]\nnächste Zeile",
+      "text" : "DE89 3704 0044 0532 0130 00\nnächste Zeile"
+    },
+    {
+      "ergebnis" : "Das Passwort lautet [Geheimnis geschwärzt]",
+      "text" : "Das Passwort lautet Sommer2026!"
+    },
+    {
+      "ergebnis" : "Exit Code 1603",
+      "text" : "Exit Code 1603"
+    },
+    {
+      "ergebnis" : "Fehlercode 10060",
+      "text" : "Fehlercode 10060"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt].",
+      "text" : "GB82 WEST 1234 5698 7654 32."
+    },
+    {
+      "ergebnis" : "IBAN [IBAN geschwärzt]\nBetrag",
+      "text" : "IBAN CH93 0076 2011\n6238 5295 7\nBetrag"
+    },
+    {
+      "ergebnis" : "Ihr Bestätigungscode lautet [Geheimnis geschwärzt]",
+      "text" : "Ihr Bestätigungscode lautet 482913"
+    },
+    {
+      "ergebnis" : "Ihr neues Passwort ist: [Geheimnis geschwärzt]",
+      "text" : "Ihr neues Passwort ist: Sommer2026!"
+    },
+    {
+      "ergebnis" : "Konto [IBAN geschwärzt] BETRAG 50",
+      "text" : "Konto CH93 0076 2011 6238 5295 7 BETRAG 50"
+    },
+    {
+      "ergebnis" : "Konto [IBAN geschwärzt] Betrag",
+      "text" : "Konto CH93 0076 2011 6238 5295 7 Betrag"
+    },
+    {
+      "ergebnis" : "PIN: [Geheimnis geschwärzt]",
+      "text" : "PIN: 4829"
+    },
+    {
+      "ergebnis" : "PW: [Geheimnis geschwärzt]",
+      "text" : "PW: Sommer2026!"
+    },
+    {
+      "ergebnis" : "Passwort (neu): [Geheimnis geschwärzt]",
+      "text" : "Passwort (neu): Sommer2026!"
+    },
+    {
+      "ergebnis" : "Passwort für admin: [Geheimnis geschwärzt]",
+      "text" : "Passwort für admin: Sommer2026!"
+    },
+    {
+      "ergebnis" : "Passwort ist abgelaufen",
+      "text" : "Passwort ist abgelaufen"
+    },
+    {
+      "ergebnis" : "Passwort ist falsch!",
+      "text" : "Passwort ist falsch!"
+    },
+    {
+      "ergebnis" : "Passwort vergessen?",
+      "text" : "Passwort vergessen?"
+    },
+    {
+      "ergebnis" : "Passwort vergessen?\nHilfe",
+      "text" : "Passwort vergessen?\nHilfe"
+    },
+    {
+      "ergebnis" : "Passwort: [Geheimnis geschwärzt]",
+      "text" : "Passwort: Ab3$xy"
+    },
+    {
+      "ergebnis" : "Passwort: [Geheimnis geschwärzt]",
+      "text" : "Passwort: KorrektPferdBatterie"
+    },
+    {
+      "ergebnis" : "Passwort: [Geheimnis geschwärzt]",
+      "text" : "Passwort: Sommer 2026!"
+    },
+    {
+      "ergebnis" : "Passwort: [Geheimnis geschwärzt] ok",
+      "text" : "Passwort: Sommer2026! ok"
+    },
+    {
+      "ergebnis" : "Passwort:\n[Geheimnis geschwärzt]",
+      "text" : "Passwort:\nSommer2026!"
+    },
+    {
+      "ergebnis" : "Passwort\nAnmelden",
+      "text" : "Passwort\nAnmelden"
+    },
+    {
+      "ergebnis" : "Passwort\n[Geheimnis geschwärzt]",
+      "text" : "Passwort\nSommer2026!"
+    },
+    {
+      "ergebnis" : "Rechnung 2026-12-17, CHF 1'250.00",
+      "text" : "Rechnung 2026-12-17, CHF 1'250.00"
+    },
+    {
+      "ergebnis" : "Schlüssel [Geheimnis geschwärzt]",
+      "text" : "Schlüssel 3f9a1c7be2d84f60a5b3c9d1e7f20486"
+    },
+    {
+      "ergebnis" : "Server=db;Password=[Geheimnis geschwärzt];",
+      "text" : "Server=db;Password=Sommer2026!;"
+    },
+    {
+      "ergebnis" : "Sicherheitscode\n[Geheimnis geschwärzt]",
+      "text" : "Sicherheitscode\n482 913"
+    },
+    {
+      "ergebnis" : "Tel. +41 44 123 45 67",
+      "text" : "Tel. +41 44 123 45 67"
+    },
+    {
+      "ergebnis" : "Ticket #4711 Drucker Müller",
+      "text" : "Ticket #4711 Drucker Müller"
+    },
+    {
+      "ergebnis" : "Ticket 4111111111111112",
+      "text" : "Ticket 4111111111111112"
+    },
+    {
+      "ergebnis" : "Token abgelaufen",
+      "text" : "Token abgelaufen"
+    },
+    {
+      "ergebnis" : "Visa [Kartennummer geschwärzt], gültig",
+      "text" : "Visa 4111 1111 1111 1111, gültig"
+    },
+    {
+      "ergebnis" : "Visa [Kartennummer geschwärzt]",
+      "text" : "Visa 4111 1111 1111 1112"
+    },
+    {
+      "ergebnis" : "\"password\": \"[Geheimnis geschwärzt]\"",
+      "text" : "\"password\": \"Sommer2026!\""
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5"
+    },
+    {
+      "ergebnis" : "admin@SRV-FAB-01:~$ df -h",
+      "text" : "admin@SRV-FAB-01:~$ df -h"
+    },
+    {
+      "ergebnis" : "commit 6487569f1c7be2d84f60a5b3c9d1e7f204861234",
+      "text" : "commit 6487569f1c7be2d84f60a5b3c9d1e7f204861234"
+    },
+    {
+      "ergebnis" : "curl -u admin:[Geheimnis geschwärzt] https://x.ch",
+      "text" : "curl -u admin:Sommer2026! https://x.ch"
+    },
+    {
+      "ergebnis" : "curl-u admin:[Geheimnis geschwärzt] https://x.ch",
+      "text" : "curl-u admin:Sommer2026! https://x.ch"
+    },
+    {
+      "ergebnis" : "export API_KEY=[Geheimnis geschwärzt]",
+      "text" : "export API_KEY=abc12345xyz"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+    },
+    {
+      "ergebnis" : "https://admin:[Geheimnis geschwärzt]@srv01.example.com/x",
+      "text" : "https://admin:Sommer2026@srv01.example.com/x"
+    },
+    {
+      "ergebnis" : "https://srv01:8443/x",
+      "text" : "https://srv01:8443/x"
+    },
+    {
+      "ergebnis" : "[Geheimnis geschwärzt]",
+      "text" : "sk-ant-api03-abcdefGHIJKL1234567890"
+    },
+    {
+      "ergebnis" : "[IBAN geschwärzt]",
+      "text" : "CH93 CH93 0076 2011 6238 5295 7"
+    },
+    {
+      "ergebnis" : "Konto [IBAN geschwärzt] und mehr Text danach",
+      "text" : "Konto AT12 CH93 0076 2011 6238 5295 7 und mehr Text danach"
+    }
+  ]
+}

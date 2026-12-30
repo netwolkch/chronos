@@ -1,0 +1,64 @@
+<!-- BildStile.xaml – Knöpfe und Filter von Suche, Zeitleiste und Bildansicht -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Knopf mit Symbol. Content = Zeichen aus Segoe Fluent Icons -->
+  <Style x:Key="SymbolKnopf" TargetType="ButtonBase">
+    <Setter Property="FontFamily" Value="{DynamicResource Symbole}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="MinWidth" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border x:Name="Grund" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+            <ContentPresenter x:Name="Inhalt" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Grund" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Inhalt" Property="Opacity" Value="0.7" /></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Inhalt" Property="Opacity" Value="0.35" /></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Wie SymbolKnopf, aber mit normaler Schrift -->
+  <Style x:Key="TextKnopf" TargetType="ButtonBase" BasedOn="{StaticResource SymbolKnopf}">
+    <Setter Property="FontFamily" Value="{DynamicResource {x:Static SystemFonts.MessageFontFamilyKey}}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="10,0" />
+  </Style>
+
+  <!-- Filter: gewählt in Beere, sonst dezent gefüllt. Passt auf RadioButton und ToggleButton -->
+  <Style x:Key="Chip" TargetType="ToggleButton">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Grund" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="14" Padding="11,4">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Grund" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Grund" Property="Background" Value="{DynamicResource Beere}" />
+              <Setter TargetName="Grund" Property="BorderBrush" Value="{DynamicResource Beere}" />
+              <Setter Property="Foreground" Value="White" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Grund" Property="Opacity" Value="0.7" /></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

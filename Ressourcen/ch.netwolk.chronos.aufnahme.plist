@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- LaunchAgent der Aufnahme, registriert über SMAppService.agent (Einstellungen › Bei der Anmeldung starten).
+     Liegt in Chronos.app/Contents/Library/LaunchAgents; BundleProgram ist relativ zu Chronos.app.
+     Das Log schreibt der Prozess selbst (~/Library/Logs/Chronos/aufnahme.log). -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>ch.netwolk.chronos.aufnahme</string>
+	<key>BundleProgram</key>
+	<string>Contents/Helpers/ChronosAufnahme.app/Contents/MacOS/chronos</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>Contents/Helpers/ChronosAufnahme.app/Contents/MacOS/chronos</string>
+		<string>aufnahme</string>
+	</array>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>ch.netwolk.chronos</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+</dict>
+</plist>
