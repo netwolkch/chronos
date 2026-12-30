@@ -1,4 +1,4 @@
-// ZeitleisteAnsicht.swift – Frame gross, unten eine Leiste über den Tag, eingefärbt nach App
+// ZeitleisteAnsicht.swift – Frame gross, unten eine Leiste über den Tag, eingefärbt nach App, darunter die App-Symbole
 // Kontext: Benutzerkontext, UI. Design Q8: Lücken (Pause, Sperre, Mac aus) bleiben leer, Zoom von Tag bis
 // Minute (Pinch, ⌘+ / ⌘−, Knöpfe), ←/→ vorheriger/nächster Frame, ⌥←/⌥→ App-Wechsel, Tag oben, Bildschirm
 // umschaltbar. Look: Das Bild läuft bis an den Rand, Titelleiste und Zeitleiste schweben als Glas darüber.
@@ -16,7 +16,7 @@ struct ZeitleisteAnsicht: View {
     @StateObject private var leisteZeigen = Lokal<Bool>(true)
     @Environment(\.accessibilityReduceMotion) private var ruhig
 
-    static let leistenHoehe: CGFloat = 112
+    static let leistenHoehe: CGFloat = 134
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -109,7 +109,7 @@ struct ZeitleisteAnsicht: View {
     }
 }
 
-/// Die Zeitleiste als Glas-Fläche: App und Zeit, Farbleiste mit Abspielkopf, Uhrzeiten, Vorschau beim Darüberfahren.
+/// Die Zeitleiste als Glas-Fläche: App und Zeit, Farbleiste mit Abspielkopf, App-Symbole, Uhrzeiten, Vorschau beim Darüberfahren.
 struct Leiste: View {
     @ObservedObject var m: ZeitleisteModell
     @StateObject private var pinchStart = Lokal<(Double, Double)?>(nil)
@@ -117,6 +117,9 @@ struct Leiste: View {
 
     static let rand: CGFloat = 20
     static let vorschau = CGSize(width: 208, height: 130)
+    static let symbol: CGFloat = 16
+    /// Höhe der Reihe mit den App-Symbolen, samt Abstand zur Farbleiste.
+    static let symbolReihe: CGFloat = 22
 
     var body: some View {
         VStack(spacing: 8) {
@@ -221,16 +224,26 @@ struct Leiste: View {
         let von = m.sichtVon, bis = m.sichtBis
         guard bis > von else { return }
         func x(_ t: Double) -> CGFloat { CGFloat((t - von) / (bis - von)) * size.width }
-        let balkenY: CGFloat = 5, balkenH = max(8, size.height - 26)
+        let balkenY: CGFloat = 5, balkenH = max(8, size.height - 26 - Self.symbolReihe)
 
         // Hintergrund (leer = nicht aufgenommen)
         ctx.fill(Path(roundedRect: CGRect(x: 0, y: balkenY, width: size.width, height: balkenH), cornerRadius: 7),
                  with: .color(.primary.opacity(0.08)))
         // Abschnitte nach App, abgerundet und mit feiner Lücke, sobald Platz dafür ist
-        for a in m.abschnitte where a.bis >= von && a.von <= bis {
+        let sichtbar = m.abschnitte.filter { $0.bis >= von && $0.von <= bis }
+        for a in sichtbar {
             let x0 = x(max(a.von, von)), w = max(1.5, x(min(a.bis, bis)) - x0)
             let r = CGRect(x: x0, y: balkenY, width: w > 5 ? w - 1.5 : w, height: balkenH)
             ctx.fill(Path(roundedRect: r, cornerRadius: min(6, r.width / 3)), with: .color(Farben.app(a.bundleID ?? a.app)))
+        }
+        // App-Symbole unter ihrem Abschnitt, so viele wie Platz haben
+        let spannen = sichtbar.map { (von: Double(x(max($0.von, von))), bis: Double(x(min($0.bis, bis)))) }
+        for p in Symbolreihe.plaetze(spannen, breite: Double(size.width), symbol: Double(Self.symbol)) {
+            let ns = AppSymbole.symbol(sichtbar[p.index].bundleID)
+            // Ersatzsymbol (App fehlt): Als NSImage bliebe es im hellen Design weiss
+            var bild = ctx.resolve(ns.isTemplate ? Image(systemName: "macwindow") : Image(nsImage: ns))
+            if ns.isTemplate { bild.shading = .color(.primary.opacity(0.75)) }
+            ctx.draw(bild, in: CGRect(x: CGFloat(p.mitte) - Self.symbol / 2, y: balkenY + balkenH + 6, width: Self.symbol, height: Self.symbol))
         }
         // Skala
         let spanne = bis - von
@@ -243,7 +256,7 @@ struct Leiste: View {
             let px = x(t)
             if px - letzteBeschriftung > 48, px > 16, px < size.width - 16 {
                 ctx.draw(Text(fmt.string(from: Date(timeIntervalSince1970: t))).font(.caption2).foregroundStyle(.primary.opacity(0.75)),
-                         at: CGPoint(x: px, y: balkenY + balkenH + 12), anchor: .center)
+                         at: CGPoint(x: px, y: balkenY + balkenH + Self.symbolReihe + 12), anchor: .center)
                 letzteBeschriftung = px
             }
             t += schritt

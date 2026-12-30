@@ -96,6 +96,28 @@ public static class Zeitstrahl
         return marken;
     }
 
+    /// <summary>Schmalere Abschnitte bekommen kein Symbol, die Zuordnung wäre nicht mehr erkennbar.</summary>
+    public const double SymbolMindestbreite = 6;
+
+    /// <summary>Setzt die App-Symbole mittig unter ihren Abschnitt, die breitesten zuerst. Was ein gesetztes Symbol berühren würde, fällt weg.</summary>
+    /// <param name="spannen">Sichtbarer Teil der Abschnitte in Punkten, von links nach rechts.</param>
+    /// <returns>Index des Abschnitts und Mitte des Symbols, von links nach rechts.</returns>
+    /// <remarks>Gleiche Regeln wie Symbolreihe.swift auf dem Mac.</remarks>
+    public static List<(int Index, double Mitte)> Symbolreihe(IReadOnlyList<(double Von, double Bis)> spannen, double breite, double symbol, double abstand = 3)
+    {
+        var gesetzt = new List<(int Index, double Mitte)>();
+        if (breite < symbol) return gesetzt;
+        // OrderBy ist stabil: Bei gleicher Breite gilt der linke zuerst
+        foreach (var i in Enumerable.Range(0, spannen.Count).Where(i => spannen[i].Bis - spannen[i].Von >= SymbolMindestbreite)
+                     .OrderByDescending(i => spannen[i].Bis - spannen[i].Von))
+        {
+            var mitte = Math.Clamp((spannen[i].Von + spannen[i].Bis) / 2, symbol / 2, breite - symbol / 2);
+            if (gesetzt.All(g => Math.Abs(g.Mitte - mitte) >= symbol + abstand)) gesetzt.Add((i, mitte));
+        }
+        gesetzt.Sort((a, b) => a.Mitte.CompareTo(b.Mitte));
+        return gesetzt;
+    }
+
     /// <summary>Stabile Nummer pro App (FNV-1a, wie auf dem Mac). GetHashCode ist in jedem Prozess anders.</summary>
     public static int Farbnummer(string schluessel, int anzahl)
     {

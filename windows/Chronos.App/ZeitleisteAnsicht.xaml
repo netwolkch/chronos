@@ -67,7 +67,7 @@
           <TextBlock x:Name="Spanne" DockPanel.Dock="Right" Style="{StaticResource Hinweis}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="NoWrap" />
           <TextBlock x:Name="Fenstertitel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </DockPanel>
-        <l:ZeitleisteStrahl x:Name="Strahl" Height="62" Margin="0,4,0,0" />
+        <l:ZeitleisteStrahl x:Name="Strahl" Height="84" Margin="0,4,0,0" />
       </StackPanel>
     </Border>
   </Grid>

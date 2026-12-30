@@ -1,4 +1,4 @@
-// ZeitleisteStrahl.cs – der Balken der Zeitleiste: Abschnitte in App-Farben, Lücken, Uhrzeiten, Abspielkopf
+// ZeitleisteStrahl.cs – der Balken der Zeitleiste: Abschnitte in App-Farben, App-Symbole, Lücken, Uhrzeiten, Abspielkopf
 // Kontext: Benutzerkontext. Die Abschnitte werden nur neu gezeichnet, wenn sie oder der Ausschnitt wechseln. Abspielkopf und
 // Mausstrich liegen in einer eigenen Ebene, damit Spulen auch mit 20'000 Bildern pro Tag flüssig bleibt.
 
@@ -14,7 +14,7 @@ namespace Chronos.App;
 
 public sealed class ZeitleisteStrahl : FrameworkElement
 {
-    private const double BalkenOben = 5, SkalaHoehe = 21;
+    private const double BalkenOben = 5, SkalaHoehe = 21, SymbolGroesse = 16, SymbolReihe = 22;
 
     private static readonly DependencyProperty GrundProperty = Pinsel("Grund"), SchriftProperty = Pinsel("Schrift");
     private static DependencyProperty Pinsel(string name) => DependencyProperty.Register(name, typeof(Brush), typeof(ZeitleisteStrahl),
@@ -24,6 +24,7 @@ public sealed class ZeitleisteStrahl : FrameworkElement
     private IReadOnlyList<AppAbschnitt> abschnitte = [];
     private ZeitSicht sicht;
     private double? aktuell, maus;
+    private readonly HashSet<string> gesucht = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Geklickt oder gezogen: gewünschte Zeit.</summary>
     public event Action<double>? Gewaehlt;
@@ -42,6 +43,7 @@ public sealed class ZeitleisteStrahl : FrameworkElement
     {
         Focusable = true;
         AddVisualChild(zeiger);
+        RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
         SetResourceReference(GrundProperty, "ControlFillColorSecondaryBrush");
         SetResourceReference(SchriftProperty, "TextFillColorSecondaryBrush");
     }
@@ -50,7 +52,7 @@ public sealed class ZeitleisteStrahl : FrameworkElement
     protected override Visual GetVisualChild(int index) => index == 0 ? zeiger : throw new ArgumentOutOfRangeException(nameof(index));
 
     private Brush Schrift => GetValue(SchriftProperty) as Brush ?? Brushes.Gray;
-    private double BalkenHoehe => Math.Max(8, ActualHeight - BalkenOben - SkalaHoehe);
+    private double BalkenHoehe => Math.Max(8, ActualHeight - BalkenOben - SymbolReihe - SkalaHoehe);
 
     public void Setzen(IReadOnlyList<AppAbschnitt> neu, ZeitSicht neueSicht)
     {
@@ -78,11 +80,14 @@ public sealed class ZeitleisteStrahl : FrameworkElement
         double Runden(double x) => Math.Round(x * dpi.DpiScaleX) / dpi.DpiScaleX;
         var dunkel = AppFarben.IstDunkel(Schrift);
         var rechts = -1.0;
+        var (sichtbar, spannen) = (new List<AppAbschnitt>(), new List<(double, double)>());
         for (var i = Zeitstrahl.ErsterAb(abschnitte, sicht.Von); i < abschnitte.Count && abschnitte[i].Von <= sicht.Bis; i++)
         {
             var a = abschnitte[i];
             var x0 = Runden(Math.Max(0, sicht.X(a.Von, breite)));
             var x1 = Runden(Math.Min(breite, sicht.X(a.Bis, breite)));
+            sichtbar.Add(a);
+            spannen.Add((x0, x1));
             // Schmaler als ein Pixel und schon überdeckt: Mehr Rechtecke als Pixel gibt es so nie
             if (x1 <= rechts) continue;
             x0 = Math.Max(x0, rechts);
@@ -94,15 +99,38 @@ public sealed class ZeitleisteStrahl : FrameworkElement
             dc.DrawRoundedRectangle(AppFarben.Pinsel(a.Schluessel, dunkel), null, r, rund, rund);
         }
 
+        // App-Symbole unter ihrem Abschnitt, so viele wie Platz haben
+        foreach (var (i, mitte) in Zeitstrahl.Symbolreihe(spannen, breite, SymbolGroesse))
+            dc.DrawImage(Symbol(sichtbar[i]), new Rect(Runden(mitte - SymbolGroesse / 2), BalkenOben + hoehe + 6, SymbolGroesse, SymbolGroesse));
+
+        var skala = BalkenOben + hoehe + SymbolReihe;
         var schrift = new Typeface(SystemFonts.MessageFontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
         foreach (var t in Zeitstrahl.Marken(sicht, breite))
         {
             var x = sicht.X(t, breite);
-            dc.DrawRectangle(Schrift, null, new Rect(Runden(x), BalkenOben + hoehe, 1 / dpi.DpiScaleX, 3));
+            dc.DrawRectangle(Schrift, null, new Rect(Runden(x), skala, 1 / dpi.DpiScaleX, 3));
             if (x < 16 || x > breite - 16) continue;
             var text = new FormattedText(BildFormat.Uhr(t), Texte.Kultur, FlowDirection.LeftToRight, schrift, 11, Schrift, dpi.PixelsPerDip);
-            dc.DrawText(text, new Point(x - text.Width / 2, BalkenOben + hoehe + 4));
+            dc.DrawText(text, new Point(x - text.Width / 2, skala + 4));
         }
+    }
+
+    /// <summary>Das echte Symbol, wenn es schon da ist. Sonst der Buchstabe, und neu zeichnen, sobald es gefunden ist.</summary>
+    private ImageSource Symbol(AppAbschnitt a)
+    {
+        if (!string.IsNullOrEmpty(a.Programm))
+        {
+            var suche = AppSymbole.Suchen(a.Programm);
+            if (suche is { IsCompletedSuccessfully: true, Result: { } da }) return da;
+            if (!suche.IsCompleted && gesucht.Add(a.Programm)) NeuZeichnenNach(suche);
+        }
+        return AppSymbole.Buchstabe(a.Programm, a.AppName);
+    }
+
+    private async void NeuZeichnenNach(Task<ImageSource?> suche)
+    {
+        try { if (await suche is not null) InvalidateVisual(); }
+        catch (Exception e) { System.Diagnostics.Debug.WriteLine(e); } // dann bleibt der Buchstabe
     }
 
     protected override void OnRenderSizeChanged(SizeChangedInfo i) { base.OnRenderSizeChanged(i); ZeigerZeichnen(); }
