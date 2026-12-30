@@ -1,6 +1,6 @@
 # Mögliche nächste Schritte
 
-Ideen und offene Punkte. Stand: 29.12.2026.
+Ideen und offene Punkte, ohne feste Reihenfolge oder Termin.
 
 ## KI („Fragen“)
 
@@ -15,6 +15,6 @@ Ideen und offene Punkte. Stand: 29.12.2026.
 
 ## Windows
 
-- **Messung** über drei Arbeitstage, dann mit den Zielwerten im [Konzept](windows-konzept.md#woran-wir-den-erfolg-messen) vergleichen.
+- **Messung** im Alltag über drei Tage, dann mit den Zielwerten im [Konzept](windows-konzept.md#woran-wir-den-erfolg-messen) vergleichen.
 - **Signatur** des Setups, damit SmartScreen nicht mehr warnt.
 - **Weitere Geräte**, auch ARM.

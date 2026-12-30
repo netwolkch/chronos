@@ -2,7 +2,7 @@
 
 Aufbau, Bauen, Signierung, Datenablage und Tests. Was Chronos ist und kann, steht im [README](../README.md).
 
-Weitere Dokumente: [GUI-Design](gui-design.md) · [KI-Design](ki-integration-design.md) · [Format der Text-Boxen](boxes.md) · [Mögliche nächste Schritte](naechste-schritte.md)
+Weitere Dokumente: [GUI-Design](gui-design.md) · [KI-Design](ki-integration-design.md) · [Windows: Aufbau](windows-konzept.md) · [Windows: Grenzen und Testliste](windows-annahmen.md) · [Format der Text-Boxen](boxes.md) · [Mögliche nächste Schritte](naechste-schritte.md)
 
 ## Überblick
 
@@ -221,7 +221,7 @@ Passt ein Wert nicht, hilft Einstellungen › Erweitert (oder `einstellungen.jso
 
 ## Windows
 
-Eigene App in C# mit .NET 10 und WPF, Ordner `windows/`. Konzept: [windows-konzept.md](windows-konzept.md).
+Eigene App in C# mit .NET 10 und WPF, Ordner `windows/`. Aufbau und Entscheide: [windows-konzept.md](windows-konzept.md).
 
 | Projekt | Inhalt |
 | --- | --- |
