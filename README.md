@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/netwolkch/chronos/releases/latest">Neueste Version laden</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip">Für Mac laden</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe">Für Windows laden</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#windows">Windows</a> ·
   <a href="docs/technik.md">Technische Dokumentation</a>
@@ -61,7 +62,7 @@ Auf dem Bildschirm sind oft auch Daten anderer Leute. Kläre vor dem Einsatz bei
 
 Du brauchst einen Mac mit Apple Silicon und macOS 26 oder neuer. Für Windows siehe [Windows](#windows).
 
-1. Unter [Releases](https://github.com/netwolkch/chronos/releases/latest) `Chronos-<Version>.zip` laden, entpacken und `Chronos.app` in den Ordner „Programme“ verschieben.
+1. [`Chronos.zip`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip) laden (immer die neueste Version), entpacken und `Chronos.app` in den Ordner „Programme“ verschieben.
 2. Chronos öffnen. macOS blockiert den ersten Start, weil die App nicht von Apple geprüft ist.
 3. In Systemeinstellungen › Datenschutz & Sicherheit ganz unten auf „Dennoch öffnen“ klicken.
 4. Der Einrichtung folgen. In den Systemeinstellungen heisst der Eintrag für die Bildschirmaufnahme „Chronos Aufnahme“.
@@ -101,7 +102,7 @@ So suchst du genauer:
 
 Chronos gibt es auch für Windows 11 auf Intel und AMD, auf dem gleichen Stand wie für macOS: Suche, Zeitleiste, Fragen, Pause und Ausnahmen, mit derselben Versionsnummer.
 
-1. Unter [Releases](https://github.com/netwolkch/chronos/releases/latest) `Chronos-Setup-<Version>.exe` laden und starten. Für dich allein braucht es keine Administratorrechte.
+1. [`Chronos-Setup.exe`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe) laden (immer die neueste Version) und starten. Für dich allein braucht es keine Administratorrechte.
 2. Warnt Windows, weil das Setup nicht signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“.
 3. Der Einrichtung folgen. Aufgenommen wird erst, wenn du zustimmst.
 

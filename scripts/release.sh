@@ -9,6 +9,9 @@
 # Ergebnis in build/release/: Chronos-<Version>.zip und Chronos-Setup-<Version>.exe, je mit .sha256, das Setup zusätzlich
 # mit .sig (eigener Schlüssel, scripts/update-schluessel-erstellen.sh), und Text des Releases.
 # Beide Dateien gehören in jeden Release: Mac und Windows suchen ihr Update im neuesten.
+# Dazu kommen beide nochmals als Chronos.zip und Chronos-Setup.exe (je mit .sha256). Die Namen bleiben gleich, damit gelten immer:
+#   https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip
+#   https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe
 #
 # Die App ist nicht notarisiert (kein Entwicklerkonto). Der Text des Releases erklärt den ersten Start.
 
@@ -70,11 +73,20 @@ ZIP=$AUS/Chronos-$VERSION.zip
 ditto -c -k --keepParent $APP $ZIP   # ditto erhält Signatur und Rechte
 (cd $AUS && shasum -a 256 ${ZIP:t} > ${ZIP:t}.sha256)
 
+# Gleiche Dateien unter festem Namen, für die immer gleichen Links. Die Updates in der App nehmen weiter die mit Version.
+fester_name() {
+  cp $1 $AUS/$2
+  (cd $AUS && shasum -a 256 $2 > $2.sha256)
+  DATEIEN+=($AUS/$2 $AUS/$2.sha256)
+}
+
 DATEIEN=($ZIP $ZIP.sha256)
+fester_name $ZIP Chronos.zip
 if [[ -f $SETUP ]]; then
   (cd ${SETUP:h} && shasum -a 256 -c ${SETUP:t}.sha256) || fehler "Prüfsumme des Windows-Setups stimmt nicht."
   cp $SETUP $SETUP.sha256 $AUS/
   DATEIEN+=($AUS/${SETUP:t} $AUS/${SETUP:t}.sha256)
+  fester_name $SETUP Chronos-Setup.exe
 fi
 
 # Gegenprobe: entpacken, Signatur und Version prüfen
@@ -121,6 +133,8 @@ Braucht macOS 26 oder neuer und Apple Silicon. Die App ist nicht von Apple notar
 
 **Update von einer älteren Version:** Zuerst in Chronos unter Einstellungen › Allgemein „Chronos bei der Anmeldung starten“ ausschalten und die Menüleiste beenden. Dann \`Chronos.app\` ersetzen, öffnen und den Anmeldestart wieder einschalten. Die Aufnahmen bleiben erhalten. Bequemer geht es direkt unter Einstellungen › Allgemein › Updates.
 
+**Fester Link:** \`Chronos.zip\` ist dieselbe Datei unter festem Namen, immer die neueste: https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip
+
 ## Windows
 
 Braucht Windows 11 auf Intel oder AMD. Das Setup hat keine Authenticode-Signatur, SmartScreen kann warnen. Das Update in der App prüft die eigene Signatur (\`${SETUP:t}.sig\`).
@@ -128,6 +142,7 @@ Braucht Windows 11 auf Intel oder AMD. Das Setup hat keine Authenticode-Signatur
 - **Eine Person:** \`${SETUP:t}\` starten und nur für sich installieren, ohne Administratorrechte.
 - **Ganzes Gerät, unbeaufsichtigt:** als SYSTEM oder Administrator mit \`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS\`
 - **Update:** dasselbe Setup in der neuen Version. Die Aufnahmen bleiben erhalten.
+- **Für Skripte:** \`Chronos-Setup.exe\` ist dieselbe Datei unter festem Namen, immer die neueste: https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe
 
 ## SHA-256
 

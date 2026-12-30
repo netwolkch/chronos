@@ -52,6 +52,15 @@ TZ=Europe/Zurich CHRONOS_DIR=$(mktemp -d) build/Chronos.app/Contents/MacOS/Chron
 
 Nummer in `VERSION` ändern, committen und pushen. `scripts/release.sh` testet, baut und packt nach `build/release/`, ohne etwas zu veröffentlichen (Probelauf). `scripts/release.sh --veroeffentlichen` legt danach Tag und Release mit ZIP, Setup, Prüfsummen und der Signatur des Setups (`.sig`) an. Die Signatur braucht einmal pro Release-Mac `scripts/update-schluessel-erstellen.sh`: Der private Schlüssel liegt im Login-Schlüsselbund („Chronos Update-Signatur“), der öffentliche in `windows/Chronos.Kern/UpdateSchluessel.cs`. Geht der private Schlüssel verloren, muss jede Windows-Installation einmal von Hand aktualisiert werden. Das geht nur auf `main`, ohne offene Änderungen und mit einer neuen Nummer. Die App ist nicht notarisiert: Auf einem anderen Mac muss der erste Start in den Systemeinstellungen erlaubt werden, der Text des Releases erklärt es.
 
+### Feste Links
+
+Diese Links zeigen immer auf die neueste Version:
+
+- Mac: `https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip`
+- Windows: `https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe`
+
+Die Prüfsumme liegt unter demselben Link mit `.sha256`. `scripts/release.sh` legt die Dateien bei jedem Release zusätzlich unter diesen Namen ab, GitHub leitet auf den Release mit der Marke „Latest“ weiter. Ohne Anmeldung gehen die Links nur, solange das Repo öffentlich ist.
+
 ## Update in der App
 
 Einstellungen › Allgemein › Updates. „Jetzt suchen“ fragt den neuesten Release von `netwolkch/chronos` ab, installiert wird auf Klick. Die tägliche Suche ist ab Werk aus. Man schaltet sie dort oder in der Einrichtung ein, vorher geht keine Anfrage hinaus.
@@ -246,6 +255,7 @@ Ein Setup für beide Fälle, unbeaufsichtigt mit `/VERYSILENT /SUPPRESSMSGBOXES 
 
 - Vor dem Austausch beendet das Setup Chronos in allen Sitzungen sauber und startet es danach mit den Rechten der jeweiligen Person.
 - Die Installation für das ganze Gerät hat Vorrang vor der einer Person.
+- Für Install-Skripte gibt es einen [festen Link](#feste-links) zum neuesten Setup.
 - Exitcode 0 heisst ok. `/LOG="Datei"` schreibt ein Protokoll, mit `/STARTEN=0` startet Chronos danach nicht.
 - Für das Update in der App müssen `Chronos-Setup-<Version>.exe` und `Chronos-Setup-<Version>.exe.sig` am neuesten Release auf GitHub hängen. Geprüft werden die Prüfsumme von GitHub und die eigene Signatur (ECDSA P-256 über Version und Prüfsumme, öffentlicher Schlüssel in `UpdateSchluessel.cs`). Fehlt die Signatur oder passt sie nicht, installiert die App nichts. Schreibrechte am Repo reichen damit nicht, um ein fremdes Setup zu verteilen.
 

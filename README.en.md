@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/netwolkch/chronos/releases/latest">Download the latest version</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip">Download for Mac</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe">Download for Windows</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#windows">Windows</a> ·
   <a href="docs/technik.md">Technical documentation (German)</a>
@@ -61,7 +62,7 @@ Your screen often shows other people's data too. Before using Chronos at work, m
 
 You need a Mac with Apple silicon and macOS 26 or later. For Windows see [Windows](#windows).
 
-1. Download `Chronos-<version>.zip` from [Releases](https://github.com/netwolkch/chronos/releases/latest), unpack it and move `Chronos.app` to the Applications folder.
+1. Download [`Chronos.zip`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip) (always the latest version), unpack it and move `Chronos.app` to the Applications folder.
 2. Open Chronos. macOS blocks the first launch because the app has not been checked by Apple.
 3. In System Settings › Privacy & Security, click “Open Anyway” at the very bottom.
 4. Follow the setup. In System Settings, the entry for screen recording is called “Chronos Aufnahme”.
@@ -101,7 +102,7 @@ Search more precisely:
 
 Chronos is also available for Windows 11 on Intel and AMD, on a par with macOS: search, timeline, questions, pause and exclusions, with the same version number.
 
-1. Download `Chronos-Setup-<version>.exe` from [Releases](https://github.com/netwolkch/chronos/releases/latest) and run it. Installing just for yourself needs no administrator rights.
+1. Download [`Chronos-Setup.exe`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe) (always the latest version) and run it. Installing just for yourself needs no administrator rights.
 2. If Windows warns you because the setup is not signed: “More info” › “Run anyway”.
 3. Follow the setup. Recording only starts once you agree.
 
