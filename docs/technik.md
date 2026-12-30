@@ -6,7 +6,7 @@ Weitere Dokumente: [GUI-Design](gui-design.md) · [KI-Design](ki-integration-des
 
 ## Überblick
 
-Chronos macht alle 2 s einen Screenshot pro Bildschirm, speichert nur geänderte Frames als HEVC-Video, erkennt den Text lokal mit Apple Vision und legt alles in einem SQLite-Index (FTS5) ab. Gesucht wird im Chronos-Fenster oder über den Flashback Companion (`fb`).
+Chronos macht alle 2 s einen Screenshot pro Bildschirm, speichert nur geänderte Frames als HEVC-Video, erkennt den Text lokal mit Apple Vision und legt alles in einem SQLite-Index (FTS5) ab. Gesucht wird im Chronos-Fenster.
 
 Technische Namen: CLI `chronos`, Bundle-IDs `ch.netwolk.chronos` (UI) und `ch.netwolk.chronos.aufnahme` (Aufnahme), Datenordner `Chronos`.
 
@@ -23,12 +23,10 @@ Alles läuft im Benutzerkontext. Kein Teil braucht Admin-Rechte, sudo oder ein R
 | `scripts/zertifikat-erstellen.sh` | Terminal, einmalig | Lokales Signier-Zertifikat im Login-Schlüsselbund |
 | `scripts/bauen.sh` | Terminal | App-Bundle bauen, signieren, nach `~/Applications` installieren |
 | `scripts/agent.sh` | Terminal, steuert launchd in deiner Sitzung (`gui/<uid>`) | Veraltet, nur für die Entwicklung ohne App |
-| `scripts/ocr-vergleich.zsh` | Terminal, liest nur | OCR-Vergleich mit Flashback |
-| `Tests/Integration/companion.zsh` | Terminal, Temp-Ordner | Companion gegen eine Chronos-Datenbank |
 
 ## Selbst bauen
 
-Voraussetzungen: macOS 26 oder neuer (entwickelt auf macOS 27), Apple Silicon und die Command Line Tools mit Swift 6 (`xcode-select --install`). Xcode ist nicht nötig. Der Companion braucht zusätzlich `sqlite3` und `jq`.
+Voraussetzungen: macOS 26 oder neuer (entwickelt auf macOS 27), Apple Silicon und die Command Line Tools mit Swift 6 (`xcode-select --install`). Xcode ist nicht nötig.
 
 ```bash
 git clone https://github.com/netwolkch/chronos.git && cd chronos
@@ -164,19 +162,9 @@ Entscheide und Begründungen: [ki-integration-design.md](ki-integration-design.m
 
 **Schnittstellen:** OpenAI-kompatibel (`chat/completions`) und Anthropic (`messages`), beide mit Streaming und Werkzeugaufrufen. Chronos hängt die Pfade selbst an. Modelle ohne Werkzeugaufrufe funktionieren nicht. Lehnt ein Modell Werkzeuge wegen `reasoning_effort` ab (neuere OpenAI-Modelle), wiederholt Chronos die Anfrage einmal mit `none` und merkt sich das bis zum Beenden.
 
-## Suche über den Companion
-
-In `~/.config/fb/config`:
-
-```zsh
-FB_QUELLE=recall-lite
-```
-
-Der Companion sucht die Chronos-Daten standardmässig unter `~/Library/Application Support/Chronos` (ab Companion-Commit `b345644`). Ein anderer Ordner geht mit `FB_RECALL_DIR`. Danach funktionieren `fb suche …`, `fb tag …` und `fb frage …`. Der Adapter heisst im Companion weiter `recall-lite`.
-
 ## Datenschutz
 
-- Alles bleibt lokal, solange die KI aus ist (Standard). Eingeschaltet gehen bei jeder Frage Textauszüge an den eingetragenen Dienst, nie Bilder, siehe [KI (Fragen)](#ki-fragen). Unabhängig davon schickt `fb frage` im Companion einen Textauszug an Langdock.
+- Alles bleibt lokal, solange die KI aus ist (Standard). Eingeschaltet gehen bei jeder Frage Textauszüge an den eingetragenen Dienst, nie Bilder, siehe [KI (Fragen)](#ki-fragen).
 - Screenshots und OCR-Text liegen **im Klartext** auf der Platte. Deshalb FileVault einschalten (Pflicht). Wer sie lesen kann: dein Benutzer und Prozesse mit Festplattenvollzugriff.
 - Ausgeschlossene Apps und private Fenster landen nie im Bild. Banking-Apps oder weitere Apps über `excludedBundleIDs` ergänzen (Bundle-ID ermitteln mit `osascript -e 'id of app "Name"'`).
 - Retention: Standard 365 Tage und ein Deckel von 180 GB. Die Aufnahme räumt einmal pro Tag selbst auf (erster Takt nach 03:00, oder beim Start, wenn der letzte Lauf über 24 h her ist). Von Hand: `chronos aufraeumen [--trocken]` oder Einstellungen › Speicher › „Aufräumen jetzt“.
@@ -188,7 +176,6 @@ Der Companion sucht die Chronos-Daten standardmässig unter `~/Library/Applicati
 ```bash
 swift test                                              # Unit-Tests (Swift Testing)
 ~/.dotnet/dotnet run --project windows/Chronos.Kern.Tests   # C#-Kern für Windows, läuft auch auf dem Mac
-Tests/Integration/companion.zsh ~/…/flashback-companion # fb tag / fb suche gegen eine Chronos-DB
 ```
 
 Beispiele in `gemeinsam/*.json` prüfen den Mac-Code und den C#-Kern für Windows zugleich. Nach einer gewollten Änderung am Mac-Code die Ergebnisse mit `CHRONOS_GEMEINSAM_SCHREIBEN=1 swift test --filter Gemeinsam` neu schreiben, den Unterschied in Git ansehen und `windows/` nachziehen.
