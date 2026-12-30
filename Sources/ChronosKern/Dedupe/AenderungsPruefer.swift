@@ -6,7 +6,7 @@
 //  - der dHash zum zuletzt GESPEICHERTEN Frame mindestens `schwelle` abweicht
 //    (Vergleich mit dem gespeicherten, nicht mit dem letzten gesehenen Frame, sonst summieren
 //    sich kleine Änderungen nie auf),
-//  - App, Fenster oder URL gewechselt haben (wichtig für die Zeitberechnung in `fb tag`),
+//  - App, Fenster oder URL gewechselt haben (wichtig für die Zeiten pro App in Zeitleiste und Tagesübersicht),
 //  - seit dem letzten gespeicherten Frame `heartbeat` Sekunden vergangen sind.
 
 import Foundation

@@ -10,7 +10,6 @@
 //   chronos loeschen --von HH:MM --bis HH:MM | --letzte 15m [--tag TT.MM.JJJJ] [--trocken]
 //                                 Zeitbereich löschen (ganze Segmente)
 //   chronos konfiguration         Pfad und aktive Werte der Einstellungen
-//   chronos testdaten ORDNER      Testdatenbank für den Companion-Integrationstest
 
 import AppKit
 import Foundation
@@ -257,7 +256,6 @@ func hilfe() {
                                        Zeitbereich löschen (ganze 5-Minuten-Segmente)
       chronos konfiguration            Einstellungen anzeigen
 
-    Suche über den Companion:  FB_QUELLE=recall-lite FB_RECALL_DIR="\(ablage.ordner.path)" fb suche …
     Datenordner: \(ablage.ordner.path)   (CHRONOS_DIR überschreibt)
     Log:         log stream --predicate 'subsystem == "\(Log.subsystem)"' --level info
     """)
@@ -279,12 +277,6 @@ case "loeschen": loeschen()
 case "konfiguration":
     print("Datei: \(ablage.einstellungen.path)\(FileManager.default.fileExists(atPath: ablage.einstellungen.path) ? "" : " (fehlt, Standardwerte)")")
     json(konfigLaden())
-case "testdaten":
-    guard let ziel = argumente.first else { fehler("Zielordner fehlt") }
-    do {
-        let n = try Testdaten.erzeugen(ordner: URL(fileURLWithPath: ziel))
-        print("\(n) Frames in \(ziel)/index.db")
-    } catch { fehler("\(error)") }
 case "version", "--version": print(version)
 case "hilfe", "--help", "-h": hilfe()
 default: hilfe(); exit(2)
