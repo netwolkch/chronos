@@ -25,7 +25,7 @@ struct SucheAnsicht: View {
             .padding(.top, oben)
             .background(Color(nsColor: .windowBackgroundColor))
             .ignoresSafeArea() // HSplitView setzt den sicheren Bereich für seine Teile neu
-            .frame(minWidth: 320, idealWidth: 400, maxWidth: 560)
+            .frame(minWidth: HauptAnsicht.spalteMin, idealWidth: 400, maxWidth: 560)
             FrameVorschau(m: m.vorschau, hervorheben: m.anfrage.hervorheben, oben: oben, zurZeitleiste: m.zurZeitleiste)
                 .ignoresSafeArea()
                 .frame(minWidth: 480, maxWidth: .infinity)

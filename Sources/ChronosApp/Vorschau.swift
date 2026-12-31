@@ -225,24 +225,38 @@ enum Vorschau {
         haupt.ansicht = .suche
     }
 
-    /// Der Umschalter muss in jeder Ansicht am selben Ort stehen. Misst alle seine Teile, mit einem und zwei Bildschirmen.
+    /// Der Umschalter muss in jeder Ansicht am selben Ort stehen und ganz über der linken Spalte.
+    /// Misst alle seine Teile, mit einem und zwei Bildschirmen.
     static func umschalterMessen(_ haupt: HauptModell, _ fenster: NSWindow) {
         /// Lage der ersten zwei Einträge mit Inhalt: Auswahl Suche/Zeitleiste und „KI fragen“.
         func lage() -> [NSRect] {
             (fenster.toolbar?.visibleItems ?? []).compactMap(\.view).filter { $0.window != nil && $0.bounds.width > 20 }
                 .map { $0.convert($0.bounds, to: nil) }.sorted { $0.minX < $1.minX }.prefix(2).map { $0 }
         }
+        /// Breite der linken Spalte, nil ohne Spalte (Zeitleiste).
+        func spalte(_ v: NSView?) -> CGFloat? {
+            guard let v else { return nil }
+            if let s = v as? NSSplitView { return s.arrangedSubviews.first?.frame.width }
+            return v.subviews.lazy.compactMap { spalte($0) }.first
+        }
         let echte = haupt.zeitleiste.bildschirme
         for (breite, schirme) in [(900.0, 1), (1180, 1), (1700, 1), (900, 2), (1180, 2), (1700, 2)] {
             fenster.setContentSize(NSSize(width: breite, height: 760))
             haupt.zeitleiste.bildschirme = schirme == 1 ? echte : echte + [Bildschirm(displayID: "2", name: "Zweiter Bildschirm", kuerzel: "d2")]
+            var spalten: [CGFloat] = []
             let orte = [Ansicht.suche, .zeitleiste, .fragen].map { a in
                 haupt.ansicht = a
                 warten(0.6)
-                return lage()
+                let l = lage()
+                if a != .zeitleiste {
+                    let b = spalte(fenster.contentView) ?? 0
+                    spalten.append(b)
+                    if b < (l.last?.maxX ?? 0) + 8 { print("FEHLER, Knöpfe ragen in \(a) über die Spalte: \(Int(l.last?.maxX ?? 0)) von \(Int(b))") }
+                }
+                return l
             }
             let gleich = orte[0].count == 2 && orte.allSatisfy { $0 == orte[0] }
-            print("Umschalter \(Int(breite)) px, \(schirme) Bildschirm(e): \(gleich ? "überall gleich, x \(orte[0].map { "\(Int($0.minX))–\(Int($0.maxX))" }.joined(separator: ", "))" : "FEHLER, verschoben: \(orte)")")
+            print("Umschalter \(Int(breite)) px, \(schirme) Bildschirm(e): \(gleich ? "überall gleich, x \(orte[0].map { "\(Int($0.minX))–\(Int($0.maxX))" }.joined(separator: ", "))" : "FEHLER, verschoben: \(orte)"), Spalten \(spalten.map { Int($0) })")
         }
         haupt.zeitleiste.bildschirme = echte
     }

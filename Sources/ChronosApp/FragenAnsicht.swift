@@ -26,7 +26,7 @@ struct FragenAnsicht: View {
             .padding(.top, oben)
             .background(Color(nsColor: .windowBackgroundColor))
             .ignoresSafeArea()
-            .frame(minWidth: 380, idealWidth: 470, maxWidth: 680)
+            .frame(minWidth: HauptAnsicht.spalteMin, idealWidth: 470, maxWidth: 680)
             FrameVorschau(m: m.vorschau, oben: oben, eingabetaste: m.text.isEmpty,
                          leerText: L("Belege zu den Antworten erscheinen hier", "Sources for the answers appear here"), zurZeitleiste: m.zurZeitleiste)
                 .ignoresSafeArea()

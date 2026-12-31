@@ -114,6 +114,9 @@ final class HauptFenster: NSObject, NSWindowDelegate {
 }
 
 struct HauptAnsicht: View {
+    /// Mindestbreite der linken Spalte in Suche und „KI fragen“: Die Knöpfe der Titelleiste (bis rund 362) haben darüber Platz.
+    static let spalteMin: CGFloat = 380
+
     @ObservedObject var m: HauptModell
     @ObservedObject private var sprachwahl = Sprachwahl.shared
     @ObservedObject private var ki = KIModell.shared
