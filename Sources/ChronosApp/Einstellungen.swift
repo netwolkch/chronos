@@ -228,7 +228,7 @@ struct Allgemein: View {
             Section(L("Tastenkürzel", "Keyboard Shortcuts")) {
                 LabeledContent(L("Suche", "Search")) { KuerzelRekorder(art: .suche) }
                 LabeledContent(L("Zeitleiste", "Timeline")) { KuerzelRekorder(art: .zeitleiste) }
-                if ki.k.bereit { LabeledContent(L("Fragen", "Ask")) { KuerzelRekorder(art: .fragen) } }
+                if ki.k.bereit { LabeledContent(Ansicht.fragen.titel) { KuerzelRekorder(art: .fragen) } }
                 ForEach(Tastenregistrierung.shared.fehler, id: \.self) { Text($0).foregroundStyle(.red).font(.caption) }
             }
             Section {

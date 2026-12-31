@@ -22,6 +22,9 @@ internal static class Vorschau
         Daten.Geheimnisse = new DemoGeheimnisse();
         App.Hier.Update.VorschauStand();
         var treffer = Demo.Erzeugen(Daten.Ablage);
+        var speicher = new LesezeichenSpeicher(Daten.Ablage);
+        speicher.Setzen(Daten.Leser!.Detail(treffer)!.Info, "Rückruf Müller wegen Drucker");
+        if (Daten.Leser!.Detail(treffer - 100) is { } frueher) speicher.Setzen(frueher.Info, "");
         foreach (var (sprache, design) in new[] { (Sprache.De, ThemeMode.Light), (Sprache.De, ThemeMode.Dark), (Sprache.En, ThemeMode.Light) })
         {
             Texte.Aktuell = sprache;
@@ -29,7 +32,15 @@ internal static class Vorschau
             var name = $"{(sprache == Sprache.De ? "de" : "en")}-{(design == ThemeMode.Dark ? "dunkel" : "hell")}";
             await Bild(new HauptFenster(), f => f.Zeigen(Ansicht.Suche), $"{name}-suche");
             await Bild(new HauptFenster(), f => { f.Zeigen(Ansicht.Suche); ((SucheAnsicht)f.Inhalt.Content).Feld.Text = "drucker"; }, $"{name}-suche-treffer");
+            await Bild(new HauptFenster(), f => { f.Zeigen(Ansicht.Suche); ((SucheAnsicht)f.Inhalt.Content).Feld.Text = "Kaffeemaschine"; }, $"{name}-suche-ohne-treffer");
             await Bild(new HauptFenster(), f => f.BildZeigen(treffer, ["drucker"]), $"{name}-zeitleiste");
+            // Popups lassen sich nicht aufnehmen, darum in eigenen Fenstern
+            var info = Daten.Leser!.Detail(treffer)!.Info;
+            var uebersicht = new UebersichtAnsicht();
+            await Bild(new Window { Content = uebersicht, SizeToContent = SizeToContent.WidthAndHeight },
+                f => { f.Show(); uebersicht.Zeigen(DateTime.Today, null, Daten.Leser!.Frames(0, 4e9, info.DisplayId)); }, $"{name}-uebersicht");
+            var lesezeichen = new LesezeichenAnsicht();
+            await Bild(new Window { Content = lesezeichen, SizeToContent = SizeToContent.WidthAndHeight }, f => { f.Show(); lesezeichen.Zeigen(info); }, $"{name}-lesezeichen");
             await Bild(new HauptFenster(), f => f.Zeigen(Ansicht.Fragen), $"{name}-fragen");
             foreach (var b in Enum.GetValues<Bereich>()) await Bild(new EinstellungenFenster(b), f => f.Show(), $"{name}-einstellungen-{b.ToString().ToLowerInvariant()}");
             await Bild(new EinrichtungFenster(), f => f.Show(), $"{name}-einrichtung");

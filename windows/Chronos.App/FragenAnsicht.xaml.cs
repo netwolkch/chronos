@@ -71,10 +71,17 @@ public partial class FragenAnsicht : UserControl, IAnsicht
         var dienst = KiModell.K.DienstName;
         Platzhalter.Text = L($"Frage an {dienst} …", $"Ask {dienst} …");
         AutomationProperties.SetName(Eingabe, Platzhalter.Text);
-        LeerHinweis.Text = L($"{dienst} sucht in deinen Aufnahmen und bekommt dafür passende Textauszüge, nie Bilder. Was hinausging, steht unter jeder Antwort.",
-                             $"{dienst} searches your recordings and receives matching text excerpts for this, never images. Each answer lists what was sent.");
+        LeerHinweis.Text = L($"Antwortet in ganzen Sätzen. Textauszüge gehen an {dienst}, nie Bilder. Was hinausging, steht unter jeder Antwort.",
+                             $"Answers in full sentences. Text excerpts go to {dienst}, never images. Each answer lists what was sent.");
         // Erst wenn das Fenster aufgebaut ist, nimmt das Feld den Fokus an
         Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Eingabe.Focus());
+    }
+
+    /// <summary>Setzt den Text ins Feld, ohne ihn zu senden.</summary>
+    public void Vorbereiten(string text)
+    {
+        Eingabe.Text = text;
+        Eingabe.CaretIndex = text.Length;
     }
 
     /// <summary>Eine laufende Frage darf im Hintergrund fertig werden.</summary>

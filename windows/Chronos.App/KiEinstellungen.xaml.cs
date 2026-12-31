@@ -52,7 +52,7 @@ public partial class KiEinstellungen : UserControl
             WarnungText.Text = !k.Eingeschaltet ? ""
                 : adresse is null ? L("Trage unten eine gültige Adresse ein.", "Enter a valid address below.")
                 : !k.DarfVerbinden ? L("Neue Adresse, noch nicht bestätigt. Es geht nichts hinaus.", "New address, not confirmed yet. Nothing is sent.")
-                : k.Modell == "" ? L("Wähle unten ein Modell, dann erscheint die Ansicht «Fragen».", "Choose a model below, then the “Ask” view appears.") : "";
+                : k.Modell == "" ? L("Wähle unten ein Modell, dann erscheint die Ansicht «KI fragen».", "Choose a model below, then the “Ask AI” view appears.") : "";
             Warnung.Visibility = Wenn(WarnungText.Text != "");
             BestaetigenKnopf.Visibility = Wenn(adresse is not null && !k.DarfVerbinden);
 

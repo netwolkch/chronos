@@ -21,10 +21,29 @@
         <Calendar x:Name="Kalender" SelectionMode="SingleDate" Margin="8" SelectedDatesChanged="KalenderGewaehlt" PreviewMouseUp="KalenderMausHoch" />
       </Popup>
 
+      <Popup x:Name="UebersichtPopup" PlacementTarget="{Binding ElementName=UebersichtKnopf}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
+             PreviewKeyDown="PopupTaste" Closed="PopupZu">
+        <Border Margin="8" CornerRadius="8" BorderThickness="1" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+          <l:UebersichtAnsicht x:Name="UebersichtInhalt" />
+        </Border>
+      </Popup>
+      <Popup x:Name="LesezeichenPopup" PlacementTarget="{Binding ElementName=LesezeichenKnopf}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
+             PreviewKeyDown="PopupTaste" Closed="PopupZu">
+        <Border Margin="8" CornerRadius="8" BorderThickness="1" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+          <l:LesezeichenAnsicht x:Name="LesezeichenInhalt" />
+        </Border>
+      </Popup>
+
       <ToggleButton x:Name="LeisteKnopf" DockPanel.Dock="Right" Style="{StaticResource SymbolKnopf}" Content="&#xE90E;" IsChecked="True" Click="LeisteGeklickt"
                     ToolTip="{l:T 'Zeitleiste ein- und ausblenden (Leertaste)', 'Show or hide the timeline (Space)'}"
                     AutomationProperties.Name="{l:T 'Zeitleiste ein- und ausblenden', 'Show or hide the timeline'}" />
       <l:BildKnoepfe x:Name="Knoepfe" DockPanel.Dock="Right" />
+      <Button x:Name="LesezeichenKnopf" DockPanel.Dock="Right" Style="{StaticResource SymbolKnopf}" Content="&#xE8A4;" Margin="0,0,10,0" Click="LesezeichenGeklickt"
+              ToolTip="{l:T 'Lesezeichen setzen und finden (Ctrl+D)', 'Set and find bookmarks (Ctrl+D)'}" AutomationProperties.Name="{l:T 'Lesezeichen', 'Bookmarks'}" />
+      <Button x:Name="UebersichtKnopf" DockPanel.Dock="Right" Style="{StaticResource SymbolKnopf}" Content="&#xE9D2;" Click="UebersichtGeklickt"
+              ToolTip="{l:T 'Tagesübersicht: Zeit pro App und Fenster', 'Day overview: time per app and window'}" AutomationProperties.Name="{l:T 'Tagesübersicht', 'Day overview'}" />
       <ComboBox x:Name="BildschirmWahl" DockPanel.Dock="Right" DisplayMemberPath="Anzeige" MinWidth="150" MaxWidth="280" Margin="0,0,8,0" VerticalAlignment="Center"
                 Visibility="Collapsed" SelectionChanged="BildschirmGewaehlt" DropDownClosed="BildschirmlisteZu" AutomationProperties.Name="{l:T 'Bildschirm', 'Display'}" />
     </DockPanel>
@@ -67,7 +86,7 @@
           <TextBlock x:Name="Spanne" DockPanel.Dock="Right" Style="{StaticResource Hinweis}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="NoWrap" />
           <TextBlock x:Name="Fenstertitel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </DockPanel>
-        <l:ZeitleisteStrahl x:Name="Strahl" Height="62" Margin="0,4,0,0" />
+        <l:ZeitleisteStrahl x:Name="Strahl" Height="84" Margin="0,4,0,0" />
       </StackPanel>
     </Border>
   </Grid>

@@ -22,6 +22,14 @@ static class ZeitstrahlTests
         pruefe("Wechsel vor", Zeitstrahl.Wechsel(a, 1000, 1) == 1020 && Zeitstrahl.Wechsel(a, 2000, 1) is null);
         pruefe("Wechsel zurück", Zeitstrahl.Wechsel(a, 2010, -1) == 2000 && Zeitstrahl.Wechsel(a, 2000, -1) == 1020 && Zeitstrahl.Wechsel(a, 1000, -1) is null);
 
+        // App-Symbole unter der Leiste, gleiche Fälle wie in SymbolreiheTests.swift
+        bool Reihe((double, double)[] spannen, double breite, params (int, double)[] soll) => Zeitstrahl.Symbolreihe(spannen, breite, 16).SequenceEqual(soll);
+        pruefe("Symbole mittig", Reihe([(0, 100), (100, 200)], 200, (0, 50), (1, 150)));
+        pruefe("Symbole: breiter gewinnt", Reihe([(40, 50), (50, 70), (70, 78)], 200, (1, 60)));
+        pruefe("Symbole: zu schmal", Reihe([(40, 45)], 200));
+        pruefe("Symbole am Rand", Reihe([(0, 8), (192, 200)], 200, (0, 8), (1, 192)));
+        pruefe("Symbole ohne Platz", Reihe([(0, 10)], 10) && Reihe([], 200));
+
         // Nächstes Bild
         pruefe("Nächster", new[] { (0.0, 0), (1004, 0), (1006, 1), (1020, 2), (1600, 3), (9999, 4) }.All(p => Zeitstrahl.Naechster(frames, p.Item1) == p.Item2));
         pruefe("Nächster ohne Bilder", Zeitstrahl.Naechster([], 5) == -1);

@@ -179,6 +179,11 @@ public final class Leser: @unchecked Sendable {
         try mit { db in try db.abfrage("SELECT max(captured_at) FROM frame").first?.d(0) }
     }
 
+    /// Beginn der ältesten Aufnahme, die beim Löschen von [von, bis] mitgeht (ganze Segmente). nil: Es gibt nichts zu löschen.
+    public func loeschbeginn(von: Double, bis: Double) throws -> Double? {
+        try mit { db in try db.abfrage("SELECT min(started_at) FROM segment WHERE \(Loeschung.beruehrt)", [bis, von]).first?.d(0) }
+    }
+
     // MARK: Frame
 
     public func detail(_ id: Int64) throws -> FrameDetail? {

@@ -140,6 +140,8 @@ public partial class App : Application
         haupt.Zeigen(a);
     }
 
+    internal void NachLoeschen() => haupt?.NachLoeschen();
+
     /// <summary>Dasselbe Kürzel nochmals versteckt das Fenster.</summary>
     private void Umschalten(Ansicht a)
     {

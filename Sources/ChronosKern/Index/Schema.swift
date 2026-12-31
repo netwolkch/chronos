@@ -1,6 +1,5 @@
 // Schema.swift – Datenbankschema (verbindlich, kompatibel zu Flashback + frame.url)
 // Kontext: Benutzerkontext. Wird beim ersten Öffnen angelegt.
-// Der Companion-Adapter lib/quellen/recall-lite.zsh liest genau diese Namen.
 
 import Foundation
 

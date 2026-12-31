@@ -1,6 +1,6 @@
 // ZeitleisteAnsicht.xaml.cs – ein Bild gross, darunter der Tag als Leiste, eingefärbt nach App
 // Kontext: Benutzerkontext. ←/→ vorheriges/nächstes Bild, mit Shift 10 Bilder, mit Ctrl App-Wechsel, Home/End, Leertaste blendet
-// die Leiste aus. Lücken (Pause, Sperre, Gerät aus) bleiben leer. Abfragen laufen im Hintergrund, überholte zählen nicht.
+// die Leiste aus, Ctrl+D setzt ein Lesezeichen. Lücken (Pause, Sperre, Gerät aus) bleiben leer. Abfragen laufen im Hintergrund, überholte zählen nicht.
 
 using System.Diagnostics;
 using System.Windows;
@@ -33,7 +33,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
     private ZeitSicht sicht;
     private IReadOnlyList<string> woerter = [];
     private DateTime? verborgenSeit;
-    private DateTime kalenderZu;
+    private DateTime kalenderZu, popupZu;
 
     /// <summary>Wohin nach dem Laden: zu einem Bild, einer Zeit oder zum neuesten lesbaren Bild.</summary>
     private readonly record struct Ziel(long? FrameId = null, double? Zeit = null);
@@ -52,6 +52,9 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
         Strahl.Verschoben += sekunden => SichtSetzen(sicht.Verschieben(sekunden, TagVon, TagBis));
         Strahl.StelleWaehlen = Waehlen;
         takt.Tick += (_, _) => Nachladen();
+        LesezeichenInhalt.Geaendert += LesezeichenZeigen;
+        LesezeichenInhalt.Fertig += () => LesezeichenPopup.IsOpen = false;
+        LesezeichenInhalt.Gewaehlt += ZuLesezeichen;
         fuellt = false;
         TagZeigen();
         KopfZeigen();
@@ -65,6 +68,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
     {
         var veraltet = verborgenSeit is { } v && DateTime.UtcNow - v > TimeSpan.FromMinutes(5);
         verborgenSeit = null;
+        LesezeichenInhalt.Laden();
         if (veraltet || (frames.Count == 0 && !laedt)) ZuJetzt(); else Nachladen();
         takt.Start();
         Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Strahl.Focus());
@@ -74,7 +78,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
     {
         takt.Stop();
         MausZeigen(null);
-        KalenderPopup.IsOpen = false;
+        KalenderPopup.IsOpen = UebersichtPopup.IsOpen = LesezeichenPopup.IsOpen = false;
         // Nur wenn das Fenster zugeht: Dann beginnt die Zeitleiste nach 5 Minuten wieder bei jetzt, wie auf dem Mac
         if (HauptFenster.Von(this) is { IsVisible: false }) verborgenSeit = DateTime.UtcNow;
     }
@@ -153,6 +157,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
                 return;
             }
             LeerZeigen(null);
+            LesezeichenZeigen(); // gelten für den gewählten Bildschirm
             sicht = ZeitSicht.Passend(frames[0].Zeit, frames[^1].Zeit, von, bis);
             LeisteErneuern();
             if (ziel.Zeit is { } zeit)
@@ -264,6 +269,8 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
     private void KopfZeigen()
     {
         var f = Aktuell;
+        LesezeichenKnopf.Content = LesezeichenInhalt.Zu(f) is null ? "\uE8A4" : "\uE735";
+        UebersichtKnopf.IsEnabled = frames.Count > 0;
         var a = f is null ? null : Zeitstrahl.AbschnittBei(abschnitte, f.Zeit);
         AppPunkt.Visibility = ZeitSchild.Visibility = f is null ? Visibility.Collapsed : Visibility.Visible;
         AppPunkt.Fill = AppFarben.Pinsel(f?.Programm ?? f?.AppName, AppFarben.IstDunkel(AppName.Foreground));
@@ -302,7 +309,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
         if (i < 0) { MausVorschau.Visibility = Visibility.Collapsed; MausBild.FrameId = 0; return; }
         var f = frames[i];
         MausBild.FrameId = f.Id;
-        MausText.Text = $"{f.AppName ?? "–"} · {BildFormat.Sekunden(f.Zeit)}";
+        MausText.Text = NotizBei(stelle!.Value.Zeit) ?? $"{f.AppName ?? "–"} · {BildFormat.Sekunden(f.Zeit)}";
         var x = Strahl.TranslatePoint(new Point(stelle!.Value.X, 0), this).X - MausVorschau.Width / 2;
         MausVorschau.Margin = new Thickness(Math.Clamp(x, 4, Math.Max(4, ActualWidth - MausVorschau.Width - 4)), 0, 0, 8);
         MausVorschau.Visibility = Visibility.Visible;
@@ -314,7 +321,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
     {
         base.OnKeyDown(e);
         // Im Kalender, in der Bildschirmliste und auf Knöpfen gelten deren eigene Tasten
-        if (e.Handled || KalenderPopup.IsOpen) return;
+        if (e.Handled || KalenderPopup.IsOpen || UebersichtPopup.IsOpen || LesezeichenPopup.IsOpen) return;
         var (ctrl, shift) = (Keyboard.Modifiers.HasFlag(ModifierKeys.Control), Keyboard.Modifiers.HasFlag(ModifierKeys.Shift));
         switch (e.Key)
         {
@@ -325,6 +332,7 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
             case Key.Home: Waehlen(0); break;
             case Key.End: if (!laedt) _ = ZumEnde(abbruch.Token); break;
             case Key.Space: LeisteUmschalten(); break;
+            case Key.D when ctrl: LesezeichenOeffnen(); break;
             // Auf der Schweizer Tastatur liegt das Plus auf Shift+1
             case Key.OemPlus or Key.Add when ctrl: Zoomen(0.5); break;
             case Key.D1 when ctrl && shift: Zoomen(0.5); break;
@@ -372,6 +380,66 @@ public partial class ZeitleisteAnsicht : UserControl, IAnsicht
 
     // Mit Fokus in der Liste wechselten die Pfeiltasten sonst den Bildschirm statt das Bild
     private void BildschirmlisteZu(object? s, EventArgs e) => Strahl.Focus();
+
+    // Tagesübersicht und Lesezeichen
+
+    /// <summary>Der Klick auf den Knopf schliesst das offene Popup und soll es nicht gleich wieder öffnen.</summary>
+    private bool EbenGeschlossen => DateTime.UtcNow - popupZu < TimeSpan.FromMilliseconds(250);
+
+    private void UebersichtGeklickt(object s, RoutedEventArgs e)
+    {
+        if (EbenGeschlossen) return;
+        UebersichtInhalt.Zeigen(tag, BildschirmWahl.Items.Count > 1 ? (BildschirmWahl.SelectedItem as Bildschirm)?.Anzeige : null, frames);
+        UebersichtPopup.IsOpen = true;
+    }
+
+    private void LesezeichenGeklickt(object s, RoutedEventArgs e) { if (!EbenGeschlossen) LesezeichenOeffnen(); }
+
+    private void LesezeichenOeffnen()
+    {
+        LesezeichenPopup.IsOpen = true;
+        LesezeichenInhalt.Zeigen(Aktuell);
+    }
+
+    private void LesezeichenZeigen()
+    {
+        Strahl.Lesezeichen = [.. LesezeichenInhalt.Alle.Where(l => l.DisplayId == displayId).Select(l => l.Zeit)];
+        KopfZeigen();
+    }
+
+    /// <summary>Notiz des Lesezeichens unter der Maus.</summary>
+    private string? NotizBei(double t)
+    {
+        var nah = 6 * sicht.Breite / Math.Max(1, Strahl.ActualWidth);
+        return LesezeichenInhalt.Alle.Where(l => l.DisplayId == displayId && l.Notiz != "" && Math.Abs(l.Zeit - t) <= nah).MinBy(l => Math.Abs(l.Zeit - t))?.Notiz;
+    }
+
+    private void ZuLesezeichen(Lesezeichen l)
+    {
+        woerter = [];
+        displayId = l.DisplayId;
+        Laden(Zeit.Lokal(l.Zeit).Date, new(Zeit: l.Zeit));
+    }
+
+    private void PopupTaste(object s, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape) return;
+        UebersichtPopup.IsOpen = LesezeichenPopup.IsOpen = false;
+        e.Handled = true;
+    }
+
+    private void PopupZu(object? s, EventArgs e)
+    {
+        popupZu = DateTime.UtcNow;
+        Strahl.Focus();
+    }
+
+    /// <summary>Lädt den Tag neu, weil Bilder fehlen können.</summary>
+    public void NachLoeschen()
+    {
+        LesezeichenInhalt.Laden();
+        Laden(tag, Aktuell is { } f ? new(Zeit: f.Zeit) : default);
+    }
 
     // Kalender
 

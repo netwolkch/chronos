@@ -1,7 +1,7 @@
 // Vorschau.swift – rendert die Ansichten mit Testdaten als PNG (Entwicklung, ohne echte Aufnahmen)
 // Kontext: Benutzerkontext. Aufruf: CHRONOS_DIR=<leerer Ordner> Chronos --vorschau <Zielordner>
 // Nur ein Erscheinungsbild: --nur hell | --nur dunkel (zwei Läufe mit je eigenem CHRONOS_DIR gehen parallel).
-// Die Ansicht „Fragen“ läuft gegen einen nachgestellten KI-Dienst (VorschauDienst). Mit
+// Die Ansicht „KI fragen“ läuft gegen einen nachgestellten KI-Dienst (VorschauDienst). Mit
 // CHRONOS_KI_TEST=http://127.0.0.1:PORT/v1 spricht sie stattdessen über HTTP mit einem eigenen Testserver.
 // Legt in CHRONOS_DIR die Testdatenbank (Testdaten.swift) samt passender Videos an: Jeder Frame zeigt
 // seinen OCR-Text an den Positionen der Boxen. Die Fenster erscheinen dabei kurz auf dem Bildschirm, in Hell und Dunkel, Deutsch und Englisch.
@@ -55,6 +55,21 @@ enum Vorschau {
             bild(fenster, "suche-phrase")
             haupt.zeitleiste.springen(zu: Testdaten.zeit("08:22"))
             haupt.ansicht = .zeitleiste
+            warten(1.5)
+            // Popover lassen sich nicht aufnehmen, darum in eigenen Fenstern
+            let z = haupt.zeitleiste
+            for (hhmm, notiz) in [("08:06", "Rückruf Müller"), ("08:34", ""), ("08:22", "Speicherplatz erweitern, bevor das Backup läuft")] {
+                if let i = z.naechster(Testdaten.zeit(hhmm)) { LesezeichenModell.shared.setzen(z.frames[i], notiz: notiz) }
+            }
+            for (ansicht, name) in [(AnyView(LesezeichenAnsicht(m: z) {}), "lesezeichen"), (AnyView(UebersichtAnsicht(m: z)), "uebersicht")] {
+                for s in Sprache.allCases {
+                    Sprachwahl.shared.anwenden(s) // vor dem Aufbau, wie beim echten Öffnen
+                    let f = NSWindow(contentViewController: NSHostingController(rootView: ansicht.tint(Farben.beere)))
+                    f.isReleasedWhenClosed = false
+                    aufnehmen(f, nach: ziel.appendingPathComponent("\(name)-\(endung)-\(s.rawValue).png"), warten: 1)
+                    f.close()
+                }
+            }
             bild(fenster, "zeitleiste")
             print("Zeitleiste: \(haupt.zeitleiste.frames.count) Frames, \(haupt.zeitleiste.abschnitte.count) Abschnitte, Index \(haupt.zeitleiste.index ?? -1), Bild \(haupt.zeitleiste.bild != nil)")
             fenster.setContentSize(NSSize(width: 900, height: 560))
@@ -69,6 +84,8 @@ enum Vorschau {
             bild(update, "einstellungen-update")
             update.close()
             UpdateModell.shared.vorschau(false)
+            haupt.ansicht = .suche
+            haupt.suche.text = "Kaffeemaschine"
             fragen(haupt, fenster) { bild(fenster, $0) }
             fenster.close()
             let einstellungen = Bereich.allCases.map { (AppDelegate.einstellungenFenster(bereich: $0, einrichtungOeffnen: {}), "einstellungen-\($0.rawValue)") }
@@ -105,8 +122,13 @@ enum Vorschau {
         KIModell.shared.k = k
         KIModell.shared.einschalten()
         KIModell.shared.testen()
-        haupt.ansicht = .fragen
         fenster.setContentSize(NSSize(width: 1180, height: 760))
+        bild("suche-ohne-treffer")
+        haupt.ansicht = .zeitleiste
+        fenster.setContentSize(NSSize(width: 900, height: 560))
+        bild("zeitleiste-klein-ki")
+        fenster.setContentSize(NSSize(width: 1180, height: 760))
+        haupt.ansicht = .fragen
         bild("fragen-leer")
         func frage(_ t: String) {
             haupt.fragen.text = t

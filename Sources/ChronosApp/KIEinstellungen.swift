@@ -38,7 +38,7 @@ struct KIEinstellungen: View {
                         if ki.k.adresse != nil { Button(L("Bestätigen …", "Confirm …")) { hinweis.v = true } }
                     }
                 } else if ki.k.darfVerbinden, ki.k.modell.isEmpty {
-                    Label(L("Wähle unten ein Modell, dann erscheint die Ansicht «Fragen».", "Choose a model below, then the “Ask” view appears."), systemImage: "arrow.down.circle")
+                    Label(L("Wähle unten ein Modell, dann erscheint die Ansicht «KI fragen».", "Choose a model below, then the “Ask AI” view appears."), systemImage: "arrow.down.circle")
                 }
             } footer: {
                 fusstext(L("Du stellst Fragen zu deinen Aufnahmen, die KI sucht darin und antwortet mit Belegen. Dafür gehen Textauszüge an den Dienst unten, nie Bilder. Ausgeschaltet baut Chronos keine Verbindung auf.", "You ask questions about your recordings, the AI searches them and answers with sources. For this, text excerpts go to the service below, never images. When turned off, Chronos makes no connection."))

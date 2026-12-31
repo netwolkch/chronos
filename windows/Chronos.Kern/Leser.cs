@@ -94,6 +94,10 @@ public sealed class Leser(Ablage ablage) : IDisposable
     public List<string> Tage() => Mit(db => db.Abfrage(
         "SELECT DISTINCT date(started_at, 'unixepoch', 'localtime') AS t FROM segment ORDER BY t DESC", r => r.GetString(0)));
 
+    /// <summary>Beginn der ältesten Aufnahme, die beim Löschen des Bereichs mitgeht (ganze Segmente). null: Es gibt nichts zu löschen.</summary>
+    public double? Loeschbeginn(double von, double bis) =>
+        Mit(db => db.Abfrage($"SELECT min(started_at) FROM segment WHERE {Aufraeumer.Beruehrt}", r => r.Kommazahl(0), bis, von))[0];
+
     public double? LetzterFrame() => Mit(db => db.Abfrage("SELECT max(captured_at) FROM frame", r => r.Kommazahl(0)))[0];
 
     public FrameDetail? Detail(long id) => Mit(db => db.Abfrage("""

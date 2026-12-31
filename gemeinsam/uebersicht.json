@@ -1,0 +1,120 @@
+[
+  {
+    "csv": "Datum;App;Fenster;Von;Bis;Dauer\r\n2026-12-17;Mail;Posteingang;09:00;10:08;0:06:32\r\n2026-12-17;Mail;\"Drucker; Papierstau, \"\"2. OG\"\"\";09:02;09:02;0:00:30\r\n2026-12-17;Browser;Lang;10:08;10:10;0:02:02\r\n2026-12-17;Browser;'=1+1;09:02;09:04;0:01:40\r\n2026-12-17;Browser;'-Angebot zwei Zeilen;09:04;09:05;0:01:00\r\n2026-12-17;Browser;Kurz;10:08;10:08;0:00:10\r\n2026-12-17;Terminal;;09:10;09:10;0:00:09\r\n2026-12-17;–;;09:10;09:10;0:00:02\r\n",
+    "frames": [
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Posteingang",
+        "zeit": 1797494400
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Posteingang",
+        "zeit": 1797494460
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Drucker; Papierstau, \"2. OG\"",
+        "zeit": 1797494520
+      },
+      {
+        "app": "Browser",
+        "programm": "web",
+        "titel": "=1+1",
+        "zeit": 1797494550
+      },
+      {
+        "app": "Browser",
+        "programm": "web",
+        "titel": " -Angebot\nzwei Zeilen ",
+        "zeit": 1797494650
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Posteingang",
+        "zeit": 1797494710
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Posteingang",
+        "zeit": 1797494860
+      },
+      {
+        "app": "Terminal",
+        "zeit": 1797495011
+      },
+      {
+        "titel": "",
+        "zeit": 1797495020
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "Posteingang",
+        "zeit": 1797498400
+      },
+      {
+        "app": "Browser",
+        "programm": "web",
+        "titel": "Kurz",
+        "zeit": 1797498520
+      },
+      {
+        "app": "Browser",
+        "programm": "web",
+        "titel": "Lang",
+        "zeit": 1797498530
+      },
+      {
+        "app": "Browser",
+        "programm": "web",
+        "titel": "Lang",
+        "zeit": 1797498650
+      }
+    ],
+    "sekunden": 725,
+    "text": "Tag: 12 min\nMail: 7 min\n  Posteingang: 7 min\n  1 weiteres Fenster: 1 min\nBrowser: 5 min\n  Lang: 2 min\n  =1+1: 2 min\n  -Angebot zwei Zeilen: 1 min\n  1 weiteres Fenster: < 1 min\nTerminal: < 1 min\n–: < 1 min\n"
+  },
+  {
+    "csv": "Datum;App;Fenster;Von;Bis;Dauer\r\n",
+    "frames": [],
+    "sekunden": 0,
+    "text": "Tag: < 1 min\n"
+  },
+  {
+    "csv": "Datum;App;Fenster;Von;Bis;Dauer\r\n2026-12-17;Mail;A B;09:00;09:03;0:03:02\r\n",
+    "frames": [
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "A\r\nB",
+        "zeit": 1797494400
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "A\nB",
+        "zeit": 1797494460
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "A\tB",
+        "zeit": 1797494520
+      },
+      {
+        "app": "Mail",
+        "programm": "mail",
+        "titel": "A\rB",
+        "zeit": 1797494580
+      }
+    ],
+    "sekunden": 182,
+    "text": "Tag: 3 min\nMail: 3 min\n  A B: 3 min\n"
+  }
+]

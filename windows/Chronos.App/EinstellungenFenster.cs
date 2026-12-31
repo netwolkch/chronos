@@ -31,12 +31,13 @@ public sealed class EinstellungenFenster : Window
         System.Windows.Automation.AutomationProperties.SetName(auswahl, L("Bereiche", "Sections"));
         foreach (var (symbol, name) in new[]
         {
-            ("\uE713", L("Allgemein", "General")), ("\uED1A", L("Ausnahmen", "Exclusions")), ("\uE945", L("KI", "AI")),
+            ("\uE713", L("Allgemein", "General")), ("\uED1A", L("Ausnahmen", "Exclusions")), ("", L("KI", "AI")),
             ("\uEDA2", L("Speicher", "Storage")), ("\uE9D9", "Status"), ("\uE9E9", L("Erweitert", "Advanced")),
         })
         {
-            var s = new TextBlock { Text = symbol, Margin = new Thickness(0, 0, 10, 0) };
-            s.SetResourceReference(StyleProperty, "Symbol");
+            FrameworkElement s = symbol == "" ? new KiSymbol() : new TextBlock { Text = symbol };
+            if (s is TextBlock) s.SetResourceReference(StyleProperty, "Symbol");
+            s.Margin = new Thickness(0, 0, 10, 0);
             var eintrag = new ListBoxItem { Content = Bau.Reihe(s, new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center }), Padding = new Thickness(10, 8, 10, 8) };
             System.Windows.Automation.AutomationProperties.SetName(eintrag, name);
             auswahl.Items.Add(eintrag);
@@ -155,7 +156,7 @@ public sealed class EinstellungenFenster : Window
             Bau.Abschnitt(L("Tastenkürzel", "Keyboard Shortcuts")),
             Kuerzel(L("Suche", "Search"), o.KuerzelSuche, w => o.KuerzelSuche = w),
             Kuerzel(L("Zeitleiste", "Timeline"), o.KuerzelZeitleiste, w => o.KuerzelZeitleiste = w),
-            Kuerzel(L("Fragen", "Ask"), o.KuerzelFragen, w => o.KuerzelFragen = w),
+            Kuerzel(L("KI fragen", "Ask AI"), o.KuerzelFragen, w => o.KuerzelFragen = w),
             vergeben,
             Bau.Abschnitt("Updates"),
             new UpdateAbschnitt(App.Hier.Update),
@@ -247,7 +248,7 @@ public sealed class EinstellungenFenster : Window
             Bau.Reihe(Bau.Knopf(L("Nur prüfen", "Check Only"), () => Aufraeumen(true)), Bau.Knopf(L("Jetzt aufräumen", "Clean Up Now"), () => Aufraeumen(false)),
                       Bau.Knopf(L("Ordner öffnen", "Open Folder"), () => { Daten.Ablage.Anlegen(); EinrichtungFenster.Oeffnen(Daten.Ablage.Ordner); })),
             ergebnis,
-            Bau.Hinweis(L("Einen Zeitbereich löschst du im Terminal: ChronosAufnahme loeschen --letzte 15m", "To delete a time range, use the terminal: ChronosAufnahme loeschen --letzte 15m")));
+            Bau.Hinweis(L("Die letzten 15 Minuten oder die letzte Stunde löschst du im Menü des Symbols. Andere Zeitbereiche im Terminal: ChronosAufnahme loeschen --von 14:00 --bis 14:20", "Delete the last 15 minutes or the last hour from the icon menu. For other time ranges, use the terminal: ChronosAufnahme loeschen --von 14:00 --bis 14:20")));
     }
 
     private Button SpeichernKnopf()

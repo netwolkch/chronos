@@ -34,6 +34,25 @@
     <Setter Property="Padding" Value="10,0" />
   </Style>
 
+  <!-- Ganze Zeile einer Liste als Knopf, Inhalt über die volle Breite -->
+  <Style x:Key="Zeile" TargetType="ButtonBase">
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border x:Name="Grund" Background="Transparent" CornerRadius="5" Padding="8,6">
+            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Grund" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <!-- Filter: gewählt in Beere, sonst dezent gefüllt. Passt auf RadioButton und ToggleButton -->
   <Style x:Key="Chip" TargetType="ToggleButton">
     <Setter Property="FontSize" Value="13" />

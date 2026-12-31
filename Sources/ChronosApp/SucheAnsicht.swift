@@ -11,6 +11,7 @@ struct SucheAnsicht: View {
     var fokusZaehler: Int
     /// Höhe der durchsichtigen Titelleiste.
     var oben: CGFloat
+    @ObservedObject private var ki = KIModell.shared
     @FocusState private var feldFokus: Bool
     @StateObject private var eigenZeigen = Lokal<Bool>(false)
     @Environment(\.accessibilityReduceMotion) private var ruhig
@@ -188,7 +189,11 @@ struct SucheAnsicht: View {
         VStack(spacing: 14) {
             if m.anfrage.istLeer && m.appFilter.isEmpty {
                 Image(nsImage: Symbol.appBild).resizable().frame(width: 72, height: 72).accessibilityHidden(true)
-                Text(L("Wonach suchst du?", "What are you looking for?")).font(.title3.weight(.semibold))
+                VStack(spacing: 4) {
+                    Text(L("Wonach suchst du?", "What are you looking for?")).font(.title3.weight(.semibold))
+                    Text(L("Findet genaue Wörter. Bleibt auf deinem Gerät.", "Finds exact words. Stays on your device."))
+                        .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                     hilfe(L("\"Drucker Müller\"", "\"printer Miller\""), L("exakte Phrase", "exact phrase"))
                     hilfe("SRV-*", L("Wortanfang", "start of a word"))
@@ -201,6 +206,11 @@ struct SucheAnsicht: View {
                 Text(L("Keine Treffer", "No Results")).font(.title3.weight(.semibold))
                 Text(L("Anderer Zeitraum? Gross- und Kleinschreibung und Akzente spielen keine Rolle.", "Try another period? Upper and lower case and accents don't matter."))
                     .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                if ki.k.bereit, !m.anfrage.istLeer {
+                    Button { m.kiFragen(m.text) } label: { Label(L("KI dazu fragen", "Ask AI About This"), systemImage: Ansicht.fragen.symbol) }
+                        .buttonStyle(ChipStil())
+                        .help(L("Übernimmt den Text. Gesendet wird erst, wenn du es sagst.", "Takes over the text. Nothing is sent until you send it."))
+                }
             }
         }
         .padding(24)

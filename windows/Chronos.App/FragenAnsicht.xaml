@@ -39,7 +39,7 @@
       <Grid>
         <ScrollViewer x:Name="Leer" VerticalScrollBarVisibility="Auto" Focusable="False">
           <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="380" Margin="24">
-            <TextBlock Style="{StaticResource Symbol}" Text="&#xE8BD;" FontSize="34" HorizontalAlignment="Center" Margin="0,0,0,12"
+            <l:KiSymbol Width="36" Height="36" HorizontalAlignment="Center" Margin="0,0,0,12"
                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
             <TextBlock Style="{StaticResource Titel}" FontSize="17" Text="{l:T 'Was möchtest du wissen?', 'What would you like to know?'}" HorizontalAlignment="Center" Margin="0,0,0,12" />
             <StackPanel x:Name="Beispiele" />

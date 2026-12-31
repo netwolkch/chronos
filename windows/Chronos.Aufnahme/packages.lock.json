@@ -56,7 +56,7 @@
       "chronos.windows": {
         "type": "Project",
         "dependencies": {
-          "Chronos.Kern": "[0.4.0, )"
+          "Chronos.Kern": "[0.5.0, )"
         }
       }
     },

@@ -29,6 +29,8 @@ public static class BildDekoder
     /// <summary>Das grosse Bild, wenn es schon da ist.</summary>
     public static BitmapSource? ImSpeicher(long id) { lock (Schloss) return Grosse.Holen(id); }
 
+    public static void Leeren() { lock (Schloss) { Grosse.Leeren(); Kleine.Leeren(); } }
+
     /// <summary>Eingefrorenes Bild. Wirft, wenn das Video fehlt oder das Bild noch nicht lesbar ist.</summary>
     public static Task<BitmapSource> Laden(FrameInfo info, Vorrang vorrang, CancellationToken abbruch = default)
     {

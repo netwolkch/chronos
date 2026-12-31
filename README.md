@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/netwolkch/chronos/releases/latest">Neueste Version laden</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip">Für Mac laden</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe">Für Windows laden</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#windows">Windows</a> ·
   <a href="docs/technik.md">Technische Dokumentation</a>
@@ -31,10 +32,13 @@ Die Website von letzter Woche, die Zahl aus einer Präsentation, die Nachricht, 
 
 - **Suchen:** Findet deutschen und englischen Text, der auf dem Bildschirm lesbar war, auch in Bildern und PDFs. Eingrenzen lässt sich nach Zeitraum und App.
 - **Zurückblättern:** Die Zeitleiste zeigt deinen Tag, eingefärbt nach App. Fahre mit der Maus darüber oder geh Bild für Bild zurück.
-- **Fragen, wenn du willst:** Mit einem eigenen KI-Zugang (z. B. Langdock, Anthropic oder OpenAI) stellst du ganze Fragen wie „Woran habe ich gestern gearbeitet?“ und bekommst Antworten mit Belegen. Standardmässig ist das aus.
+- **Wiederfinden:** Setz ein Lesezeichen mit Notiz an eine Stelle der Zeitleiste und spring später dorthin zurück.
+- **Tagesübersicht:** Wie lange war welche App, welches Fenster vorne? Zum Kopieren oder als CSV für die Zeiterfassung, ganz ohne KI.
+- **KI fragen, wenn du willst:** Mit einem eigenen KI-Zugang (z. B. Langdock, Anthropic oder OpenAI) stellst du ganze Fragen wie „Woran habe ich gestern gearbeitet?“ und bekommst Antworten mit Belegen. Standardmässig ist das aus.
 - **Weiterverwenden:** Text direkt aus dem alten Bild markieren und kopieren, oder das Bild als PNG sichern.
 - **Pausieren:** Für 15 Minuten, eine Stunde, bis morgen früh oder bis du fortsetzt.
 - **Ausnehmen:** Apps und private Fenster, die nie aufgenommen werden sollen. Passwort-Apps und private Browserfenster sind es von Anfang an.
+- **Löschen:** Die letzten 15 Minuten oder die letzte Stunde, direkt im Menü.
 - **Aufräumen:** Löscht alte Aufnahmen selbst, standardmässig nach einem Jahr oder ab 180 GB.
 
 Chronos lebt in der Menüleiste, spricht Deutsch und Englisch und passt sich an Hell und Dunkel an.
@@ -61,7 +65,7 @@ Auf dem Bildschirm sind oft auch Daten anderer Leute. Kläre vor dem Einsatz bei
 
 Du brauchst einen Mac mit Apple Silicon und macOS 26 oder neuer. Für Windows siehe [Windows](#windows).
 
-1. Unter [Releases](https://github.com/netwolkch/chronos/releases/latest) `Chronos-<Version>.zip` laden, entpacken und `Chronos.app` in den Ordner „Programme“ verschieben.
+1. [`Chronos.zip`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip) laden (immer die neueste Version), entpacken und `Chronos.app` in den Ordner „Programme“ verschieben.
 2. Chronos öffnen. macOS blockiert den ersten Start, weil die App nicht von Apple geprüft ist.
 3. In Systemeinstellungen › Datenschutz & Sicherheit ganz unten auf „Dennoch öffnen“ klicken.
 4. Der Einrichtung folgen. In den Systemeinstellungen heisst der Eintrag für die Bildschirmaufnahme „Chronos Aufnahme“.
@@ -77,11 +81,12 @@ Lieber selbst bauen? Das geht mit drei Befehlen, siehe [Selbst bauen](docs/techn
 | --- | --- |
 | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>F</kbd> | Suche öffnen (änderbar) |
 | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> | Zeitleiste öffnen (änderbar) |
-| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd> | Fragen öffnen (änderbar, nur mit eingerichteter KI) |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd> | „KI fragen“ öffnen (änderbar, nur mit eingerichteter KI) |
 | <kbd>↩</kbd> | Treffer in der Zeitleiste zeigen |
 | <kbd>←</kbd> <kbd>→</kbd> | Ein Bild zurück oder vor, mit <kbd>⇧</kbd> zehn, mit <kbd>⌥</kbd> zum App-Wechsel |
 | <kbd>⌘</kbd> <kbd>C</kbd> | Im Bild markierten Text kopieren |
-| <kbd>⌘</kbd> <kbd>N</kbd> | In „Fragen“: neue Frage |
+| <kbd>⌘</kbd> <kbd>N</kbd> | In „KI fragen“: neue Frage |
+| <kbd>⌘</kbd> <kbd>D</kbd> | In der Zeitleiste: Lesezeichen setzen und finden |
 | <kbd>Esc</kbd> | Fenster schliessen |
 
 So suchst du genauer:
@@ -93,22 +98,22 @@ So suchst du genauer:
 | `velotour -hotel` | Velotour, aber ohne Hotel |
 | `velotour app:mail` | nur in Mail |
 
-**KI einrichten:** Einstellungen › KI öffnen, einschalten, API-Schlüssel eintragen und ein Modell wählen. Danach erscheint die Ansicht „Fragen“.
+**KI einrichten:** Einstellungen › KI öffnen, einschalten, API-Schlüssel eintragen und ein Modell wählen. Danach erscheint die Ansicht „KI fragen“.
 
-**Etwas Falsches aufgenommen?** Einzelne Zeiträume löschst du im Terminal, siehe [Zeitbereich löschen](docs/technik.md#terminal).
+**Etwas Falsches aufgenommen?** Im Menü der Menüleiste: „Letzte Aufnahmen löschen“. Chronos löscht ganze 5-Minuten-Abschnitte und sagt dir vorher, ab wann. Andere Zeiträume löschst du im Terminal, siehe [Zeitbereich löschen](docs/technik.md#terminal).
 
 ## Windows
 
-Chronos gibt es auch für Windows 11 auf Intel und AMD, auf dem gleichen Stand wie für macOS: Suche, Zeitleiste, Fragen, Pause und Ausnahmen, mit derselben Versionsnummer.
+Chronos gibt es auch für Windows 11 auf Intel und AMD, auf dem gleichen Stand wie für macOS: Suche, Zeitleiste, KI fragen, Pause und Ausnahmen, mit derselben Versionsnummer.
 
-1. Unter [Releases](https://github.com/netwolkch/chronos/releases/latest) `Chronos-Setup-<Version>.exe` laden und starten. Für dich allein braucht es keine Administratorrechte.
+1. [`Chronos-Setup.exe`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe) laden (immer die neueste Version) und starten. Für dich allein braucht es keine Administratorrechte.
 2. Warnt Windows, weil das Setup nicht signiert ist: „Weitere Informationen“ › „Trotzdem ausführen“.
 3. Der Einrichtung folgen. Aufgenommen wird erst, wenn du zustimmst.
 
 Das ist anders als auf dem Mac:
 
 - **Private Browserfenster werden aufgenommen.** Wer das nicht will, trägt zum Beispiel „InPrivate“ bei den Ausnahmen ein. Bei Chrome hilft nur, den ganzen Browser auszunehmen. Passwort-Apps sind auch hier von Anfang an ausgenommen.
-- **Tastenkürzel:** <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Win</kbd> und dazu dieselben Buchstaben wie auf dem Mac: <kbd>F</kbd> für Suche, <kbd>Z</kbd> für Zeitleiste, <kbd>S</kbd> für Fragen.
+- **Tastenkürzel:** <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Win</kbd> und dazu dieselben Buchstaben wie auf dem Mac: <kbd>F</kbd> für Suche, <kbd>Z</kbd> für Zeitleiste, <kbd>S</kbd> für „KI fragen“. Lesezeichen in der Zeitleiste: <kbd>Ctrl</kbd> <kbd>D</kbd>.
 - **Verschlüsselung:** Statt FileVault schützt BitLocker die Aufnahmen auf der Festplatte. Schalte es ein.
 
 Für die IT: Das Setup lässt sich [unbeaufsichtigt für das ganze Gerät installieren](docs/technik.md#installieren-und-aktualisieren).

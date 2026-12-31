@@ -101,7 +101,7 @@ final class Tastenregistrierung {
     var suche: () -> Void = {}
     var zeitleiste: () -> Void = {}
     var fragen: () -> Void = {}
-    /// Das Kürzel für „Fragen“ ist nur belegt, wenn die KI eingerichtet ist.
+    /// Das Kürzel für „KI fragen“ ist nur belegt, wenn die KI eingerichtet ist.
     var fragenAktiv = false { didSet { if fragenAktiv != oldValue { neuRegistrieren() } } }
     private var belegt: [Tastenkuerzel] = []
     var fehler: [String] { belegt.map { L("\($0.anzeige) ist schon belegt", "\($0.anzeige) is already in use") } }

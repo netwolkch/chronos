@@ -1,5 +1,5 @@
 // KIModell.swift – Einstellungen der KI im UI: Schalter, Dienst, Schlüssel, Modellliste
-// Kontext: Benutzerkontext, UI. Ein gemeinsames Modell für Einstellungen › KI, „Fragen“, Menü und Kürzel. Speichert
+// Kontext: Benutzerkontext, UI. Ein gemeinsames Modell für Einstellungen › KI, „KI fragen“, Menü und Kürzel. Speichert
 // sofort in ki.json. Eine Verbindung entsteht nur über `tuer(…)`, und die prüft den Schalter vor jeder Anfrage.
 
 import ChronosKern

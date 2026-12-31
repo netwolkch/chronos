@@ -1,4 +1,4 @@
-// Testdaten.swift – erzeugt eine Datenbank mit bekannten Frames für den Companion-Integrationstest
+// Testdaten.swift – erzeugt eine Datenbank mit bekannten Frames für Unit-Tests und Vorschaubilder
 // Kontext: Benutzerkontext, nur für Tests. Schreibt über denselben Index-Code wie die Aufnahme
 // (Schema, Einfügen, OCR-Speichern, Text-Dedupe), aber ohne Video und ohne Bildschirm.
 //
@@ -6,7 +6,7 @@
 //   08:00–08:15  Microsoft Edge, Intune – contoso.onmicrosoft.com (mit URL)
 //   08:15–08:30  Terminal, ssh admin@SRV-FAB-01
 //   08:30–08:40  Microsoft Outlook, Ticket #4711 Drucker Müller (Text bleibt gleich → Dedupe)
-//   08:40–08:41  loginwindow (wird vom Companion ignoriert)
+//   08:40–08:41  loginwindow (ohne Titel und Text)
 
 import Foundation
 

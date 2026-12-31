@@ -1,4 +1,4 @@
-// FragenModell.swift – Zustand der Ansicht „Fragen“: Gespräch mit der KI über die eigenen Aufnahmen
+// FragenModell.swift – Zustand der Ansicht „KI fragen“: Gespräch mit der KI über die eigenen Aufnahmen
 // Kontext: Benutzerkontext, UI. Ablauf und Schutz liegen im Kern (KIGespraech, KIWerkzeuge). Das Gespräch wird nicht
 // gespeichert: Es verschwindet mit „Neue Frage“, nach 5 Minuten geschlossenem Fenster und beim Beenden (Design Q9).
 

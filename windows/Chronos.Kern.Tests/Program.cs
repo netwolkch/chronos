@@ -47,6 +47,16 @@ foreach (var s in Lesen("suche.json").AsArray())
 }
 Gleich("Wörter", string.Join("|", Suchanfrage.Woerter("SRV-FAB Müller")), "srv|fab|müller");
 
+// Tagesübersicht
+foreach (var u in Lesen("uebersicht.json").AsArray())
+{
+    var t = new Tagesuebersicht([.. u!["frames"]!.AsArray().Select((f, i) =>
+        new FrameInfo(i, (double)f!["zeit"]!, (string?)f["app"], (string?)f["programm"], (string?)f["titel"], "", 0, "d"))]);
+    Gleich("Übersicht Sekunden", t.Sekunden, (double)u["sekunden"]!);
+    Gleich("Übersicht Text", t.Text("Tag"), S(u["text"]));
+    Gleich("Übersicht CSV", t.Csv(TimeZoneInfo.FindSystemTimeZoneById("Europe/Zurich")), S(u["csv"]));
+}
+
 // Aufnahme
 var aufnahme = Lesen("aufnahme.json");
 foreach (var g in aufnahme["groessen"]!.AsArray())
@@ -78,6 +88,7 @@ foreach (var s in aufnahme["ablauf"]!.AsArray())
 
 // Aufnahme, Ausnahmen, Datenbank
 AufnahmeTests.Laufen((was, ok) => Gleich(was, ok, true));
+LesezeichenTests.Laufen((was, ok) => Gleich(was, ok, true));
 ZeitstrahlTests.Laufen((was, ok) => Gleich(was, ok, true));
 await UpdateTests.Laufen((was, ok) => Gleich(was, ok, true));
 await KiTests.Laufen((was, ok) => Gleich(was, ok, true));

@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/netwolkch/chronos/releases/latest">Download the latest version</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip">Download for Mac</a> ·
+  <a href="https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe">Download for Windows</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#windows">Windows</a> ·
   <a href="docs/technik.md">Technical documentation (German)</a>
@@ -31,10 +32,13 @@ Last week's website, the number from a presentation, the message you can no long
 
 - **Search:** Finds German and English text that was readable on the screen, including in images and PDFs. Narrow it down by time and app.
 - **Go back in time:** The timeline shows your day, coloured by app. Move the mouse over it or step back frame by frame.
-- **Ask, if you like:** With your own AI access (e.g. Langdock, Anthropic or OpenAI) you can ask full questions such as “What did I work on yesterday?” and get answers with references. This is off by default.
+- **Find it again:** Put a bookmark with a note at a point in the timeline and jump back to it later.
+- **Day overview:** How long was each app and window in front? Copy it or save it as CSV for your timesheet, without any AI.
+- **Ask AI, if you like:** With your own AI access (e.g. Langdock, Anthropic or OpenAI) you can ask full questions such as “What did I work on yesterday?” and get answers with references. This is off by default.
 - **Reuse:** Select and copy text straight from an old frame, or save the frame as a PNG.
 - **Pause:** For 15 minutes, an hour, until tomorrow morning or until you resume.
 - **Exclude:** Apps and private windows that should never be recorded. Password apps and private browser windows are excluded from the start.
+- **Delete:** The last 15 minutes or the last hour, right from the menu.
 - **Clean up:** Deletes old recordings by itself, by default after a year or above 180 GB.
 
 Chronos lives in the menu bar and adapts to light and dark mode.
@@ -61,7 +65,7 @@ Your screen often shows other people's data too. Before using Chronos at work, m
 
 You need a Mac with Apple silicon and macOS 26 or later. For Windows see [Windows](#windows).
 
-1. Download `Chronos-<version>.zip` from [Releases](https://github.com/netwolkch/chronos/releases/latest), unpack it and move `Chronos.app` to the Applications folder.
+1. Download [`Chronos.zip`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos.zip) (always the latest version), unpack it and move `Chronos.app` to the Applications folder.
 2. Open Chronos. macOS blocks the first launch because the app has not been checked by Apple.
 3. In System Settings › Privacy & Security, click “Open Anyway” at the very bottom.
 4. Follow the setup. In System Settings, the entry for screen recording is called “Chronos Aufnahme”.
@@ -77,11 +81,12 @@ Prefer to build it yourself? It takes three commands, see [Build it yourself (Ge
 | --- | --- |
 | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>F</kbd> | Open search (can be changed) |
 | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> | Open the timeline (can be changed) |
-| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd> | Open Ask (can be changed, only with AI set up) |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd> | Open Ask AI (can be changed, only with AI set up) |
 | <kbd>↩</kbd> | Show the result in the timeline |
 | <kbd>←</kbd> <kbd>→</kbd> | One frame back or forward, ten with <kbd>⇧</kbd>, to the next app change with <kbd>⌥</kbd> |
 | <kbd>⌘</kbd> <kbd>C</kbd> | Copy the text selected in the frame |
-| <kbd>⌘</kbd> <kbd>N</kbd> | In Ask: new question |
+| <kbd>⌘</kbd> <kbd>N</kbd> | In Ask AI: new question |
+| <kbd>⌘</kbd> <kbd>D</kbd> | In the timeline: set and find bookmarks |
 | <kbd>Esc</kbd> | Close the window |
 
 Search more precisely:
@@ -93,22 +98,22 @@ Search more precisely:
 | `velotour -hotel` | velotour, but without hotel |
 | `velotour app:mail` | only in Mail |
 
-**Set up the AI:** Open Settings › AI, turn it on, enter an API key and choose a model. The Ask view then appears.
+**Set up the AI:** Open Settings › AI, turn it on, enter an API key and choose a model. The Ask AI view then appears.
 
-**Recorded something by mistake?** You can delete a period of time in Terminal, see [Delete a time range (German)](docs/technik.md#terminal).
+**Recorded something by mistake?** In the menu bar menu, choose “Delete Recent Recordings”. Chronos deletes whole 5-minute blocks and tells you beforehand where they start. Other periods can be deleted in Terminal, see [Delete a time range (German)](docs/technik.md#terminal).
 
 ## Windows
 
-Chronos is also available for Windows 11 on Intel and AMD, on a par with macOS: search, timeline, questions, pause and exclusions, with the same version number.
+Chronos is also available for Windows 11 on Intel and AMD, on a par with macOS: search, timeline, Ask AI, pause and exclusions, with the same version number.
 
-1. Download `Chronos-Setup-<version>.exe` from [Releases](https://github.com/netwolkch/chronos/releases/latest) and run it. Installing just for yourself needs no administrator rights.
+1. Download [`Chronos-Setup.exe`](https://github.com/netwolkch/chronos/releases/latest/download/Chronos-Setup.exe) (always the latest version) and run it. Installing just for yourself needs no administrator rights.
 2. If Windows warns you because the setup is not signed: “More info” › “Run anyway”.
 3. Follow the setup. Recording only starts once you agree.
 
 What differs from the Mac:
 
 - **Private browser windows are recorded.** If you don't want that, add “InPrivate” to the exclusions, for example. For Chrome, the only way is to exclude the whole browser. Password apps are excluded from the start here too.
-- **Keyboard shortcuts:** <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Win</kbd> plus the same letters as on the Mac: <kbd>F</kbd> for search, <kbd>Z</kbd> for the timeline, <kbd>S</kbd> for questions.
+- **Keyboard shortcuts:** <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Win</kbd> plus the same letters as on the Mac: <kbd>F</kbd> for search, <kbd>Z</kbd> for the timeline, <kbd>S</kbd> for Ask AI. Bookmarks in the timeline: <kbd>Ctrl</kbd> <kbd>D</kbd>.
 - **Encryption:** BitLocker takes the place of FileVault in protecting the recordings on disk. Turn it on.
 
 For IT departments: the setup can be [installed unattended for the whole device (German)](docs/technik.md#installieren-und-aktualisieren).

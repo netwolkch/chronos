@@ -4,6 +4,7 @@
 //  1. Segmente älter als retentionTage auswählen
 //  2. Liegt der Speicher noch über dem Deckel: ganze Tage, älteste zuerst, nie heute
 //  3. Volltext, Frames und Segmente löschen, dann Videodateien und leere Tagesordner
+//  4. Lesezeichen ohne Bild entfernen (Lesezeichen.cs)
 
 using System.Globalization;
 
@@ -51,12 +52,14 @@ public sealed class Aufraeumer(Ablage ablage, Index index, TimeZoneInfo? zone = 
         return bericht;
     });
 
+    /// <summary>Segmente, die einen Bereich berühren. Werte: bis, von.</summary>
+    internal const string Beruehrt = "started_at <= ? AND COALESCE(ended_at, (SELECT max(captured_at) FROM frame WHERE segment_id = segment.id), started_at) >= ?";
+
     /// <summary>Löscht alle Segmente, die den Bereich berühren. Offene muss die Aufnahme vorher schliessen.</summary>
     public RetentionBericht Bereich(double von, double bis, bool trocken = false) => index.Exklusiv(db =>
     {
         var bericht = new RetentionBericht();
-        Loeschen(db, Segmente(db, "started_at <= ? AND COALESCE(ended_at, (SELECT max(captured_at) FROM frame WHERE segment_id = segment.id), started_at) >= ?",
-                              bis, von), trocken, bericht);
+        Loeschen(db, Segmente(db, Beruehrt, bis, von), trocken, bericht);
         return bericht;
     });
 
@@ -80,11 +83,15 @@ public sealed class Aufraeumer(Ablage ablage, Index index, TimeZoneInfo? zone = 
         });
         foreach (var s in auswahl.Where(s => Ablage.SegmentPfadSicher(s.Pfad))) VideoLoeschen(ablage.Absolut(s.Pfad));
         db.Abfrage("PRAGMA incremental_vacuum", _ => 0);
+        // Die Aufnahmen sind schon weg: Ein Fehler hier darf das Löschen nicht als gescheitert melden
+        try { new LesezeichenSpeicher(ablage).Aufraeumen(db); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { Log.Schreiben($"Lesezeichen nicht aufgeräumt: {e.Message}"); }
     }
 
     private static void VideoLoeschen(string pfad)
     {
-        Datei.LoeschenVersuchen(pfad);
+        // Die Oberfläche liest ein Video nur kurz, ein zweiter Versuch genügt meist
+        for (var i = 0; i < 5 && !Datei.LoeschenVersuchen(pfad); i++) Thread.Sleep(100);
         try { Directory.Delete(Path.GetDirectoryName(pfad)!); } catch (IOException) { /* nicht leer oder schon weg */ }
     }
 

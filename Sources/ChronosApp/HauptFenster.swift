@@ -1,6 +1,6 @@
-// HauptFenster.swift – das eine Fenster mit den Ansichten Suche, Zeitleiste und Fragen
+// HauptFenster.swift – das eine Fenster mit den Ansichten Suche, Zeitleiste und KI fragen
 // Kontext: Benutzerkontext, UI. Design Q3 (ein Fenster, Ansichten mit ⌘1/⌘2/⌘3) und Q17:
-//   - „Fragen“ gibt es nur, wenn die KI eingeschaltet und eingerichtet ist
+//   - „KI fragen“ gibt es nur, wenn die KI eingeschaltet und eingerichtet ist
 //   - erscheint auf dem Bildschirm mit der Maus, Grösse pro Bildschirm gemerkt
 //   - Esc oder das Kürzel ein zweites Mal schliesst
 //   - merkt den Zustand rund 5 Minuten, danach öffnet es frisch
@@ -133,11 +133,24 @@ struct HauptAnsicht: View {
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Picker(L("Ansicht", "View"), selection: $m.ansicht) {
-                    ForEach(Ansicht.allCases.filter { $0 != .fragen || ki.k.bereit }) { a in Label(a.titel, systemImage: a.symbol).tag(a) }
+                    ForEach([Ansicht.suche, .zeitleiste]) { a in Label(a.titel, systemImage: a.symbol).tag(a) }
                 }
                 .pickerStyle(.segmented)
                 .labelStyle(.titleAndIcon)
                 .fixedSize()
+            }
+            // Abgesetzt: Links bleibt alles auf dem Gerät, hier gehen Textauszüge an einen Dienst
+            if ki.k.bereit {
+                ToolbarSpacer(.fixed, placement: .principal)
+                ToolbarItem(placement: .principal) {
+                    Toggle(isOn: Binding(get: { m.ansicht == .fragen }, set: { _ in m.ansicht = .fragen; m.fokusZaehler += 1 })) {
+                        Label(Ansicht.fragen.titel, systemImage: Ansicht.fragen.symbol)
+                    }
+                    .toggleStyle(.button)
+                    .labelStyle(.titleAndIcon)
+                    .fixedSize()
+                    .help(L("Antwortet in ganzen Sätzen. Textauszüge gehen an \(ki.k.dienstName).", "Answers in full sentences. Text excerpts go to \(ki.k.dienstName)."))
+                }
             }
         }
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
