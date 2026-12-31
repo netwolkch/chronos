@@ -33,7 +33,7 @@ Last week's website, the number from a presentation, the message you can no long
 - **Search:** Finds German and English text that was readable on the screen, including in images and PDFs. Narrow it down by time and app.
 - **Go back in time:** The timeline shows your day, coloured by app. Move the mouse over it or step back frame by frame.
 - **Find it again:** Put a bookmark with a note at a point in the timeline and jump back to it later.
-- **Day overview:** How long was each app and window in front? Copy it or save it as CSV for your timesheet, without any AI.
+- **Day overview:** How long was each app and window in front? Copy it or save it as CSV for your timesheet, without any AI. On the Mac there is also a prototype by project: on click, AI suggests an assignment, and Chronos remembers your corrections.
 - **Ask AI, if you like:** With your own AI access (e.g. Langdock, Anthropic or OpenAI) you can ask full questions such as “What did I work on yesterday?” and get answers with references. This is off by default.
 - **Reuse:** Select and copy text straight from an old frame, or save the frame as a PNG.
 - **Pause:** For 15 minutes, an hour, until tomorrow morning or until you resume.

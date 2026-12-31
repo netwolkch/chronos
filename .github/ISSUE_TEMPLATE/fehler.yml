@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Version und Betriebssystem / Version and operating system
-      placeholder: Chronos 0.5.0, macOS 26.3
+      placeholder: Chronos 0.6.0, macOS 26.3
     validations:
       required: true
   - type: textarea

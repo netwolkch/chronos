@@ -33,7 +33,7 @@ Die Website von letzter Woche, die Zahl aus einer Präsentation, die Nachricht, 
 - **Suchen:** Findet deutschen und englischen Text, der auf dem Bildschirm lesbar war, auch in Bildern und PDFs. Eingrenzen lässt sich nach Zeitraum und App.
 - **Zurückblättern:** Die Zeitleiste zeigt deinen Tag, eingefärbt nach App. Fahre mit der Maus darüber oder geh Bild für Bild zurück.
 - **Wiederfinden:** Setz ein Lesezeichen mit Notiz an eine Stelle der Zeitleiste und spring später dorthin zurück.
-- **Tagesübersicht:** Wie lange war welche App, welches Fenster vorne? Zum Kopieren oder als CSV für die Zeiterfassung, ganz ohne KI.
+- **Tagesübersicht:** Wie lange war welche App, welches Fenster vorne? Zum Kopieren oder als CSV für die Zeiterfassung, ganz ohne KI. Auf dem Mac gibt es sie als Prototyp auch nach Projekt: Die KI schlägt auf Klick eine Zuordnung vor, Korrekturen merkt sich Chronos.
 - **KI fragen, wenn du willst:** Mit einem eigenen KI-Zugang (z. B. Langdock, Anthropic oder OpenAI) stellst du ganze Fragen wie „Woran habe ich gestern gearbeitet?“ und bekommst Antworten mit Belegen. Standardmässig ist das aus.
 - **Weiterverwenden:** Text direkt aus dem alten Bild markieren und kopieren, oder das Bild als PNG sichern.
 - **Pausieren:** Für 15 Minuten, eine Stunde, bis morgen früh oder bis du fortsetzt.
