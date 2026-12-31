@@ -113,7 +113,7 @@ struct FragenAnsicht: View {
                     Button(b) { m.text = b; feldFokus = true }.buttonStyle(ChipStil())
                 }
             }
-            Text(L("\(dienst) sucht in deinen Aufnahmen und bekommt dafür passende Textauszüge, nie Bilder. Was hinausging, steht unter jeder Antwort.", "\(dienst) searches your recordings and receives matching text excerpts for this, never images. Each answer lists what was sent."))
+            Text(L("Antwortet in ganzen Sätzen. Textauszüge gehen an \(dienst), nie Bilder. Was hinausging, steht unter jeder Antwort.", "Answers in full sentences. Text excerpts go to \(dienst), never images. Each answer lists what was sent."))
                 .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 340)

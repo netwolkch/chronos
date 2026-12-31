@@ -174,6 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         pause.submenu = unter
         menue.addItem(pause)
         menue.addItem(ausschliessenEintrag())
+        menue.addItem(loeschenEintrag())
         menue.addItem(.separator())
 
         let s = Tastenkuerzel.laden(.suche), z = Tastenkuerzel.laden(.zeitleiste)
@@ -187,7 +188,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         menue.addItem(zeit)
         if KIModell.shared.k.bereit {
             let f = Tastenkuerzel.laden(.fragen)
-            let fragen = eintrag(L("Fragen", "Ask"), #selector(fragenOeffnen), symbol: Ansicht.fragen.symbol)
+            let fragen = eintrag(Ansicht.fragen.titel, #selector(fragenOeffnen), symbol: Ansicht.fragen.symbol)
             fragen.keyEquivalent = f.menueTaste
             fragen.keyEquivalentModifierMask = f.menueModifier
             menue.addItem(fragen)
@@ -251,7 +252,58 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         return e
     }
 
+    /// Zum Zurücknehmen, was gerade zu sehen war. Andere Zeitbereiche löscht `chronos loeschen`.
+    func loeschenEintrag() -> NSMenuItem {
+        let e = NSMenuItem(title: L("Letzte Aufnahmen löschen", "Delete Recent Recordings"), action: nil, keyEquivalent: "")
+        e.image = NSImage(systemSymbolName: "trash", accessibilityDescription: nil)
+        let unter = NSMenu()
+        for (titel, minuten) in [(L("Letzte 15 Minuten …", "Last 15 Minutes …"), 15.0), (L("Letzte Stunde …", "Last Hour …"), 60.0)] {
+            let u = eintrag(titel, #selector(letzteLoeschen(_:)))
+            u.representedObject = minuten
+            unter.addItem(u)
+        }
+        e.submenu = unter
+        return e
+    }
+
     // MARK: Aktionen
+
+    /// Fragt nach und nennt dabei den wirklichen Beginn: Gelöscht werden ganze Abschnitte, also meist etwas mehr als gewählt.
+    @objc func letzteLoeschen(_ e: NSMenuItem) {
+        guard let minuten = e.representedObject as? Double else { return }
+        let ablage = daten.ablage, jetzt = Date().timeIntervalSince1970, von = jetzt - minuten * 60
+        func melden(_ titel: String, _ text: String) {
+            let a = NSAlert()
+            a.messageText = titel
+            a.informativeText = text
+            NSApp.activate(ignoringOtherApps: true)
+            a.runModal()
+        }
+        let beginn: Double?
+        do { beginn = try daten.leser?.loeschbeginn(von: von, bis: jetzt) } catch {
+            melden(L("Löschen fehlgeschlagen", "Could Not Delete"), error.localizedDescription)
+            return
+        }
+        guard let beginn else {
+            melden(L("Nichts zu löschen", "Nothing to Delete"), L("In dieser Zeit gibt es keine Aufnahmen.", "There are no recordings in this period."))
+            return
+        }
+        guard Loeschfrage.zeigen(minuten: minuten, beginn: beginn, abschnitt: daten.konfig().segmentMinuten) else { return }
+        // Auch was während der Rückfrage dazukam, gehört zu den letzten Minuten
+        let bis = Date().timeIntervalSince1970
+        Task {
+            let r = await Task.detached(priority: .userInitiated) { Result { try Auftraege.loeschen(ablage, von: von, bis: bis) } }.value
+            haupt.modell.nachLoeschen()
+            switch r {
+            case let .success(b):
+                melden(L("Gelöscht", "Deleted"), b.segmente == 0 ? L("In dieser Zeit gab es keine Aufnahmen mehr.", "There were no recordings left in this period.")
+                    : L("Die Aufnahmen von \(Format.zeit(b.von ?? beginn)) bis \(Format.zeit(b.bis ?? bis, mitDatum: false)) sind weg.",
+                        "The recordings from \(Format.zeit(b.von ?? beginn)) to \(Format.zeit(b.bis ?? bis, mitDatum: false)) are gone."))
+            case let .failure(f):
+                melden(L("Löschen fehlgeschlagen", "Could Not Delete"), f.localizedDescription)
+            }
+        }
+    }
 
     @objc func pausieren(_ e: NSMenuItem) {
         let m = e.representedObject as? Double ?? 15
@@ -344,6 +396,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     func windowWillClose(_ n: Notification) {
         if (n.object as? NSWindow) === einrichtung { UserDefaults.standard.set(true, forKey: "einrichtungFertig") }
         DispatchQueue.main.async { App.dockAnpassen() }
+    }
+}
+
+@MainActor
+enum Loeschfrage {
+    static func alert(minuten: Double, beginn: Double, abschnitt: Double) -> NSAlert {
+        let a = NSAlert()
+        a.alertStyle = .warning
+        a.messageText = minuten == 60 ? L("Letzte Stunde löschen?", "Delete the last hour?") : L("Letzte \(Int(minuten)) Minuten löschen?", "Delete the last \(Int(minuten)) minutes?")
+        let n = Int(abschnitt.rounded(.up))
+        a.informativeText = L("Chronos löscht immer ganze Abschnitte von \(n) Minuten. Darum verschwindet alles ab \(Format.zeit(beginn)) bis jetzt, auf allen Bildschirmen, samt Text und Lesezeichen. Das lässt sich nicht rückgängig machen.",
+                              "Chronos always deletes whole blocks of \(n) minutes. Everything from \(Format.zeit(beginn)) until now will be gone, on all displays, including text and bookmarks. This cannot be undone.")
+        // Eingabetaste und Esc brechen ab, Löschen braucht einen bewussten Klick
+        let loeschen = a.addButton(withTitle: L("Löschen", "Delete"))
+        loeschen.hasDestructiveAction = true
+        loeschen.keyEquivalent = ""
+        a.addButton(withTitle: L("Abbrechen", "Cancel")).keyEquivalent = "\r"
+        return a
+    }
+
+    static func zeigen(minuten: Double, beginn: Double, abschnitt: Double) -> Bool {
+        NSApp.activate(ignoringOtherApps: true)
+        return alert(minuten: minuten, beginn: beginn, abschnitt: abschnitt).runModal() == .alertFirstButtonReturn
     }
 }
 

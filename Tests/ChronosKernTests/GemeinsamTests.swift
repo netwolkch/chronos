@@ -69,6 +69,22 @@ import Testing
         } }
     }
 
+    // MARK: Tagesübersicht
+
+    struct Uebersicht: Codable, Equatable {
+        struct Bild: Codable, Equatable { var zeit: Double; var app: String?; var programm: String?; var titel: String? }
+        var frames: [Bild]; var sekunden: Double; var text: String; var csv: String
+    }
+
+    @Test func uebersicht() throws {
+        let _: [Uebersicht] = try pruefen("uebersicht.json") { $0.map { u in
+            let t = Tagesuebersicht(frames: u.frames.enumerated().map { i, f in
+                FrameInfo(id: Int64(i), zeit: f.zeit, appName: f.app, bundleID: f.programm, fensterTitel: f.titel, segmentPfad: "", pts: 0, displayID: "d")
+            })
+            return Uebersicht(frames: u.frames, sekunden: t.sekunden, text: t.text(titel: "Tag"), csv: t.csv(zone: TimeZone(identifier: "Europe/Zurich")!))
+        } }
+    }
+
     // MARK: Aufnahme
 
     struct Aufnahme: Codable, Equatable {

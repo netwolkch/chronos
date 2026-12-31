@@ -12,6 +12,7 @@
 //  1. FTS-Zeilen der Frames löschen (FTS5 kennt kein ON DELETE CASCADE), dann Frames und Segmente.
 //  2. Videodateien und leere Tagesordner löschen.
 //  3. PRAGMA incremental_vacuum gibt freie Seiten an das Dateisystem zurück.
+//  4. Lesezeichen ohne Bild entfernen (Lesezeichen.swift).
 // Alle Datenbankzugriffe laufen über die Queue des Index (Index.exklusiv), damit sie sich nicht mit
 // OCR-Schreibvorgängen in derselben Verbindung vermischen.
 
@@ -77,6 +78,10 @@ enum SegmentLoescher {
             }
         }
         try db.exec("PRAGMA incremental_vacuum")
+        // Die Aufnahmen sind schon weg: Ein Fehler hier darf das Löschen nicht als gescheitert melden
+        do { try LesezeichenSpeicher(ablage: ablage).aufraeumen(db) } catch {
+            Log.index.error("Lesezeichen nicht aufgeräumt: \(error.localizedDescription, privacy: .public)")
+        }
     }
 }
 
@@ -133,12 +138,15 @@ public struct Loeschung {
         self.index = index
     }
 
+    /// Segmente, die [von, bis] berühren. Werte: bis, von.
+    static let beruehrt = "started_at <= ? AND COALESCE(ended_at, (SELECT max(captured_at) FROM frame WHERE segment_id = segment.id), started_at) >= ?"
+
     public func ausfuehren(von: Double, bis: Double, trocken: Bool = false) throws -> RetentionBericht {
         let ablage = self.ablage, kalender = self.kalender
         let bericht: RetentionBericht = try index.exklusiv { db in
             let auswahl = try SegmentLoescher.segmente(
                 db, ablage: ablage,
-                wo: "started_at <= ? AND COALESCE(ended_at, (SELECT max(captured_at) FROM frame WHERE segment_id = segment.id), started_at) >= ?",
+                wo: Self.beruehrt,
                 [bis, von])
             var b = RetentionBericht()
             try SegmentLoescher.loeschen(auswahl, db: db, ablage: ablage, kalender: kalender, trocken: trocken, bericht: &b)

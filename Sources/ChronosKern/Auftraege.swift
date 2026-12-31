@@ -100,6 +100,32 @@ public enum Auftraege {
         return nil
     }
 
+    public struct Fehler: LocalizedError {
+        let text: String
+        public var errorDescription: String? { text }
+    }
+
+    /// Löscht [von, bis] über die laufende Aufnahme, sonst direkt in diesem Prozess. Blockiert, nicht im Main-Thread aufrufen.
+    public static func loeschen(_ a: Ablage, von: Double, bis: Double, timeout: Double = 60) throws -> RetentionBericht {
+        if alteAufnahmeLaeuft(a) {
+            throw Fehler(text: L("Die laufende Aufnahme ist eine ältere Version. Starte Chronos neu und versuche es nochmals.", "The running recording is an older version. Restart Chronos and try again."))
+        }
+        // Mit der Sperre in der Hand kann keine Aufnahme dazwischen starten
+        if let sperre = Sperre.versuchen(a.sperre) {
+            defer { sperre.freigeben() }
+            let index = try Index(pfad: a.datenbank.path)
+            _ = try index.offeneSegmenteAbschliessen()
+            return try Loeschung(ablage: a, index: index).ausfuehren(von: von, bis: bis)
+        }
+        let auftrag = Auftrag(art: .loeschen, von: von, bis: bis)
+        try einreichen(a, auftrag)
+        guard let e = abwarten(a, id: auftrag.id, timeout: timeout) else {
+            throw Fehler(text: L("Die Aufnahme hat nicht geantwortet.", "The recorder did not respond."))
+        }
+        guard e.ok, let b = e.bericht else { throw Fehler(text: e.meldung ?? L("Fehlgeschlagen", "Failed")) }
+        return b
+    }
+
     /// Läuft eine Aufnahme, die Aufträge abholt (Phase 2, hält die Sperre)?
     public static func aufnahmeLaeuft(_ a: Ablage) -> Bool { Sperre.gehalten(a.sperre) }
 

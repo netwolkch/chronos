@@ -2,6 +2,7 @@
 // Kontext: Benutzerkontext, UI. Design Q8: Lücken (Pause, Sperre, Mac aus) bleiben leer, Zoom von Tag bis
 // Minute (Pinch, ⌘+ / ⌘−, Knöpfe), ←/→ vorheriger/nächster Frame, ⌥←/⌥→ App-Wechsel, Tag oben, Bildschirm
 // umschaltbar. Look: Das Bild läuft bis an den Rand, Titelleiste und Zeitleiste schweben als Glas darüber.
+// ⌘D setzt ein Lesezeichen, die Tagesübersicht rechnet mit den geladenen Frames (ohne KI).
 // Leertaste blendet die Zeitleiste aus, um den verdeckten Teil des Bildes zu sehen.
 
 import ChronosKern
@@ -14,6 +15,9 @@ struct ZeitleisteAnsicht: View {
     @FocusState private var fokus: Bool
     @StateObject private var kalender = Lokal<Bool>(false)
     @StateObject private var leisteZeigen = Lokal<Bool>(true)
+    @StateObject private var uebersicht = Lokal<Bool>(false)
+    @StateObject private var lesezeichenZeigen = Lokal<Bool>(false)
+    @ObservedObject private var lesezeichen = LesezeichenModell.shared
     @Environment(\.accessibilityReduceMotion) private var ruhig
 
     static let leistenHoehe: CGFloat = 134
@@ -38,7 +42,7 @@ struct ZeitleisteAnsicht: View {
         .focusable()
         .focusEffectDisabled()
         .focused($fokus)
-        .onAppear { fokus = true; if m.ladeZaehler == 0 { m.zuJetzt() } }
+        .onAppear { fokus = true; lesezeichen.laden(); if m.ladeZaehler == 0 { m.zuJetzt() } }
         .task {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 3_000_000_000)
@@ -88,6 +92,18 @@ struct ZeitleisteAnsicht: View {
             ToolbarSpacer(.fixed, placement: .primaryAction)
         }
         ToolbarItemGroup(placement: .primaryAction) {
+            Button { uebersicht.v = true } label: { Label(L("Tagesübersicht", "Day Overview"), systemImage: "chart.bar.xaxis") }
+                .disabled(m.frames.isEmpty)
+                .help(L("Tagesübersicht: Zeit pro App und Fenster", "Day overview: time per app and window"))
+                .popover(isPresented: $uebersicht.v) { UebersichtAnsicht(m: m) }
+            let gemerkt = lesezeichen.zu(m.aktuell) != nil
+            Button { lesezeichenZeigen.v = true } label: { Label(L("Lesezeichen", "Bookmarks"), systemImage: gemerkt ? "bookmark.fill" : "bookmark") }
+                .keyboardShortcut("d", modifiers: .command)
+                .help(L("Lesezeichen setzen und finden (⌘D)", "Set and find bookmarks (⌘D)"))
+                .popover(isPresented: $lesezeichenZeigen.v) { LesezeichenAnsicht(m: m) { lesezeichenZeigen.v = false; fokus = true } }
+        }
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+        ToolbarItemGroup(placement: .primaryAction) {
             FrameKnoepfe(bild: m.bild, detail: m.detail, markiert: m.markiert)
             Button { leisteUmschalten() } label: {
                 Label(leisteZeigen.v ? L("Zeitleiste ausblenden", "Hide Timeline") : L("Zeitleiste einblenden", "Show Timeline"),
@@ -112,6 +128,7 @@ struct ZeitleisteAnsicht: View {
 /// Die Zeitleiste als Glas-Fläche: App und Zeit, Farbleiste mit Abspielkopf, App-Symbole, Uhrzeiten, Vorschau beim Darüberfahren.
 struct Leiste: View {
     @ObservedObject var m: ZeitleisteModell
+    @ObservedObject private var lesezeichen = LesezeichenModell.shared
     @StateObject private var pinchStart = Lokal<(Double, Double)?>(nil)
     @StateObject private var hover = Lokal<Double?>(Vorschau.hover)
 
@@ -203,12 +220,18 @@ struct Leiste: View {
                 .clipShape(.rect(cornerRadius: 12))
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.5)))
                 .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
-            Text("\(a.app ?? "–") · \(Format.sekundenzeit(f.zeit))").font(.caption.weight(.medium)).monospacedDigit().lineLimit(1)
+            Text(notiz(bei: t, breite - 2 * Self.rand) ?? "\(a.app ?? "–") · \(Format.sekundenzeit(f.zeit))").font(.caption.weight(.medium)).monospacedDigit().lineLimit(1)
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .glassEffect(.regular, in: .capsule)
         }
         .frame(width: v.width)
         .offset(x: max(0, min(x - v.width / 2, breite - v.width)), y: -(v.height + 40))
+    }
+
+    /// Notiz des Lesezeichens unter der Maus.
+    func notiz(bei t: Double, _ breite: CGFloat) -> String? {
+        let nah = 6 * (m.sichtBis - m.sichtVon) / Double(max(1, breite))
+        return lesezeichen.auf(m.bildschirm).filter { abs($0.zeit - t) <= nah && !$0.notiz.isEmpty }.min { abs($0.zeit - t) < abs($1.zeit - t) }?.notiz
     }
 
     func zeit(_ x: CGFloat, _ breite: CGFloat) -> Double {
@@ -260,6 +283,15 @@ struct Leiste: View {
                 letzteBeschriftung = px
             }
             t += schritt
+        }
+        // Lesezeichen als Bändel. Nicht in Beere: Die Farbe gehört der gewählten Stelle
+        for l in lesezeichen.auf(m.bildschirm) where l.zeit >= von && l.zeit <= bis {
+            let px = x(l.zeit), h: CGFloat = 15
+            var p = Path()
+            p.addLines([CGPoint(x: px - 4.5, y: 1), CGPoint(x: px + 4.5, y: 1), CGPoint(x: px + 4.5, y: h), CGPoint(x: px, y: h - 4), CGPoint(x: px - 4.5, y: h)])
+            p.closeSubpath()
+            ctx.stroke(p, with: .color(Color(nsColor: .windowBackgroundColor)), style: StrokeStyle(lineWidth: 2.5, lineJoin: .round))
+            ctx.fill(p, with: .color(Color(nsColor: .labelColor)))
         }
         // Hover
         if let h = hover.v {

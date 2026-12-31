@@ -13,14 +13,14 @@ enum Ansicht: String, CaseIterable, Identifiable {
         switch self {
         case .suche: return L("Suche", "Search")
         case .zeitleiste: return L("Zeitleiste", "Timeline")
-        case .fragen: return L("Fragen", "Ask")
+        case .fragen: return L("KI fragen", "Ask AI")
         }
     }
     var symbol: String {
         switch self {
         case .suche: return "magnifyingglass"
         case .zeitleiste: return "clock.arrow.circlepath"
-        case .fragen: return "bubble.left.and.text.bubble.right"
+        case .fragen: return "sparkles"
         }
     }
 }
@@ -43,12 +43,28 @@ final class HauptModell: ObservableObject {
         }
         suche.springen = springen
         fragen.springen = springen
+        // Nur vorbereiten: Gesendet wird erst, wenn der Benutzer es selbst tut
+        suche.kiFragen = { [weak self] text in
+            guard let self else { return }
+            self.fragen.text = text
+            self.ansicht = .fragen
+            self.fokusZaehler += 1
+        }
         // KI ausgeschaltet oder Adresse nicht mehr bestätigt: laufende Frage abbrechen, Ansicht verschwindet
         beobachtung = KIModell.shared.$k.map(\.bereit).removeDuplicates().sink { [weak self] bereit in
             guard let self, !bereit else { return }
             self.fragen.neueFrage()
             if self.ansicht == .fragen { self.ansicht = .suche }
         }
+    }
+
+    /// Nach dem Löschen: nichts mehr zeigen, was es nicht mehr gibt, auch nicht aus dem Zwischenspeicher.
+    func nachLoeschen() {
+        Daten.shared.dekoder.leeren()
+        Daten.shared.miniaturen.leeren()
+        suche.planen()
+        zeitleiste.laden(behalteZeit: zeitleiste.aktuelleZeit)
+        LesezeichenModell.shared.laden()
     }
 
     func frisch() {
@@ -154,6 +170,8 @@ final class SucheModell: ObservableObject {
     let vorschau = VorschauModell()
 
     var springen: (Double, String?) -> Void = { _, _ in }
+    /// Übergibt den Suchtext an „KI fragen“, ohne ihn zu senden.
+    var kiFragen: (String) -> Void = { _ in }
     private var suchAufgabe: Task<Void, Never>?
     private let daten = Daten.shared
 
