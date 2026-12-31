@@ -97,7 +97,8 @@ public struct Tagesuebersicht: Equatable, Sendable {
     }
 
     private static func einzeilig(_ s: String) -> String {
-        String(s.map { "\r\n\t".contains($0) || $0 == "\r\n" ? " " : $0 }).trimmingCharacters(in: .whitespaces)
+        // Einzeln aufgezählt: In Swift ist "\r\n" EIN Zeichen, "\r\n\t".contains("\n") also falsch
+        String(s.map { ["\r\n", "\r", "\n", "\t"].contains($0) ? " " : $0 }).trimmingCharacters(in: .whitespaces)
     }
 
     /// Fenstertitel kommen von fremden Seiten: Beginnt einer wie eine Formel, führte Excel sie aus. Das ' davor macht ihn zu Text.

@@ -16,7 +16,7 @@ Alles läuft im Benutzerkontext. Kein Teil braucht Admin-Rechte, sudo oder ein R
 
 | Komponente | Läuft als | Zweck |
 | --- | --- | --- |
-| Chronos (UI) | `Chronos.app`, Anmeldeobjekt (SMAppService.mainApp) | Menüleiste, Suche, Zeitleiste, Fragen, Einstellungen. Liest `index.db` nur, braucht keine Freigabe. Einziger Teil mit Netzwerkcode (nur für die KI und Updates) |
+| Chronos (UI) | `Chronos.app`, Anmeldeobjekt (SMAppService.mainApp) | Menüleiste, Suche, Zeitleiste, KI fragen, Einstellungen. Liest `index.db` nur, braucht keine Freigabe. Einziger Teil mit Netzwerkcode (nur für die KI und Updates) |
 | `chronos aufnahme` | LaunchAgent `ch.netwolk.chronos.aufnahme` (SMAppService.agent, Helfer `Contents/Helpers/ChronosAufnahme.app`) oder Vordergrund im Terminal | Screenshots, Dedupe, HEVC, Index, OCR, tägliche Retention, Aufträge |
 | `chronos status` / `messung` | Terminal, liest nur | Zustand und Messwerte |
 | `chronos pause` / `weiter` / `aufraeumen` / `loeschen` | Terminal | Pause, Retention, Zeitbereich löschen (über die laufende Aufnahme) |
@@ -36,7 +36,7 @@ scripts/bauen.sh --installieren        # → ~/Applications/Chronos.app, CLI ~/.
 
 `--installieren` ersetzt eine vorhandene Installation, startet eine laufende Aufnahme neu und öffnet Chronos, beim ersten Mal mit der Einrichtung. Dort „Bei der Anmeldung starten“ einschalten und unter Bildschirm- & Systemaudioaufnahme **„Chronos Aufnahme“** freigeben, danach „Aufnahme neu starten“. Ein LaunchAgent aus `scripts/agent.sh` wird dabei entfernt, die Daten bleiben.
 
-Ohne Installation ausprobieren: `scripts/bauen.sh` baut nach `build/Chronos.app`. Die Ansichten lassen sich mit Testdaten als Bilder rendern: `CHRONOS_DIR=$(mktemp -d) build/Chronos.app/Contents/MacOS/Chronos --vorschau /tmp/chronos-vorschau` (Hell und Dunkel, Deutsch und Englisch; mit `--nur hell` bzw. `--nur dunkel` nur die Hälfte). „Fragen“ läuft dabei gegen einen nachgestellten KI-Dienst, mit `CHRONOS_KI_TEST=http://127.0.0.1:PORT/v1` über HTTP gegen einen eigenen Testserver.
+Ohne Installation ausprobieren: `scripts/bauen.sh` baut nach `build/Chronos.app`. Die Ansichten lassen sich mit Testdaten als Bilder rendern: `CHRONOS_DIR=$(mktemp -d) build/Chronos.app/Contents/MacOS/Chronos --vorschau /tmp/chronos-vorschau` (Hell und Dunkel, Deutsch und Englisch; mit `--nur hell` bzw. `--nur dunkel` nur die Hälfte). „KI fragen“ läuft dabei gegen einen nachgestellten KI-Dienst, mit `CHRONOS_KI_TEST=http://127.0.0.1:PORT/v1` über HTTP gegen einen eigenen Testserver.
 
 Die Bilder der Startseite zeigen erfundene Inhalte und entstehen mit:
 
@@ -77,13 +77,13 @@ Einstellungen › Allgemein › Updates. „Jetzt suchen“ fragt den neuesten R
 
 `chronos hilfe` zeigt alle Befehle, `chronos status` den Zustand und `chronos konfiguration` die Einstellungen.
 
-**Versehentlich Aufgenommenes löschen** (nur im Terminal, bewusst nicht im UI):
+**Versehentlich Aufgenommenes löschen:** Die letzten 15 Minuten und die letzte Stunde gibt es auch im Menü, andere Zeiträume nur hier:
 
 ```bash
 chronos loeschen --letzte 15m --trocken
 ```
 
-Weitere Formen: `--von 14:00 --bis 14:20`, `--tag 21.12.2026` (ganzer Tag). Gelöscht werden ganze 5-Minuten-Segmente, also bis zu 5 Minuten Nachbar-Aufnahme pro Bildschirm. Läuft die Aufnahme, erledigt sie den Auftrag selbst (sie ist der einzige Schreiber von `index.db`).
+Weitere Formen: `--von 14:00 --bis 14:20`, `--tag 21.12.2026` (ganzer Tag). Gelöscht werden ganze 5-Minuten-Segmente, also bis zu 5 Minuten Nachbar-Aufnahme pro Bildschirm. Läuft die Aufnahme, erledigt sie den Auftrag selbst (sie ist der einzige Schreiber von `index.db`). Lesezeichen in den gelöschten Aufnahmen verschwinden mit.
 
 Der Befehl `chronos` ist nach `scripts/bauen.sh --installieren` da. Wer das Release als ZIP installiert hat, legt ihn so an (danach neues Terminal; `~/.local/bin` muss im `PATH` sein):
 
@@ -97,7 +97,7 @@ Für einen kurzen Test geht auch `chronos aufnahme` im Terminal (Ctrl-C beendet 
 
 Chronos braucht **eine** Freigabe: Systemeinstellungen › Datenschutz & Sicherheit › **Bildschirm- & Systemaudioaufnahme**. Damit macht es die Screenshots und liest die Fenstertitel. Ohne sie gibt es keine Aufnahme, und `status` zeigt `keineBerechtigung`.
 
-**Bewusst keine Bedienungshilfen:** Unter macOS 27.3 heisst diese Freigabe „Umgehen von Schutzfunktionen für System und Apps“ und erlaubt die volle Steuerung des Macs. Das ist für Chronos zu weitgehend. App und Fenster kommen aus der Fensterliste. Was dadurch fehlt: die Browser-URL als eigenes Feld (`frame.url` bleibt leer). Die Adresszeile ist im Bild und über die OCR trotzdem durchsuchbar. Hast du Chronos früher dort eingetragen, nimm es mit „−“ wieder heraus.
+**Bewusst keine Bedienungshilfen:** Unter macOS 27.3 heisst diese Freigabe „Umgehen von Schutzfunktionen für System und Apps“ und erlaubt die volle Steuerung des Macs. Das ist für Chronos zu weitgehend. App und Fenster kommen aus der Fensterliste. Hast du Chronos früher dort eingetragen, nimm es mit „−“ wieder heraus.
 
 **Wem die Freigabe gehört:** macOS ordnet sie dem *verantwortlichen Prozess* zu. Im Terminal ist das das Terminal (bzw. iTerm). Über den LaunchAgent ist es ab Phase 2 der Helfer „Chronos Aufnahme“ (`ch.netwolk.chronos.aufnahme`), in der Testwoche war es `Chronos.app`. UI und Aufnahme haben getrennte Bundle-IDs, weil LaunchServices keinen zweiten Prozess mit derselben ID startet (Fehler -600).
 
@@ -112,7 +112,7 @@ Alternativen, falls es später nötig wird: Apple Development (persönliches Tea
 1. **Takt:** Alle 2 s (im Akkubetrieb 4 s) holt `SCScreenshotManager` pro Bildschirm ein Einzelbild in voller Auflösung. Es läuft kein dauerhafter `SCStream`, deshalb erscheint kein dauerhaftes Aufnahme-Symbol in der Menüleiste.
 2. **Ausnahmen:** Fenster ausgeschlossener Apps (1Password, Schlüsselbund, Passwörter, Systemeinstellungen, Chronos, Flashback) und Fenster mit „Private Browsing“, „Incognito“, „InPrivate“ oder „Private Window“ im Titel werden schon beim Screenshot aus dem Bild entfernt. Ist eine solche App im Vordergrund, wird der Bildschirm in diesem Takt ganz ausgelassen.
 3. **Dedupe:** 1024-Bit-dHash (33×32 Graustufen). Gespeichert wird bei einer Abweichung ab `changeThreshold` (0.012 = 1,2 % der Bits) zum zuletzt *gespeicherten* Frame, bei einem Wechsel von App oder Fenster sowie spätestens alle 60 s (Heartbeat).
-4. **Kontext:** App, Bundle-ID und Titel des obersten Fensters auf jedem Bildschirm, in jedem Takt neu aus der Fensterliste. Nicht aus `NSWorkspace`: Dessen Wert blieb im Aufnahme-Prozess hängen. Keine URL (siehe oben).
+4. **Kontext:** App, Bundle-ID und Titel des obersten Fensters auf jedem Bildschirm, in jedem Takt neu aus der Fensterliste. Nicht aus `NSWorkspace`: Dessen Wert blieb im Aufnahme-Prozess hängen.
 5. **Video:** HEVC über AVAssetWriter (Hardware-Encoder), verkleinert auf Full HD (kurze Seite 1080 px, Seitenverhältnis bleibt, z. B. 5120 × 1440 auf 3840 × 1080), Qualität 0.6. Segmente sind 5 Minuten lang und auf die Uhrzeit ausgerichtet: `video/2026-12-20/1110-d1.mov`. Die MOV-Datei ist fragmentiert: Nach einem Absturz bleibt sie bis auf die letzten ~10 s lesbar.
 6. **OCR:** Apple Vision (`accurate`, Deutsch und Englisch) auf dem **Original-Frame vor dem Encoding**, in einer Warteschlange mit QoS `utility`. Im RAM warten höchstens 3 Frames. Ist die Schlange voll, wird der Frame später aus dem Video nachgeholt.
 7. **Text-Dedupe:** Gleicher Text (`text_hash`) und gleicher Fenstertitel wie beim Vorgänger auf demselben Bildschirm ergeben keine neue FTS-Zeile.
@@ -128,13 +128,14 @@ Alle Werte stehen in `einstellungen.json` (wird beim ersten Start angelegt). `ch
 ├── video/2026-12-20/1110-d1.mov
 ├── einstellungen.json
 ├── ki.json                     Einstellungen der KI, ohne API-Schlüssel (nur UI)
+├── lesezeichen.json (+ .lock)  Lesezeichen mit Notiz (UI schreibt, Aufnahme räumt auf)
 ├── zustand.json                 aktueller Zustand der Aufnahme (für status)
 ├── messung.jsonl                eine Zeile pro Minute (für messung)
 └── pause-bis
 ~/Library/Logs/Chronos/aufnahme.log         Ausgabe des LaunchAgents
 ```
 
-Das Schema ist verbindlich und mit Flashback kompatibel, ergänzt um `frame.url` (zurzeit leer, reserviert für eine spätere URL-Quelle mit enger Berechtigung). Die Verknüpfung lautet `frame_text.rowid = frame.id`. Das Format von `frame.boxes` steht in [boxes.md](boxes.md).
+Das Schema ist verbindlich und mit Flashback kompatibel, ergänzt um `frame.url` (immer leer). Die Verknüpfung lautet `frame_text.rowid = frame.id`. Das Format von `frame.boxes` steht in [boxes.md](boxes.md).
 
 Log live ansehen:
 
@@ -142,7 +143,7 @@ Log live ansehen:
 log stream --predicate 'subsystem == "ch.netwolk.chronos"' --level info
 ```
 
-## KI (Fragen)
+## KI fragen
 
 Entscheide und Begründungen: [ki-integration-design.md](ki-integration-design.md). Code: `Sources/ChronosKern/KI/` (Logik, testbar) sowie `KIModell`, `FragenModell`, `FragenAnsicht` und `KIEinstellungen` in `Sources/ChronosApp/`. Die Aufnahme kennt die KI nicht.
 
@@ -164,7 +165,7 @@ Entscheide und Begründungen: [ki-integration-design.md](ki-integration-design.m
 
 ## Datenschutz
 
-- Alles bleibt lokal, solange die KI aus ist (Standard). Eingeschaltet gehen bei jeder Frage Textauszüge an den eingetragenen Dienst, nie Bilder, siehe [KI (Fragen)](#ki-fragen).
+- Alles bleibt lokal, solange die KI aus ist (Standard). Eingeschaltet gehen bei jeder Frage Textauszüge an den eingetragenen Dienst, nie Bilder, siehe [KI fragen](#ki-fragen).
 - Screenshots und OCR-Text liegen **im Klartext** auf der Platte. Deshalb FileVault einschalten (Pflicht). Wer sie lesen kann: dein Benutzer und Prozesse mit Festplattenvollzugriff.
 - Ausgeschlossene Apps und private Fenster landen nie im Bild. Banking-Apps oder weitere Apps über `excludedBundleIDs` ergänzen (Bundle-ID ermitteln mit `osascript -e 'id of app "Name"'`).
 - Retention: Standard 365 Tage und ein Deckel von 180 GB. Die Aufnahme räumt einmal pro Tag selbst auf (erster Takt nach 03:00, oder beim Start, wenn der letzte Lauf über 24 h her ist). Von Hand: `chronos aufraeumen [--trocken]` oder Einstellungen › Speicher › „Aufräumen jetzt“.

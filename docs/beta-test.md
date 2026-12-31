@@ -41,7 +41,7 @@ Alle Dateien liegen unter [Releases](https://github.com/netwolkch/chronos/releas
 - Sperren, Standby, Dock und zweiter Bildschirm: Läuft die Aufnahme danach weiter?
 - Achte auf Akku, Lüfter und Tempo
 
-Die KI-Ansicht „Fragen“ ist aus und für den Test nicht nötig. Schaltest du sie mit eigenem API-Schlüssel ein, gehen Textauszüge an den Dienst, den du einträgst, siehe [KI und Datenschutz](technik.md#ki-fragen).
+Die Ansicht „KI fragen“ ist aus und für den Test nicht nötig. Schaltest du sie mit eigenem API-Schlüssel ein, gehen Textauszüge an den Dienst, den du einträgst, siehe [KI und Datenschutz](technik.md#ki-fragen).
 
 ## Rückmeldung geben
 

@@ -1,6 +1,6 @@
-# KI („Fragen“): Design
+# KI fragen: Design
 
-In der Ansicht „Fragen“ stellt man ganze Fragen zu den eigenen Aufnahmen. Die KI sucht dafür über lokale, nur lesende Werkzeuge und bekommt **nur Textauszüge, nie Bilder**. Der Dienst ist frei wählbar. Ab Werk ist die Funktion aus, und solange sie aus ist, baut Chronos keine Verbindung zu einer KI auf.
+In der Ansicht „KI fragen“ stellt man ganze Fragen zu den eigenen Aufnahmen. Die KI sucht dafür über lokale, nur lesende Werkzeuge und bekommt **nur Textauszüge, nie Bilder**. Der Dienst ist frei wählbar. Ab Werk ist die Funktion aus, und solange sie aus ist, baut Chronos keine Verbindung zu einer KI auf.
 
 Dieses Dokument hält die Entscheide und ihre Gründe fest. Wo der Schutz im Code sitzt, steht in [technik.md](technik.md#ki-fragen). Die Nummern (Q10, E3 …) dienen als Verweis aus dem Code.
 
@@ -35,8 +35,8 @@ Die Liste deckt ganze Apps ab, das Schwärzen fängt, was überall auftauchen ka
 
 ## Weitere Entscheide
 
-- **Fragearten (Q1):** Wiederfinden und Zeiträume zusammenfassen. Fragen zum offenen Frame gehören nicht dazu.
-- **Platz (Q3):** Eigene Ansicht (⌘3), sichtbar nur mit eingerichtetem Dienst. So ist klar getrennt, was lokal bleibt und was hinausgeht.
+- **Fragearten (Q1):** Wiederfinden und Zeiträume zusammenfassen.
+- **Platz (Q3):** Eigene Ansicht (⌘3), sichtbar nur mit eingerichtetem Dienst. So ist klar getrennt, was lokal bleibt und was hinausgeht. Name, Symbol und Abstand im Umschalter: siehe [gui-design.md](gui-design.md), Q19.
 - **Gespräch (Q5):** Nachfragen sind möglich, frühere Textauszüge gehen dabei erneut mit. „Neue Frage“ (⌘N) beginnt von vorn.
 - **KI-Dienst (Q6):** Genau ein Dienst, mit Vorlagen für Langdock, Anthropic, OpenAI und eine eigene Adresse. Chronos hängt die Pfade selbst an und fragt die Liste der Modelle ab.
 - **Verlauf (Q9):** Gespräche liegen nur im Arbeitsspeicher. Ein gespeicherter Verlauf wäre eine zweite Sammlung im Klartext, in der Gelöschtes weiterleben könnte.
@@ -54,6 +54,7 @@ Die Liste deckt ganze Apps ab, das Schwärzen fängt, was überall auftauchen ka
 - **Bestätigung gehört zur Adresse:** Für jede andere Adresse geht ohne neue Bestätigung nichts hinaus.
 - **Schlüssel pro Server:** Der Eintrag im Schlüsselbund trägt Schema, Host und Port. Er steht nie in einer Datei oder im Log.
 - **Ausnahmen gelten mit:** Was unter „Ausnahmen“ steht, ist für die KI auch in älteren Aufnahmen gesperrt.
+- **Lesezeichen bleiben hier:** Notizen gehen nie an die KI, kein Werkzeug liest sie.
 - **Neuer Anfang:** Ändern sich Zeitraum, Dienst oder „Nicht für KI“, kennt die KI die Fragen davor nicht mehr. Ein Hinweis sagt es.
 - **Lange Gespräche:** Ab 200'000 Zeichen fallen die ältesten Auszüge weg.
 
@@ -74,7 +75,6 @@ Die Liste deckt ganze Apps ab, das Schwärzen fängt, was überall auftauchen ka
 ## Mögliche Ausbauten
 
 - **Einzelne Bilder auf Klick mitschicken:** mit Vorschau genau dessen, was hinausgeht, und wählbarem Ausschnitt. Die KI darf nie selbst ein Bild anfordern.
-- **Fragen zum offenen Frame.**
 - **Mehrere gespeicherte Dienste.**
 - **`http` im Heimnetz:** nur nötig für ein Modell auf einem anderen Gerät.
 - **Gespeicherter Verlauf:** bräuchte Anschluss an Aufbewahrung und Löschen.

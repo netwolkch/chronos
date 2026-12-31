@@ -8,7 +8,7 @@ Bei jedem Bau des Setups laufen auf GitHub Actions der Selbsttest, die Installat
 
 - **Browser:** Alle werden ab Werk ganz aufgenommen, auch private Fenster in Chrome, Edge und Firefox, und sind auch für die KI erlaubt. Folge: Dort angezeigte Kennwörter und Schlüssel können in Bild und Text landen, und Auszüge daraus an die KI gehen. Erkannte Geheimnisse schwärzt Chronos im Text vorher, einfache Kennwörter ohne Bezeichnung erkennt es nicht. Wer das nicht will, trägt „InPrivate“ oder `chrome.exe` in die Ausnahmen oder unter „Nicht für KI“ ein.
 - **Ausgenommene Fenster im Hintergrund:** Schwarz wird nur der sichtbare Teil. Ein Fenster davor zählt nur, wenn es sicher dicht ist. Bei Store-Apps, Windows Terminal, durchscheinenden und besonders geformten Fenstern bleibt die ganze Fläche schwarz.
-- **Tastenkürzel:** Ctrl+Alt+Win+F (Suche), Z (Zeitleiste) und S (Fragen), änderbar. Dieselben Buchstaben wie auf dem Mac.
+- **Tastenkürzel:** Ctrl+Alt+Win+F (Suche), Z (Zeitleiste) und S (KI fragen), änderbar. Dieselben Buchstaben wie auf dem Mac.
 - **Einwilligung:** Aufnahme und Autostart beginnen immer erst nach „Einverstanden“, auch bei zentraler Installation.
 - **Texterkennung:** Deutsch vor Englisch, eine Sprache auf einmal.
 - **Paket:** mit eingebauter .NET-Laufzeit, rund 80 MB.
@@ -67,7 +67,9 @@ Beide Ausgaben enthalten keine Fenstertitel und keine Bildinhalte. Erwartet: kei
 - [ ] Suche mit Umlauten, Zeitleiste blättern, Text aus dem Bild kopieren
 - [ ] Einrichtung bis zum Schluss, dann alle sechs Bereiche der Einstellungen einmal öffnen
 - [ ] Hell und dunkel, Deutsch und Englisch, 125 und 150 Prozent Skalierung
-- [ ] Fragen mit einem eingerichteten KI-Dienst
+- [ ] „KI fragen“ mit einem eingerichteten KI-Dienst
+- [ ] Letzte 15 Minuten im Menü des Symbols löschen: Die Rückfrage nennt den Beginn, danach fehlt der Abschnitt in Zeitleiste und Suche
+- [ ] Lesezeichen setzen (Ctrl+D), finden, entfernen. Tagesübersicht kopieren und als CSV in Excel öffnen
 - [ ] Ab- und wieder anmelden: Chronos startet von selbst
 
 ### 4. Messung im Alltag (drei Tage)
