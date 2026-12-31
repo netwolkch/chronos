@@ -67,6 +67,8 @@ public final class KIWerkzeuge: @unchecked Sendable {
     private var _gefunden: [Int64: KIBeleg] = [:]
     private var von = 0.0, bis = Double.greatestFiniteMagnitude
     private var sperre = KISperre()
+    /// Für `tagesabschnitte`: der Tag, um den es geht. nil in «KI fragen».
+    private var tag: (abschnitte: [Tagesabschnitt], projekte: [String], zugeordnet: [Int64: String])?
 
     public init(ablage: Ablage, kalender: Calendar = .current) throws {
         db = try Schema.lesend(ablage.datenbank.path)
@@ -77,6 +79,12 @@ public final class KIWerkzeuge: @unchecked Sendable {
     public func eingrenzen(von: Double, bis: Double, sperre: KISperre) {
         lock.lock(); defer { lock.unlock() }
         self.von = von; self.bis = bis; self.sperre = sperre
+    }
+
+    /// Der Tag für die Zuordnung zu Projekten (KIProjekte). Gesperrtes filtert erst das Werkzeug.
+    func tagSetzen(_ abschnitte: [Tagesabschnitt], projekte: [String], zugeordnet: [Int64: String]) {
+        lock.lock(); defer { lock.unlock() }
+        tag = (abschnitte, projekte, zugeordnet)
     }
 
     public var gefunden: [Int64: KIBeleg] {
@@ -107,6 +115,15 @@ public final class KIWerkzeuge: @unchecked Sendable {
               """),
     ]
 
+    static let hoechstensTagesabschnitte = 250
+
+    /// Für die Zuordnung zu Projekten: nur der eine Tag und der Text daraus.
+    static let fuerProjekte: [KIWerkzeugBeschreibung] = [
+        .init(name: "tagesabschnitte",
+              text: "Liefert die Abschnitte des Tages (Nummer, Zeit, Dauer, App, Fenstertitel) und die bekannten Projekte.",
+              schema: #"{"type":"object","properties":{}}"#),
+    ] + beschreibungen.filter { $0.name == "text_lesen" }
+
     /// Führt einen Aufruf aus. Fehler gehen als Text an die KI, damit sie es anders versuchen kann.
     public func ausfuehren(_ name: String, eingabe: String) -> Ergebnis {
         lock.lock(); defer { lock.unlock() }
@@ -118,6 +135,7 @@ public final class KIWerkzeuge: @unchecked Sendable {
             switch name {
             case "suchen": return try suchen(e)
             case "tagesuebersicht": return try uebersicht(e)
+            case "tagesabschnitte" where tag != nil: return tagesabschnitte()
             case "text_lesen": return try lesen(e)
             default: return Ergebnis(taetigkeit: name, text: "Fehler: Dieses Werkzeug gibt es nicht.")
             }
@@ -304,6 +322,26 @@ public final class KIWerkzeuge: @unchecked Sendable {
             merken(KIBeleg(id: id, zeit: id == s.bester.id ? s.bester.zeit : try db.wert("SELECT captured_at FROM frame WHERE id = ?", [id]) as? Double ?? s.von,
                                     appName: s.bester.appName, bundleID: s.bester.bundleID, titel: s.bester.titel, displayID: s.bester.displayID))
             zeilen.append("[F\(id)] \(spanne(s.von, s.bis)) (\(dauer(s.bis - s.von))) | \(name(s.bester))")
+        }
+        return Ergebnis(taetigkeit: was, text: zeilen.joined(separator: "\n"))
+    }
+
+    // MARK: tagesabschnitte
+
+    private func tagesabschnitte() -> Ergebnis {
+        let was = L("Abschnitte des Tages", "Sections of the day")
+        guard let tag else { return Ergebnis(taetigkeit: was, text: "Kein Tag gewählt.") }
+        let alle = tag.abschnitte.filter { $0.zeit >= von && $0.zeit <= bis && !sperre.gilt(bundleID: $0.bundleID, titel: $0.titel) }
+        guard !alle.isEmpty else { return Ergebnis(taetigkeit: was, text: "An diesem Tag gibt es keine Abschnitte.") }
+        let gezeigt = alle.sorted { $0.sekunden > $1.sekunden }.prefix(Self.hoechstensTagesabschnitte).sorted { $0.von < $1.von }
+        var zeilen: [String] = []
+        if !tag.projekte.isEmpty { zeilen.append("Bekannte Projekte: " + tag.projekte.joined(separator: "; ")) }
+        zeilen.append("Abschnitte" + (alle.count > gezeigt.count ? " (die \(gezeigt.count) längsten von \(alle.count))" : "") + ":")
+        for a in gezeigt {
+            let b = KIBeleg(id: a.id, zeit: a.zeit, appName: a.appName, bundleID: a.bundleID, titel: a.titel, displayID: a.displayID)
+            merken(b)
+            let dauer = a.sekunden < 60 ? "unter 1 min" : "\(Int((a.sekunden / 60).rounded())) min"
+            zeilen.append("[F\(a.id)] \(format("HH:mm", a.von))–\(format("HH:mm", a.bis)) (\(dauer)) | \(name(b))" + (tag.zugeordnet[a.id].map { " | Projekt: \($0)" } ?? ""))
         }
         return Ergebnis(taetigkeit: was, text: zeilen.joined(separator: "\n"))
     }

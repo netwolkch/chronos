@@ -1,4 +1,4 @@
-// UebersichtAnsicht.swift – Tagesübersicht: Zeit pro App und Fenster, zum Kopieren oder als CSV
+// UebersichtAnsicht.swift – Tagesübersicht: Zeit pro App und Fenster, zum Kopieren oder als CSV. Umschaltbar auf Projekte (ProjekteAnsicht)
 // Kontext: Benutzerkontext, UI. Rechnet im Kern (Tagesuebersicht) mit den Frames der Zeitleiste, ohne KI und ohne Verbindung.
 // Gilt für den gewählten Bildschirm, wie die Zeitleiste.
 
@@ -11,6 +11,8 @@ struct UebersichtAnsicht: View {
     @ObservedObject var m: ZeitleisteModell
     @StateObject private var offen = Lokal<Set<String>>([])
     @StateObject private var kopiert = Lokal<Bool>(false)
+    @ObservedObject private var projekte = ProjektModell.shared
+    @ObservedObject private var ki = KIModell.shared
 
     var body: some View {
         let u = Tagesuebersicht(frames: m.frames)
@@ -24,28 +26,43 @@ struct UebersichtAnsicht: View {
                 Text(Tagesuebersicht.dauer(u.sekunden)).font(.title3.weight(.semibold)).monospacedDigit()
             }
             .padding(14)
-            Divider()
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 2) {
-                    ForEach(u.apps) { a in app(a, u.apps.first?.sekunden ?? 1) }
+            // Projekte gibt es mit eingerichteter KI, oder wenn schon etwas gemerkt ist
+            let mitProjekten = ki.k.bereit || !projekte.regeln.isEmpty
+            if mitProjekten {
+                Picker(L("Gliederung", "Group by"), selection: $projekte.nachProjekt) {
+                    Text(L("Nach App", "By App")).tag(false)
+                    Text(L("Nach Projekt", "By Project")).tag(true)
                 }
-                .padding(.vertical, 8)
+                .pickerStyle(.segmented).labelsHidden()
+                .padding(.horizontal, 14).padding(.bottom, 12)
             }
             Divider()
-            HStack {
-                Button(kopiert.v ? L("Kopiert", "Copied") : L("Kopieren", "Copy")) {
-                    BildAktionen.text(u.text(titel: Format.tag(m.tag)))
-                    kopiert.v = true
-                }
-                Button(L("Als CSV sichern …", "Save as CSV …")) { sichern(u) }
-                Spacer()
-            }
-            .padding(.horizontal, 14).padding(.top, 11)
-            Text(L("Gezählt wird das vorderste Fenster, solange aufgenommen wurde.", "Counts the frontmost window while recording was on."))
-                .font(.caption).foregroundStyle(.secondary)
-                .padding(.horizontal, 14).padding(.top, 7).padding(.bottom, 11)
+            if mitProjekten, projekte.nachProjekt { ProjekteAnsicht(m: m) } else { nachApp(u) }
         }
         .frame(width: 400, height: 480)
+        .onAppear { projekte.laden() }
+    }
+
+    @ViewBuilder func nachApp(_ u: Tagesuebersicht) -> some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 2) {
+                ForEach(u.apps) { a in app(a, u.apps.first?.sekunden ?? 1) }
+            }
+            .padding(.vertical, 8)
+        }
+        Divider()
+        HStack {
+            Button(kopiert.v ? L("Kopiert", "Copied") : L("Kopieren", "Copy")) {
+                BildAktionen.text(u.text(titel: Format.tag(m.tag)))
+                kopiert.v = true
+            }
+            Button(L("Als CSV sichern …", "Save as CSV …")) { sichern(u) }
+            Spacer()
+        }
+        .padding(.horizontal, 14).padding(.top, 11)
+        Text(L("Gezählt wird das vorderste Fenster, solange aufgenommen wurde.", "Counts the frontmost window while recording was on."))
+            .font(.caption).foregroundStyle(.secondary)
+            .padding(.horizontal, 14).padding(.top, 7).padding(.bottom, 11)
     }
 
     @ViewBuilder func app(_ a: Tagesuebersicht.App, _ laengste: Double) -> some View {

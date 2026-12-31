@@ -59,6 +59,7 @@ public enum KIFehler: Error, Equatable {
     case unverstaendlich
     case abgelehnt
     case leer
+    case zuordnung                  // Projekte: Antwort ohne lesbare Zuordnung
     case einstellungen              // einstellungen.json nicht lesbar: ohne die Ausnahmen geht nichts hinaus
 
     public var text: String {
@@ -73,6 +74,7 @@ public enum KIFehler: Error, Equatable {
         case .unverstaendlich: return L("Die Antwort des Dienstes ist unvollständig oder nicht lesbar. Passt die Schnittstelle in Einstellungen › KI?", "The service's answer is incomplete or not readable. Is the interface in Settings › AI correct?")
         case .abgelehnt: return L("Der Dienst hat die Antwort verweigert.", "The service declined to answer.")
         case .leer: return L("Der Dienst hat keine Antwort geliefert. Versuche es noch einmal.", "The service returned no answer. Try again.")
+        case .zuordnung: return L("Die KI hat keine lesbare Zuordnung geliefert. Versuche es noch einmal oder wähle ein anderes Modell.", "The AI returned no readable assignment. Try again or choose another model.")
         case .einstellungen: return L("Deine Einstellungen (einstellungen.json) sind nicht lesbar. Ohne die Ausnahmen darin geht nichts an die KI.", "Your settings (einstellungen.json) cannot be read. Without the exclusions in them, nothing goes to the AI.")
         }
     }

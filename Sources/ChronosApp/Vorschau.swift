@@ -1,6 +1,7 @@
 // Vorschau.swift – rendert die Ansichten mit Testdaten als PNG (Entwicklung, ohne echte Aufnahmen)
 // Kontext: Benutzerkontext. Aufruf: CHRONOS_DIR=<leerer Ordner> Chronos --vorschau <Zielordner>
 // Nur prüfen, ob der Umschalter in allen Ansichten am selben Ort steht: --umschalter
+// Nur die Tagesübersicht nach Projekt: --projekte
 // Nur ein Erscheinungsbild: --nur hell | --nur dunkel (zwei Läufe mit je eigenem CHRONOS_DIR gehen parallel).
 // Die Ansicht „KI fragen“ läuft gegen einen nachgestellten KI-Dienst (VorschauDienst). Mit
 // CHRONOS_KI_TEST=http://127.0.0.1:PORT/v1 spricht sie stattdessen über HTTP mit einem eigenen Testserver.
@@ -54,6 +55,11 @@ enum Vorschau {
                 umschalterMessen(haupt, fenster)
                 fenster.close()
                 return
+            }
+            if argumente.contains("--projekte") {
+                projekte(haupt, endung, ziel)
+                fenster.close()
+                continue
             }
             bild(fenster, "suche-leer")
             haupt.suche.zeitraum = .alles
@@ -116,6 +122,42 @@ enum Vorschau {
         }
         try? Symbol.appSymbol(pixel: 256).representation(using: .png, properties: [:])?.write(to: ziel.appendingPathComponent("appsymbol.png"))
         print("Vorschau geschrieben: \(ziel.path)")
+    }
+
+    /// Tagesübersicht nach Projekt: vor dem Klick, Vorschlag, Zuweisen, Gemerktes, Gesendetes, Fehler.
+    static func projekte(_ haupt: HauptModell, _ endung: String, _ ziel: URL) {
+        let z = haupt.zeitleiste, p = ProjektModell.shared, dienst = VorschauDienst()
+        z.springen(zu: Testdaten.zeit("08:22"))
+        kiEinrichten(dienst)
+        warten(1.5)
+        p.nachProjekt = true
+        func bild(_ a: some View, _ name: String) {
+            let f = NSWindow(contentViewController: NSHostingController(rootView: AnyView(a.frame(width: 400, height: 480).tint(Farben.beere))))
+            f.isReleasedWhenClosed = false
+            aufnehmen(f, nach: ziel.appendingPathComponent("projekte-\(name)-\(endung).png"), warten: 0.8)
+            f.close()
+        }
+        func laufen() {
+            p.zusammenfassen(z)
+            let ende = Date().addingTimeInterval(10)
+            while p.laeufe.values.contains(where: { $0.zustand == .laeuft }), Date() < ende { warten(0.05) }
+        }
+        bild(UebersichtAnsicht(m: z), "vorher")
+        laufen()
+        bild(UebersichtAnsicht(m: z), "vorschlag")
+        let tag = Projekttag(abschnitte: Tagesabschnitt.bilden(z.frames), tag: "2026-12-17", regeln: [])
+        if let f = tag.offen.first(where: { $0.laengster.appName == "Microsoft Edge" }) {
+            bild(ProjekteAnsicht(m: z, seite: .zuweisen(f)), "zuweisen")
+            p.setzen(Projektregel(projekt: "Contoso", fuer: f.laengster, titel: "contoso"))
+        }
+        bild(UebersichtAnsicht(m: z), "zugewiesen")
+        bild(ProjekteAnsicht(m: z, seite: .gemerkt), "gemerkt")
+        bild(ProjekteAnsicht(m: z, seite: .gesendet), "gesendet")
+        dienst.fehler = .limit
+        laufen()
+        bild(UebersichtAnsicht(m: z), "fehler")
+        p.verwerfen()
+        p.regeln.forEach(p.entfernen)
     }
 
     static func kiEinrichten(_ dienst: VorschauDienst) {
@@ -301,6 +343,13 @@ final class VorschauDienst: KIDienst, @unchecked Sendable {
         if let fehler { throw fehler }
         func auszuege(_ n: [KINachricht]) -> [String] { n.flatMap(\.teile).compactMap { if case let .ergebnis(_, t) = $0 { return t } else { return nil } } }
         let neue = auszuege([a.nachrichten.last!])
+        if a.werkzeuge.contains(where: { $0.name == "tagesabschnitte" }) {
+            guard let liste = neue.first else { return KIAntwort(teile: [.aufruf(id: "1", name: "tagesabschnitte", eingabe: "{}")], ende: .werkzeuge) }
+            func nummern(_ s: String) -> String {
+                liste.split(separator: "\n").filter { $0.contains(s) }.compactMap { $0.split(separator: "]").first?.dropFirst(2) }.joined(separator: ",")
+            }
+            return KIAntwort(teile: [.text(#"{"projekte":[{"name":"Fabrik AG","taetigkeit":"Speicherplatz auf dem Server geprüft","abschnitte":["# + nummern("SRV-FAB") + #"]},{"name":"Müller","taetigkeit":"Ticket zum Drucker im 2. OG bearbeitet","abschnitte":["# + nummern("Drucker") + "]}]}")], ende: .fertig)
+        }
         if neue.isEmpty || (grenze && a.werkzeugeErlaubt) {
             return KIAntwort(teile: [
                 .aufruf(id: UUID().uuidString, name: "suchen", eingabe: #"{"begriffe":["Drucker","Druck","SRV-FAB-01"]}"#),

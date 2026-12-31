@@ -129,6 +129,7 @@ Alle Werte stehen in `einstellungen.json` (wird beim ersten Start angelegt). `ch
 ├── einstellungen.json
 ├── ki.json                     Einstellungen der KI, ohne API-Schlüssel (nur UI)
 ├── lesezeichen.json (+ .lock)  Lesezeichen mit Notiz (UI schreibt, Aufnahme räumt auf)
+├── projekte.json       Zuordnungen von Fenstern zu Projekten (nur UI, Prototyp auf dem Mac)
 ├── zustand.json                 aktueller Zustand der Aufnahme (für status)
 ├── messung.jsonl                eine Zeile pro Minute (für messung)
 └── pause-bis

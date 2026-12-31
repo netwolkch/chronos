@@ -33,6 +33,8 @@ public struct Ablage: Sendable {
     /// Lesezeichen der Zeitleiste und ihre Schreibsperre (Lesezeichen.swift).
     public var lesezeichen: URL { ordner.appendingPathComponent("lesezeichen.json") }
     public var lesezeichenSperre: URL { ordner.appendingPathComponent("lesezeichen.lock") }
+    /// Zuordnungen von Fenstern zu Projekten (Projekte.swift), nur von der UI geschrieben.
+    public var projekte: URL { ordner.appendingPathComponent("projekte.json") }
     /// Aufträge an die Aufnahme (Löschen, Aufräumen) und ihre Ergebnisse.
     public var auftraege: URL { ordner.appendingPathComponent("auftraege", isDirectory: true) }
     /// Zeitpunkt der letzten automatischen Retention (Unix-Zeit als Text).

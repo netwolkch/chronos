@@ -93,13 +93,18 @@ public final class KIGespraech: @unchecked Sendable {
     private let tuer: KITuer
     public let werkzeuge: KIWerkzeuge
     private let grenze: Grenze
+    private let anleitung: String
+    private let beschreibungen: [KIWerkzeugBeschreibung]
     private(set) var nachrichten: [KINachricht] = []
     private var gesendetZaehler = 0
 
-    public init(tuer: KITuer, werkzeuge: KIWerkzeuge, grenze: Grenze = Grenze()) {
+    public init(tuer: KITuer, werkzeuge: KIWerkzeuge, grenze: Grenze = Grenze(),
+                system: String? = nil, beschreibungen: [KIWerkzeugBeschreibung] = KIWerkzeuge.beschreibungen) {
         self.tuer = tuer
         self.werkzeuge = werkzeuge
         self.grenze = grenze
+        anleitung = system ?? Self.system
+        self.beschreibungen = beschreibungen
     }
 
     /// Stellt eine Frage. Bricht sie ab oder schlägt sie fehl, bleibt das Gespräch, wie es vorher war.
@@ -119,7 +124,7 @@ public final class KIGespraech: @unchecked Sendable {
         while true {
             try Task.checkCancellation()
             let erlaubt = aufrufe < grenze.aufrufe && zeichen < grenze.zeichen
-            let a = try await tuer.senden(KIAnfrage(system: Self.system, nachrichten: nachrichten, werkzeuge: KIWerkzeuge.beschreibungen,
+            let a = try await tuer.senden(KIAnfrage(system: anleitung, nachrichten: nachrichten, werkzeuge: beschreibungen,
                                                     werkzeugeErlaubt: erlaubt)) { melden(.text($0)) }
             try Task.checkCancellation()
             if a.ende == .abgelehnt { throw KIFehler.abgelehnt }

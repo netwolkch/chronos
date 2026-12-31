@@ -96,7 +96,7 @@ public struct Tagesuebersicht: Equatable, Sendable {
         return zeilen.joined(separator: "\r\n") + "\r\n"
     }
 
-    private static func einzeilig(_ s: String) -> String {
+    static func einzeilig(_ s: String) -> String {
         // Einzeln aufgezählt: In Swift ist "\r\n" EIN Zeichen, "\r\n\t".contains("\n") also falsch
         String(s.map { ["\r\n", "\r", "\n", "\t"].contains($0) ? " " : $0 }).trimmingCharacters(in: .whitespaces)
     }

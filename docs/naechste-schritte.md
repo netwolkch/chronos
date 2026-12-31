@@ -2,6 +2,14 @@
 
 Ideen und offene Punkte, ohne feste Reihenfolge oder Termin.
 
+## Tagesübersicht nach Projekt (Prototyp, nur Mac)
+
+In der Zeitleiste unter Tagesübersicht › «Nach Projekt». Die KI ordnet die Abschnitte des Tages Projekten zu, die Zeiten rechnet Chronos. Zuordnungen von Hand gehen vor und werden in `projekte.json` gemerkt.
+
+- **Offen:** Trifft die Zuordnung mit echten Tagen und echtem Dienst? Danach entscheiden, ob es bleibt und auf Windows kommt.
+- **Grenzen:** Es zählt, was sichtbar war, auch ohne Eingaben, und nur ein Bildschirm. Telefonate fehlen. Es ist eine Gedächtnisstütze, keine Zeiterfassung.
+- **Vorschläge der KI** bleiben im Arbeitsspeicher wie Gespräche. Gemerktes bleibt, auch wenn die Aufnahmen gelöscht sind, bis man es selbst löscht.
+
 ## KI fragen
 
 - **Anthropic und OpenAI direkt** mit echtem Schlüssel ausprobieren. Getestet ist bisher Langdock (OpenAI-kompatibel).

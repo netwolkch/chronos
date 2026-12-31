@@ -54,6 +54,7 @@ final class HauptModell: ObservableObject {
         beobachtung = KIModell.shared.$k.map(\.bereit).removeDuplicates().sink { [weak self] bereit in
             guard let self, !bereit else { return }
             self.fragen.neueFrage()
+            ProjektModell.shared.verwerfen()
             if self.ansicht == .fragen { self.ansicht = .suche }
         }
     }
@@ -65,11 +66,13 @@ final class HauptModell: ObservableObject {
         suche.planen()
         zeitleiste.laden(behalteZeit: zeitleiste.aktuelleZeit)
         LesezeichenModell.shared.laden()
+        ProjektModell.shared.verwerfen()
     }
 
     func frisch() {
         suche.zuruecksetzen()
         fragen.neueFrage()
+        ProjektModell.shared.verwerfen()
         zeitleiste.zuJetzt()
         fokusZaehler += 1
     }
