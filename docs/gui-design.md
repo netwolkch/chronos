@@ -43,6 +43,7 @@ Die App registriert beide Prozesse selbst: die Aufnahme als `SMAppService.agent`
 
 - **Einstieg (Q3):** Suche und Zeitleiste sind gleichwertige Ansichten in einem Fenster (⌘1, ⌘2). Jedes Kürzel öffnet direkt seine Ansicht. Ein Treffer springt an seine Stelle in der Zeitleiste.
 - **Suche und KI getrennt (Q19):** Suche und Zeitleiste stehen zusammen im Umschalter, „KI fragen“ abgesetzt daneben, mit Funkeln-Symbol und nur bei eingerichteter KI. So sieht man, was auf dem Gerät bleibt.
+  - Der Umschalter steht in jeder Ansicht am selben Ort: auf dem Mac ganz links neben den Fensterknöpfen, auf Windows in einer eigenen Zeile. In der Mitte schöben ihn die Knöpfe der Zeitleiste weg, darum steht dort der Tag. `--vorschau <Ordner> --umschalter` misst es nach.
   - Im leeren Zustand sagt je ein Satz den Unterschied: genaue Wörter auf dem Gerät, ganze Sätze über einen Dienst.
   - „KI dazu fragen“ bei „Keine Treffer“ übernimmt nur den Text. Gesendet wird nie von selbst.
   - Keine zweite Akzentfarbe: Beere heisst weiterhin nur „hier bist du“.

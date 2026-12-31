@@ -266,7 +266,7 @@ func bildFehlerText(_ f: FrameInfo) -> String {
 @MainActor
 final class ZeitleisteModell: ObservableObject {
     @Published var tag = Calendar.current.startOfDay(for: Date())
-    @Published private(set) var bildschirme: [Bildschirm] = []
+    @Published var bildschirme: [Bildschirm] = [] // von aussen setzt sie nur die Vorschau
     @Published var bildschirm: Bildschirm? { didSet { if bildschirm != oldValue && !ladeSperre { laden(behalteZeit: aktuelleZeit) } } }
     @Published private(set) var frames: [FrameInfo] = []
     @Published private(set) var abschnitte: [Abschnitt] = []

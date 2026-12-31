@@ -131,7 +131,8 @@ struct HauptAnsicht: View {
         }
         .tint(Farben.beere)
         .toolbar {
-            ToolbarItem(placement: .principal) {
+            // Ganz links, nicht in der Mitte: Dort schöben ihn die Knöpfe der Zeitleiste zur Seite. Er bleibt so in jeder Ansicht am selben Ort
+            ToolbarItem(placement: .navigation) {
                 Picker(L("Ansicht", "View"), selection: $m.ansicht) {
                     ForEach([Ansicht.suche, .zeitleiste]) { a in Label(a.titel, systemImage: a.symbol).tag(a) }
                 }
@@ -141,8 +142,8 @@ struct HauptAnsicht: View {
             }
             // Abgesetzt: Links bleibt alles auf dem Gerät, hier gehen Textauszüge an einen Dienst
             if ki.k.bereit {
-                ToolbarSpacer(.fixed, placement: .principal)
-                ToolbarItem(placement: .principal) {
+                ToolbarSpacer(.fixed, placement: .navigation)
+                ToolbarItem(placement: .navigation) {
                     Toggle(isOn: Binding(get: { m.ansicht == .fragen }, set: { _ in m.ansicht = .fragen; m.fokusZaehler += 1 })) {
                         Label(Ansicht.fragen.titel, systemImage: Ansicht.fragen.symbol)
                     }

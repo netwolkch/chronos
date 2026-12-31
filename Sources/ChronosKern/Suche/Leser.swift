@@ -54,6 +54,7 @@ public struct Bildschirm: Identifiable, Hashable, Sendable {
     public let displayID: String?
     public let name: String?
     public let kuerzel: String      // d1, d2 …
+    public init(displayID: String?, name: String?, kuerzel: String) { (self.displayID, self.name, self.kuerzel) = (displayID, name, kuerzel) }
     public var anzeige: String { name.map { "\(kuerzel) · \($0)" } ?? kuerzel }
 }
 

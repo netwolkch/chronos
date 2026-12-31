@@ -1,5 +1,6 @@
 // Vorschau.swift – rendert die Ansichten mit Testdaten als PNG (Entwicklung, ohne echte Aufnahmen)
 // Kontext: Benutzerkontext. Aufruf: CHRONOS_DIR=<leerer Ordner> Chronos --vorschau <Zielordner>
+// Nur prüfen, ob der Umschalter in allen Ansichten am selben Ort steht: --umschalter
 // Nur ein Erscheinungsbild: --nur hell | --nur dunkel (zwei Läufe mit je eigenem CHRONOS_DIR gehen parallel).
 // Die Ansicht „KI fragen“ läuft gegen einen nachgestellten KI-Dienst (VorschauDienst). Mit
 // CHRONOS_KI_TEST=http://127.0.0.1:PORT/v1 spricht sie stattdessen über HTTP mit einem eigenen Testserver.
@@ -47,6 +48,13 @@ enum Vorschau {
             let haupt = HauptModell()
             let fenster = HauptFenster.fenster(haupt)
             fenster.setContentSize(NSSize(width: 1180, height: 760))
+            if argumente.contains("--umschalter") { // nur messen, keine Bilder
+                haupt.zeitleiste.springen(zu: Testdaten.zeit("08:22"))
+                kiEinrichten(VorschauDienst())
+                umschalterMessen(haupt, fenster)
+                fenster.close()
+                return
+            }
             bild(fenster, "suche-leer")
             haupt.suche.zeitraum = .alles
             haupt.suche.text = "SRV-FAB*"
@@ -110,9 +118,7 @@ enum Vorschau {
         print("Vorschau geschrieben: \(ziel.path)")
     }
 
-    /// Fragen gegen den nachgestellten Dienst: leer, unterwegs, Antwort, gesendeter Text, Fehler.
-    static func fragen(_ haupt: HauptModell, _ fenster: NSWindow, _ bild: (String) -> Void) {
-        let dienst = VorschauDienst()
+    static func kiEinrichten(_ dienst: VorschauDienst) {
         var k = KIKonfiguration()
         if let u = ProcessInfo.processInfo.environment["CHRONOS_KI_TEST"] {
             k.vorlage = .eigene
@@ -122,11 +128,21 @@ enum Vorschau {
         KIModell.shared.k = k
         KIModell.shared.einschalten()
         KIModell.shared.testen()
+    }
+
+    /// Fragen gegen den nachgestellten Dienst: leer, unterwegs, Antwort, gesendeter Text, Fehler.
+    static func fragen(_ haupt: HauptModell, _ fenster: NSWindow, _ bild: (String) -> Void) {
+        let dienst = VorschauDienst()
+        kiEinrichten(dienst)
         fenster.setContentSize(NSSize(width: 1180, height: 760))
         bild("suche-ohne-treffer")
         haupt.ansicht = .zeitleiste
         fenster.setContentSize(NSSize(width: 900, height: 560))
         bild("zeitleiste-klein-ki")
+        umschalterMessen(haupt, fenster)
+        haupt.ansicht = .zeitleiste
+        fenster.setContentSize(NSSize(width: 1700, height: 760))
+        bild("zeitleiste-breit-ki")
         fenster.setContentSize(NSSize(width: 1180, height: 760))
         haupt.ansicht = .fragen
         bild("fragen-leer")
@@ -165,6 +181,28 @@ enum Vorschau {
         dienst.fehler = nil
         haupt.fragen.neueFrage()
         haupt.ansicht = .suche
+    }
+
+    /// Der Umschalter muss in jeder Ansicht am selben Ort stehen. Misst alle seine Teile, mit einem und zwei Bildschirmen.
+    static func umschalterMessen(_ haupt: HauptModell, _ fenster: NSWindow) {
+        /// Lage der ersten zwei Einträge mit Inhalt: Auswahl Suche/Zeitleiste und „KI fragen“.
+        func lage() -> [NSRect] {
+            (fenster.toolbar?.visibleItems ?? []).compactMap(\.view).filter { $0.window != nil && $0.bounds.width > 20 }
+                .map { $0.convert($0.bounds, to: nil) }.sorted { $0.minX < $1.minX }.prefix(2).map { $0 }
+        }
+        let echte = haupt.zeitleiste.bildschirme
+        for (breite, schirme) in [(900.0, 1), (1180, 1), (1700, 1), (900, 2), (1180, 2), (1700, 2)] {
+            fenster.setContentSize(NSSize(width: breite, height: 760))
+            haupt.zeitleiste.bildschirme = schirme == 1 ? echte : echte + [Bildschirm(displayID: "2", name: "Zweiter Bildschirm", kuerzel: "d2")]
+            let orte = [Ansicht.suche, .zeitleiste, .fragen].map { a in
+                haupt.ansicht = a
+                warten(0.6)
+                return lage()
+            }
+            let gleich = orte[0].count == 2 && orte.allSatisfy { $0 == orte[0] }
+            print("Umschalter \(Int(breite)) px, \(schirme) Bildschirm(e): \(gleich ? "überall gleich, x \(orte[0].map { "\(Int($0.minX))–\(Int($0.maxX))" }.joined(separator: ", "))" : "FEHLER, verschoben: \(orte)")")
+        }
+        haupt.zeitleiste.bildschirme = echte
     }
 
     static func warten(_ s: Double) {

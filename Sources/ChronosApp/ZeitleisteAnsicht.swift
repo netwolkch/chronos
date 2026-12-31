@@ -65,7 +65,8 @@ struct ZeitleisteAnsicht: View {
     }
 
     @ToolbarContentBuilder var werkzeuge: some ToolbarContent {
-        ToolbarItemGroup(placement: .navigation) {
+        // Der Tag in der Mitte: Links steht fest der Umschalter der Ansichten (HauptFenster)
+        ToolbarItemGroup(placement: .principal) {
             Button { m.tagWechseln(-1) } label: { Label(L("Vorheriger Tag", "Previous Day"), systemImage: "chevron.left") }.help(L("Vorheriger Tag", "Previous Day"))
             Button { kalender.v = true } label: { Text(Format.tag(m.tag)).fontWeight(.medium).padding(.horizontal, 4) }
                 .help(L("Tag wählen", "Choose day"))
@@ -76,9 +77,6 @@ struct ZeitleisteAnsicht: View {
                 }
             Button { m.tagWechseln(1) } label: { Label(L("Nächster Tag", "Next Day"), systemImage: "chevron.right") }
                 .disabled(Calendar.current.isDateInToday(m.tag)).help(L("Nächster Tag", "Next Day"))
-        }
-        ToolbarSpacer(.fixed, placement: .navigation)
-        ToolbarItem(placement: .navigation) {
             Button(L("Jetzt", "Now")) { m.zuJetzt() }.help(L("Zum neusten Frame", "Go to the latest frame"))
         }
         if m.bildschirme.count > 1 {
