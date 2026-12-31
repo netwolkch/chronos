@@ -31,12 +31,13 @@ public sealed class EinstellungenFenster : Window
         System.Windows.Automation.AutomationProperties.SetName(auswahl, L("Bereiche", "Sections"));
         foreach (var (symbol, name) in new[]
         {
-            ("\uE713", L("Allgemein", "General")), ("\uED1A", L("Ausnahmen", "Exclusions")), ("\uE945", L("KI", "AI")),
+            ("\uE713", L("Allgemein", "General")), ("\uED1A", L("Ausnahmen", "Exclusions")), ("", L("KI", "AI")),
             ("\uEDA2", L("Speicher", "Storage")), ("\uE9D9", "Status"), ("\uE9E9", L("Erweitert", "Advanced")),
         })
         {
-            var s = new TextBlock { Text = symbol, Margin = new Thickness(0, 0, 10, 0) };
-            s.SetResourceReference(StyleProperty, "Symbol");
+            FrameworkElement s = symbol == "" ? new KiSymbol() : new TextBlock { Text = symbol };
+            if (s is TextBlock) s.SetResourceReference(StyleProperty, "Symbol");
+            s.Margin = new Thickness(0, 0, 10, 0);
             var eintrag = new ListBoxItem { Content = Bau.Reihe(s, new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center }), Padding = new Thickness(10, 8, 10, 8) };
             System.Windows.Automation.AutomationProperties.SetName(eintrag, name);
             auswahl.Items.Add(eintrag);

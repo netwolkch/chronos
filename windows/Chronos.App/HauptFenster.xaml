@@ -9,12 +9,7 @@
                    Content="{l:T 'Zeitleiste', 'Timeline'}" Checked="ZeitleisteGewaehlt" />
       <!-- Abgesetzt: Links bleibt alles auf dem Gerät, hier gehen Textauszüge an einen Dienst -->
       <RadioButton x:Name="KnopfFragen" Style="{DynamicResource {x:Type ToggleButton}}" GroupName="Ansicht" Margin="22,0,2,0" Padding="16,6"
-                   Checked="FragenGewaehlt" AutomationProperties.Name="{l:T 'KI fragen', 'Ask AI'}">
-        <StackPanel Orientation="Horizontal">
-          <TextBlock Style="{DynamicResource Symbol}" Text="&#xE945;" FontSize="14" Margin="0,0,8,0" />
-          <TextBlock Text="{l:T 'KI fragen', 'Ask AI'}" />
-        </StackPanel>
-      </RadioButton>
+                   Content="{l:T 'KI fragen', 'Ask AI'}" ContentTemplate="{DynamicResource KiInhalt}" Checked="FragenGewaehlt" />
     </StackPanel>
     <ContentControl x:Name="Inhalt" Focusable="False" />
   </DockPanel>

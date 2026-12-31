@@ -164,12 +164,7 @@
           <TextBlock x:Name="LeerText" Style="{StaticResource Hinweis}" FontSize="13" TextAlignment="Center" Margin="0,8,0,0" />
           <Button x:Name="KiKnopf" HorizontalAlignment="Center" Margin="0,14,0,0" Visibility="Collapsed" Click="KiGeklickt"
                   ToolTip="{l:T 'Übernimmt den Text. Gesendet wird erst, wenn du es sagst.', 'Takes over the text. Nothing is sent until you send it.'}"
-                  AutomationProperties.Name="{l:T 'KI dazu fragen', 'Ask AI About This'}">
-            <StackPanel Orientation="Horizontal">
-              <TextBlock Style="{StaticResource Symbol}" Text="&#xE945;" FontSize="14" Margin="0,0,8,0" />
-              <TextBlock Text="{l:T 'KI dazu fragen', 'Ask AI About This'}" />
-            </StackPanel>
-          </Button>
+                  Content="{l:T 'KI dazu fragen', 'Ask AI About This'}" ContentTemplate="{DynamicResource KiInhalt}" />
         </StackPanel>
       </Grid>
     </DockPanel>
