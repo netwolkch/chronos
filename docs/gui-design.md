@@ -54,7 +54,7 @@ Die App registriert beide Prozesse selbst: die Aufnahme als `SMAppService.agent`
 - **Lesezeichen (Q20):** Bändel auf der Zeitleiste mit freiwilliger Notiz (⌘D). Ein Lesezeichen hält keine Aufnahme fest, es verschwindet mit ihr, samt Notiz und Fenstertitel. Sonst überlebte Gelöschtes in der Notiz. Es liegt in `lesezeichen.json`, weil nur die Aufnahme in `index.db` schreibt.
 - **Tagesübersicht (Q21):** Zeit pro App und Fenster, ohne KI, zum Kopieren und als CSV. Gezählt wird das vorderste Fenster des gewählten Bildschirms: Mehrere Bildschirme zusammen ergäben mehr Stunden, als der Tag hat. Nach einer Lücke zählt ein Bild nur 2 Sekunden.
 - **Look (Q9, Q18):** Natives macOS mit SwiftUI, Systemschrift und SF Symbols. Mindestversion macOS 26 wegen Liquid Glass.
-  - Bedienelemente über dem Bild sind Glas. Hinter Trefferlisten und Fliesstext liegt ein deckender Hintergrund.
+  - Bedienelemente über dem Bild sind Glas. Im Hauptfenster liegt hinter allem Milchglas, nur das aufgenommene Bild ist deckend: Der Schreibtisch schimmert durch, ein Schleier in der Fensterfarbe hält den Text lesbar. Die Tageszeile der Treffer hat denselben Grund, so verdeckt sie beim Scrollen die Treffer, ohne sich abzuheben. Verliert das Fenster den Fokus, wird das Milchglas wie überall in macOS ruhiger.
   - Hell und Dunkel folgen dem System. Eigene Farben stehen in `Farben`, je ein Wert pro Modus.
   - Beere heisst „hier bist du“: Abspielkopf, Treffer, Auswahl, wichtigster Knopf. App-Farben dürfen damit nicht verwechselbar sein.
   - Suche: Filter als Chips, Treffer nach Tag gruppiert und mit Miniatur. Die Aktionsleiste erscheint beim Darüberfahren, mit VoiceOver immer.

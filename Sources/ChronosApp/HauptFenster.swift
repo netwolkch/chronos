@@ -114,7 +114,7 @@ final class HauptFenster: NSObject, NSWindowDelegate {
 }
 
 struct HauptAnsicht: View {
-    /// Mindestbreite der linken Spalte in Suche und „KI fragen“: Die Knöpfe der Titelleiste (bis rund 362) haben darüber Platz.
+    /// Mindestbreite der linken Spalte in Suche und „KI fragen“: Die Knöpfe der Titelleiste (bis rund 367) haben darüber Platz.
     static let spalteMin: CGFloat = 380
 
     @ObservedObject var m: HauptModell
@@ -148,7 +148,8 @@ struct HauptAnsicht: View {
                 ToolbarSpacer(.fixed, placement: .navigation)
                 ToolbarItem(placement: .navigation) {
                     Toggle(isOn: Binding(get: { m.ansicht == .fragen }, set: { _ in m.ansicht = .fragen; m.fokusZaehler += 1 })) {
-                        Label(Ansicht.fragen.titel, systemImage: Ansicht.fragen.symbol)
+                        // Rechts mehr Luft: Der Knopf setzt den Text sonst fast an den Rand der Kapsel
+                        Label { Text(Ansicht.fragen.titel).padding(.trailing, 5) } icon: { Image(systemName: Ansicht.fragen.symbol) }
                     }
                     .toggleStyle(.button)
                     .labelStyle(.titleAndIcon)

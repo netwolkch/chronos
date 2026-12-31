@@ -1,7 +1,7 @@
 // SucheAnsicht.swift – Suche zweispaltig: links Treffer, rechts grosse Vorschau mit markiertem Wort
 // Kontext: Benutzerkontext, UI. Design Q7 (zweispaltig), Q10 (Zeitraum, App-Filter, Suchsyntax).
 // Tastatur: Suchfeld hat den Fokus, ↑/↓ wandert durch die Treffer, ↩ springt in die Zeitleiste.
-// Look: Die linke Spalte ist deckend (Text), rechts schwebt die Aktionsleiste als Glas über dem Bild.
+// Look: Die linke Spalte ist Milchglas mit Schleier (Text), rechts schwebt die Aktionsleiste als Glas über dem Bild.
 
 import ChronosKern
 import SwiftUI
@@ -23,7 +23,7 @@ struct SucheAnsicht: View {
                 trefferListe
             }
             .padding(.top, oben)
-            .background(Color(nsColor: .windowBackgroundColor))
+            .background { Fenstergrund() }
             .ignoresSafeArea() // HSplitView setzt den sicheren Bereich für seine Teile neu
             .frame(minWidth: HauptAnsicht.spalteMin, idealWidth: 400, maxWidth: 560)
             FrameVorschau(m: m.vorschau, hervorheben: m.anfrage.hervorheben, oben: oben, zurZeitleiste: m.zurZeitleiste)
@@ -56,7 +56,7 @@ struct SucheAnsicht: View {
             .font(.title3)
             .padding(.horizontal, 14)
             .frame(height: 38)
-            .background(Color(nsColor: .controlBackgroundColor), in: .capsule)
+            .background(Color(nsColor: .controlBackgroundColor).opacity(0.6), in: .capsule)
             .overlay(Capsule().strokeBorder(feldFokus ? AnyShapeStyle(Farben.beere.opacity(0.7)) : AnyShapeStyle(.separator), lineWidth: feldFokus ? 1.5 : 1))
 
             Umbruch {
@@ -170,7 +170,7 @@ struct SucheAnsicht: View {
                                     .accessibilityAddTraits(.isHeader)
                                     .padding(.horizontal, 10).padding(.top, 8).padding(.bottom, 4)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(Color(nsColor: .windowBackgroundColor))
+                                    .background { Fenstergrund() } // zeigt den Schreibtisch, nicht die Treffer, die darunter durchlaufen
                             }
                         }
                     }

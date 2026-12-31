@@ -119,7 +119,7 @@ struct ZeitleisteAnsicht: View {
                 .font(.callout).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(nsColor: .windowBackgroundColor))
+        .background { Fenstergrund() }
     }
 }
 

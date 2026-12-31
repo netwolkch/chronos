@@ -31,7 +31,7 @@ struct FrameAnsicht: View {
         GeometryReader { geo in
             let rahmen = bildRahmen(in: geo.size)
             ZStack(alignment: .topLeading) {
-                Bildhintergrund(bild: bild)
+                Fenstergrund() // nur das Bild selbst ist deckend
                 if let bild {
                     Image(decorative: bild, scale: 1)
                         .resizable()

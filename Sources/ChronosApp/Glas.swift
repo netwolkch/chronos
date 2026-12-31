@@ -1,7 +1,7 @@
-// Glas.swift – Bausteine des Looks: Chips, umbrechende Reihe, Miniatur, weichgezeichneter Hintergrund
+// Glas.swift – Bausteine des Looks: Chips, umbrechende Reihe, Miniatur, Hintergrund des Fensters
 // Kontext: Benutzerkontext, UI. Regeln (docs/gui-design.md, „Look“): Bedienelemente über dem Bild sind Glas
-// (glassEffect, ab macOS 26), hinter Listen und Fliesstext liegt ein deckender Hintergrund. Farben kommen vom
-// System oder aus `Farben`, jede mit einem Wert für Hell und Dunkel.
+// (glassEffect, ab macOS 26), hinter Listen und Fliesstext liegt Milchglas mit Schleier (Fenstergrund). Farben
+// kommen vom System oder aus `Farben`, jede mit einem Wert für Hell und Dunkel.
 
 import AppKit
 import ChronosKern
@@ -86,27 +86,22 @@ struct Miniatur: View {
     }
 }
 
-/// Hintergrund hinter dem Frame: dasselbe Bild gross und weichgezeichnet, damit das Glas etwas zum Brechen hat.
-struct Bildhintergrund: View {
-    let bild: CGImage?
-    @Environment(\.accessibilityReduceTransparency) private var deckend
-    @Environment(\.colorScheme) private var schema
+/// Milchglas, das weichgezeichnet zeigt, was hinter dem Fenster liegt. „Transparenz reduzieren“ macht es von selbst deckend.
+private struct Milchglas: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let v = NSVisualEffectView()
+        v.material = .underWindowBackground
+        v.blendingMode = .behindWindow
+        v.state = .followsWindowActiveState
+        return v
+    }
 
+    func updateNSView(_ v: NSVisualEffectView, context: Context) {}
+}
+
+/// Hintergrund des Hauptfensters, hinter dem Text und rund um das Bild. Der Schleier hält Text auch vor einem bunten Schreibtisch lesbar.
+struct Fenstergrund: View {
     var body: some View {
-        GeometryReader { geo in
-            ZStack {
-                Color(nsColor: .underPageBackgroundColor)
-                if let bild, !deckend {
-                    Image(decorative: bild, scale: 1)
-                        .resizable().interpolation(.low).scaledToFill()
-                        .frame(width: geo.size.width, height: geo.size.height)
-                        .blur(radius: 50, opaque: true)
-                    Color(nsColor: .windowBackgroundColor).opacity(schema == .dark ? 0.78 : 0.45)
-                }
-            }
-            .frame(width: geo.size.width, height: geo.size.height)
-            .clipped()
-        }
-        .accessibilityHidden(true)
+        Milchglas().overlay(Color(nsColor: .windowBackgroundColor).opacity(0.2))
     }
 }

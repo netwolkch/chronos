@@ -24,7 +24,7 @@ struct FragenAnsicht: View {
                 eingabe
             }
             .padding(.top, oben)
-            .background(Color(nsColor: .windowBackgroundColor))
+            .background { Fenstergrund() }
             .ignoresSafeArea()
             .frame(minWidth: HauptAnsicht.spalteMin, idealWidth: 470, maxWidth: 680)
             FrameVorschau(m: m.vorschau, oben: oben, eingabetaste: m.text.isEmpty,
@@ -177,7 +177,7 @@ struct FragenAnsicht: View {
         .padding(.leading, 12)
         .padding(.trailing, 7)
         .padding(.vertical, 5)
-        .background(Color(nsColor: .controlBackgroundColor), in: .rect(cornerRadius: 14))
+        .background(Color(nsColor: .controlBackgroundColor).opacity(0.6), in: .rect(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14)
             .strokeBorder(feldFokus ? AnyShapeStyle(Farben.beere.opacity(0.7)) : AnyShapeStyle(.separator), lineWidth: feldFokus ? 1.5 : 1))
         .padding(.horizontal, 16)
