@@ -24,6 +24,9 @@ public sealed class Ablage(string ordner)
     public string Messprotokoll => Path.Combine(Ordner, "messung.jsonl");
     public string Sperre => Path.Combine(Ordner, "aufnahme.lock");
     public string Auftraege => Path.Combine(Ordner, "auftraege");
+    /// <summary>Lesezeichen der Zeitleiste und ihre Schreibsperre (Lesezeichen.cs).</summary>
+    public string Lesezeichen => Path.Combine(Ordner, "lesezeichen.json");
+    public string LesezeichenSperre => Path.Combine(Ordner, "lesezeichen.lock");
     public string RetentionZuletzt => Path.Combine(Ordner, "retention-zuletzt");
     /// <summary>Freie Bytes auf dem Laufwerk. Die Tests setzen etwas anderes ein.</summary>
     internal Func<long>? FreiFuerTests { get; set; }

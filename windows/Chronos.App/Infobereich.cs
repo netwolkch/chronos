@@ -104,16 +104,56 @@ public sealed class Infobereich : IDisposable
             else Eintrag(m, L($"„{name}“ ausschliessen", $"Exclude “{name}”"), () => Ausschliessen(programm)).ToolTip =
                 L($"{name} wird nicht mehr aufgenommen. Rückgängig in Einstellungen › Ausnahmen.", $"{name} will no longer be recorded. Undo in Settings › Exclusions.");
         }
+        var loeschen = Eintrag(m, L("Letzte Aufnahmen löschen", "Delete Recent Recordings"), () => { });
+        Eintrag(loeschen, L("Letzte 15 Minuten …", "Last 15 Minutes …"), () => LetzteLoeschen(15));
+        Eintrag(loeschen, L("Letzte Stunde …", "Last Hour …"), () => LetzteLoeschen(60));
         m.Items.Add(new Separator());
         var o = Daten.Oberflaeche;
         Eintrag(m, L("Suche", "Search"), () => app.Zeigen(Ansicht.Suche), o.KuerzelSuche);
         Eintrag(m, L("Zeitleiste", "Timeline"), () => app.Zeigen(Ansicht.Zeitleiste), o.KuerzelZeitleiste);
-        if (FragenAnsicht.Bereit) Eintrag(m, L("Fragen", "Ask"), () => app.Zeigen(Ansicht.Fragen), o.KuerzelFragen);
+        if (FragenAnsicht.Bereit) Eintrag(m, L("KI fragen", "Ask AI"), () => app.Zeigen(Ansicht.Fragen), o.KuerzelFragen);
         m.Items.Add(new Separator());
         Eintrag(m, L("Einstellungen …", "Settings …"), () => app.EinstellungenZeigen());
         Eintrag(m, L("Symbol beenden", "Quit Icon"), app.Shutdown).ToolTip =
             L("Beendet nur das Symbol und die Fenster. Die Aufnahme läuft weiter.", "Only quits the icon and the windows. The recording keeps running.");
         return m;
+    }
+
+    internal static string LoeschText(double beginn, double abschnitt)
+    {
+        var n = (int)Math.Ceiling(abschnitt);
+        return L($"Chronos löscht immer ganze Abschnitte von {n} Minuten. Darum verschwindet alles ab {BildFormat.Zeitpunkt(beginn)} bis jetzt, auf allen Bildschirmen, samt Text und Lesezeichen. Das lässt sich nicht rückgängig machen.",
+                 $"Chronos always deletes whole blocks of {n} minutes. Everything from {BildFormat.Zeitpunkt(beginn)} until now will be gone, on all displays, including text and bookmarks. This cannot be undone.");
+    }
+
+    /// <summary>Fragt nach und nennt dabei den wirklichen Beginn: Gelöscht werden ganze Abschnitte, also meist etwas mehr als gewählt.</summary>
+    private async void LetzteLoeschen(int minuten)
+    {
+        var jetzt = Zeit.Jetzt;
+        var von = jetzt - minuten * 60;
+        try
+        {
+            if (await Task.Run(() => Daten.Leser?.Loeschbeginn(von, jetzt)) is not { } beginn)
+            {
+                MessageBox.Show(L("In dieser Zeit gibt es keine Aufnahmen.", "There are no recordings in this period."), L("Nichts zu löschen", "Nothing to Delete"), MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var titel = minuten == 60 ? L("Letzte Stunde löschen?", "Delete the last hour?") : L($"Letzte {minuten} Minuten löschen?", $"Delete the last {minuten} minutes?");
+            if (MessageBox.Show(LoeschText(beginn, Daten.Konfiguration().SegmentMinuten), titel, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            // Auch was während der Rückfrage dazukam, gehört zu den letzten Minuten
+            var bis = Zeit.Jetzt;
+            var r = await Task.Run(() => Auftraege.Ausfuehren(Daten.Ablage, Auftrag.Neu(AuftragArt.Loeschen, von, bis)));
+            app.NachLoeschen();
+            MessageBox.Show(r.Segmente == 0 ? L("In dieser Zeit gab es keine Aufnahmen mehr.", "There were no recordings left in this period.")
+                    : L($"Die Aufnahmen von {BildFormat.Zeitpunkt(r.Von ?? beginn)} bis {BildFormat.Uhr(r.Bis ?? bis)} sind weg.", $"The recordings from {BildFormat.Zeitpunkt(r.Von ?? beginn)} to {BildFormat.Uhr(r.Bis ?? bis)} are gone."),
+                L("Gelöscht", "Deleted"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception e)
+        {
+            // Still zu scheitern wäre das Schlimmste: Der Benutzer glaubt, die Aufnahmen seien weg
+            app.NachLoeschen();
+            MessageBox.Show(e.Message, L("Löschen fehlgeschlagen", "Could Not Delete"), MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private static void Ausschliessen(string programm)

@@ -279,6 +279,8 @@ public sealed class LruSpeicher<TKey, TWert>(int hoechstens) where TKey : notnul
         return k.Value.Wert;
     }
 
+    public void Leeren() { knoten.Clear(); reihe.Clear(); }
+
     public void Setzen(TKey key, TWert wert)
     {
         if (knoten.Remove(key, out var alt)) reihe.Remove(alt);

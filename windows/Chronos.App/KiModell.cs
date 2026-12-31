@@ -1,5 +1,5 @@
 // KiModell.cs – Einstellungen der KI in der Oberfläche: Schalter, Dienst, Schlüssel, Modellliste
-// Kontext: Benutzerkontext, UI-Thread. Ein gemeinsamer Stand für Einstellungen › KI und „Fragen“. Speichert sofort in
+// Kontext: Benutzerkontext, UI-Thread. Ein gemeinsamer Stand für Einstellungen › KI und „KI fragen“. Speichert sofort in
 // ki.json. Eine Verbindung entsteht nur über Tuer(), und die prüft den Schalter vor jeder Anfrage.
 
 using System.IO;

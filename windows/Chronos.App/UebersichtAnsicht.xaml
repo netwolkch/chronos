@@ -1,0 +1,67 @@
+<UserControl x:Class="Chronos.App.UebersichtAnsicht" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Chronos.App" Focusable="False" Width="420" Height="500">
+  <UserControl.Resources><ResourceDictionary Source="BildStile.xaml" /></UserControl.Resources>
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="16,14,16,10">
+      <TextBlock x:Name="Summe" DockPanel.Dock="Right" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0" />
+      <StackPanel>
+        <TextBlock x:Name="TagText" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="Schirm" Style="{StaticResource Hinweis}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </DockPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="16,10,16,14">
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="KopierenKnopf" Content="{l:T 'Kopieren', 'Copy'}" Margin="0,0,8,0" Click="KopierenGeklickt" />
+        <Button Content="{l:T 'Als CSV sichern …', 'Save as CSV …'}" Click="SichernGeklickt" />
+      </StackPanel>
+      <TextBlock Style="{StaticResource Hinweis}" Margin="0,8,0,0"
+                 Text="{l:T 'Gezählt wird das vorderste Fenster, solange aufgenommen wurde.', 'Counts the frontmost window while recording was on.'}" />
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+      <ItemsControl x:Name="Liste" Margin="8,0" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel>
+              <ToggleButton x:Name="Kopf" Style="{StaticResource Zeile}" AutomationProperties.Name="{Binding Ansage, Mode=OneWay}">
+                <DockPanel>
+                  <TextBlock x:Name="Pfeil" DockPanel.Dock="Left" Style="{StaticResource Symbol}" Text="&#xE76C;" FontSize="10" Width="18"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <l:AppSymbol DockPanel.Dock="Left" Programm="{Binding Programm, Mode=OneWay}" AppName="{Binding Name, Mode=OneWay}" Width="22" Height="22" Margin="0,0,10,0" />
+                  <StackPanel>
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding Dauer, Mode=OneWay}" Margin="10,0,0,0" />
+                      <TextBlock Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <Grid Height="5" Margin="0,4,0,0">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding Anteil, Mode=OneWay}" MinWidth="3" />
+                        <ColumnDefinition Width="{Binding Rest, Mode=OneWay}" />
+                      </Grid.ColumnDefinitions>
+                      <Border CornerRadius="2.5" Background="{Binding Farbe, Mode=OneWay}" />
+                    </Grid>
+                  </StackPanel>
+                </DockPanel>
+              </ToggleButton>
+              <ItemsControl x:Name="Fenster" ItemsSource="{Binding Fenster, Mode=OneWay}" Visibility="Collapsed" Focusable="False" Margin="58,0,8,6">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <DockPanel Margin="0,2">
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding Dauer, Mode=OneWay}" Style="{StaticResource Hinweis}" Margin="10,0,0,0" />
+                      <TextBlock Text="{Binding Titel, Mode=OneWay}" ToolTip="{Binding Titel, Mode=OneWay}" Style="{StaticResource Hinweis}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding IsChecked, ElementName=Kopf}" Value="True">
+                <Setter TargetName="Fenster" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Pfeil" Property="Text" Value="&#xE70D;" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

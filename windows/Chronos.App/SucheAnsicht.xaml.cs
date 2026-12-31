@@ -142,7 +142,8 @@ public partial class SucheAnsicht : UserControl, IAnsicht
         {
             Vorschau.Leeren();
             if (!nichtsGesucht) LeerZeigen(L("Keine Treffer", "No Results"),
-                L("Anderer Zeitraum? Gross- und Kleinschreibung und Akzente spielen keine Rolle.", "Try another period? Upper and lower case and accents don't matter."));
+                L("Anderer Zeitraum? Gross- und Kleinschreibung und Akzente spielen keine Rolle.", "Try another period? Upper and lower case and accents don't matter."),
+                ki: FragenAnsicht.Bereit && !anfrage.IstLeer);
             return;
         }
         // Löst AuswahlGeaendert aus, die Wörter im Bild wechseln damit auch bei gleichem Treffer
@@ -150,8 +151,9 @@ public partial class SucheAnsicht : UserControl, IAnsicht
         Liste.ScrollIntoView(Liste.SelectedItem);
     }
 
-    private void LeerZeigen(string titel, string text)
+    private void LeerZeigen(string titel, string text, bool ki = false)
     {
+        KiKnopf.Visibility = ki ? Visibility.Visible : Visibility.Collapsed;
         Hilfe.Visibility = Liste.Visibility = Anzahl.Visibility = Visibility.Collapsed;
         Leer.Visibility = Visibility.Visible;
         (LeerTitel.Text, LeerText.Text) = (titel, text);
@@ -181,6 +183,10 @@ public partial class SucheAnsicht : UserControl, IAnsicht
         LeerenKnopf.Visibility = leer ? Visibility.Collapsed : Visibility.Visible;
         Suchen();
     }
+
+    private void KiGeklickt(object s, RoutedEventArgs e) => HauptFenster.Von(this)?.KiVorbereiten(Feld.Text);
+
+    public void NachLoeschen() { Vorschau.Leeren(); Suchen(0); AppsLaden(); }
 
     private void LeerenGeklickt(object s, RoutedEventArgs e) { Feld.Clear(); Feld.Focus(); }
 

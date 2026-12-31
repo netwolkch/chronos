@@ -1,9 +1,10 @@
-// HauptFenster.xaml.cs – Fenster mit den Ansichten Suche, Zeitleiste und Fragen
+// HauptFenster.xaml.cs – Fenster mit den Ansichten Suche, Zeitleiste und KI fragen
 // Kontext: Benutzerkontext. Die Ansichten entstehen beim ersten Öffnen. Schliessen versteckt das Fenster nur, damit Suche und
 // Gespräch noch da sind, wenn man gleich zurückkommt. Nach 5 Minuten beginnen die Ansichten von selbst frisch.
 
 using System.Windows;
 using System.Windows.Controls;
+using static Chronos.Kern.Texte;
 
 namespace Chronos.App;
 
@@ -52,6 +53,7 @@ public partial class HauptFenster : Window
     public void Zeigen(Ansicht a)
     {
         KnopfFragen.Visibility = FragenAnsicht.Bereit ? Visibility.Visible : Visibility.Collapsed;
+        KnopfFragen.ToolTip = L($"Antwortet in ganzen Sätzen. Textauszüge gehen an {KiModell.K.DienstName}.", $"Answers in full sentences. Text excerpts go to {KiModell.K.DienstName}.");
         if (a == Ansicht.Fragen && !FragenAnsicht.Bereit) a = Ansicht.Suche;
         UserControl neu = a switch
         {
@@ -67,6 +69,22 @@ public partial class HauptFenster : Window
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Activate();
         ((IAnsicht)neu).Gezeigt();
+    }
+
+    /// <summary>Übergibt einen Text an „KI fragen“. Gesendet wird erst, wenn der Benutzer es selbst tut.</summary>
+    public void KiVorbereiten(string text)
+    {
+        if (!FragenAnsicht.Bereit) return;
+        Zeigen(Ansicht.Fragen);
+        Hole<FragenAnsicht>(Ansicht.Fragen).Vorbereiten(text);
+    }
+
+    /// <summary>Nach dem Löschen: nichts mehr zeigen, was es nicht mehr gibt, auch nicht aus dem Zwischenspeicher.</summary>
+    public void NachLoeschen()
+    {
+        BildDekoder.Leeren();
+        if (ansichten.GetValueOrDefault(Ansicht.Suche) is SucheAnsicht s) s.NachLoeschen();
+        if (ansichten.GetValueOrDefault(Ansicht.Zeitleiste) is ZeitleisteAnsicht z) z.NachLoeschen();
     }
 
     /// <summary>Öffnet die Zeitleiste bei einem Bild. Die Wörter werden im Bild hervorgehoben.</summary>

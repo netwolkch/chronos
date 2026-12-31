@@ -62,6 +62,14 @@ public sealed class ZeitleisteStrahl : FrameworkElement
         ZeigerZeichnen();
     }
 
+    private IReadOnlyList<double> lesezeichen = [];
+    /// <summary>Zeiten der Lesezeichen auf diesem Bildschirm.</summary>
+    public IReadOnlyList<double> Lesezeichen
+    {
+        get => lesezeichen;
+        set { if (!value.SequenceEqual(lesezeichen)) { lesezeichen = value; InvalidateVisual(); } }
+    }
+
     public double? Aktuell
     {
         get => aktuell;
@@ -102,6 +110,21 @@ public sealed class ZeitleisteStrahl : FrameworkElement
         // App-Symbole unter ihrem Abschnitt, so viele wie Platz haben
         foreach (var (i, mitte) in Zeitstrahl.Symbolreihe(spannen, breite, SymbolGroesse))
             dc.DrawImage(Symbol(sichtbar[i]), new Rect(Runden(mitte - SymbolGroesse / 2), BalkenOben + hoehe + 6, SymbolGroesse, SymbolGroesse));
+
+        // Lesezeichen als Bändel. Nicht in Beere: Die Farbe gehört der gewählten Stelle
+        var rand = new Pen(dunkel ? Brushes.Black : Brushes.White, 2.5) { LineJoin = PenLineJoin.Round };
+        foreach (var t in lesezeichen.Where(t => t >= sicht.Von && t <= sicht.Bis))
+        {
+            var x = sicht.X(t, breite);
+            var band = new StreamGeometry();
+            using (var g = band.Open())
+            {
+                g.BeginFigure(new Point(x - 4.5, 1), isFilled: true, isClosed: true);
+                g.PolyLineTo([new(x + 4.5, 1), new(x + 4.5, 15), new(x, 11), new(x - 4.5, 15)], isStroked: true, isSmoothJoin: false);
+            }
+            dc.DrawGeometry(null, rand, band);
+            dc.DrawGeometry(dunkel ? Brushes.White : Brushes.Black, null, band);
+        }
 
         var skala = BalkenOben + hoehe + SymbolReihe;
         var schrift = new Typeface(SystemFonts.MessageFontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
